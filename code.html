@@ -60,6 +60,18 @@
   touch-action: none;
 }
 
+/* Mobile responsive header branding clamp */
+@media (max-width: 639px) {
+  .brand-title-mobile {
+    font-size: clamp(13px, 3.8vw, 16px) !important;
+    line-height: 1.15 !important;
+  }
+  .brand-subtitle-mobile {
+    font-size: clamp(7.5px, 2.35vw, 10px) !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.01em !important;
+  }
+}
 </style>
 </head>
 <body class="bg-background font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-clinical-white shadow-[0_1px_8px_rgba(0,29,61,0.06)]">
@@ -92,18 +104,15 @@
   </div>
 
   <!-- Main Navbar -->
-  <div class="h-16 sm:h-20 max-w-[1240px] mx-auto px-3 sm:px-margin-mobile lg:px-margin-desktop flex items-center justify-between gap-2 sm:gap-space-md">
+  <div class="h-16 sm:h-20 max-w-[1240px] mx-auto px-2.5 sm:px-margin-mobile lg:px-margin-desktop flex items-center justify-between gap-1.5 sm:gap-space-md">
     <!-- Brand Logo -->
-    <a class="flex items-center gap-2 sm:gap-space-sm group shrink-0" href="#top">
-      <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-clinical-white flex items-center justify-center border border-card-blush-border shadow-sm group-hover:scale-105 transition-transform p-1 overflow-hidden shrink-0">
+    <a class="flex items-center gap-1.5 sm:gap-space-sm group shrink-0" href="#top">
+      <div class="w-[36px] h-[36px] sm:w-12 sm:h-12 rounded-xl bg-clinical-white flex items-center justify-center border border-card-blush-border shadow-sm group-hover:scale-105 transition-transform p-0.5 sm:p-1 overflow-hidden shrink-0">
         <img src="assets/logo.png" alt="Sai Dento Care Clinic Logo" class="w-full h-full object-contain" />
       </div>
-      <div class="flex flex-col min-w-0">
-        <span class="text-[14px] xs:text-[16px] sm:text-headline-sm uppercase tracking-tight text-navy-dark leading-tight font-extrabold whitespace-nowrap">Sai Dento Care</span>
-        <span class="text-[9px] xs:text-[10px] sm:text-category-eyebrow text-crimson-coral leading-tight font-bold whitespace-nowrap">
-          <span class="hidden sm:inline">Advanced Multi-Speciality Clinic</span>
-          <span class="sm:hidden">Multi-Speciality Clinic</span>
-        </span>
+      <div class="flex flex-col min-w-0 justify-center">
+        <span class="brand-title-mobile sm:text-headline-sm uppercase tracking-tight text-navy-dark leading-tight font-extrabold whitespace-nowrap">Sai Dento Care</span>
+        <span class="brand-subtitle-mobile sm:text-category-eyebrow text-crimson-coral leading-tight font-bold uppercase tracking-tight whitespace-nowrap">Advanced Multi-Speciality Clinic</span>
       </div>
     </a>
 
@@ -118,7 +127,7 @@
     </nav>
 
     <!-- Header Actions (AI Voice Agent + Book Button + Mobile Hamburger) -->
-    <div class="flex items-center gap-1.5 sm:gap-space-sm">
+    <div class="flex items-center gap-1.5 sm:gap-space-sm shrink-0">
       <button onclick="openVoiceAgent()" class="hidden md:inline-flex items-center gap-space-2xs bg-navy-dark hover:bg-navy-soft text-clinical-white font-cta-label text-cta-label uppercase px-space-md py-space-sm rounded-full shadow-sm transition-all hover:scale-[1.02] border border-navy-soft group">
         <span class="flex items-center gap-0.5 h-3 px-1">
           <span class="w-1 bg-crimson-coral rounded-full eq-bar-1 inline-block"></span>
@@ -130,13 +139,13 @@
 
       <a class="inline-flex items-center justify-center gap-1 bg-crimson-coral hover:bg-crimson-hover text-on-primary font-cta-label text-[11px] sm:text-cta-label uppercase px-2.5 sm:px-space-lg py-1.5 sm:py-space-sm rounded-full shadow-[0_8px_20px_-4px_rgba(254,35,91,0.3)] transition-all hover:scale-[1.02] shrink-0" href="#appointment-box" title="Make Appointment">
         <span class="material-symbols-outlined text-[16px] sm:text-[18px]">calendar_month</span>
+        <span class="hidden min-[350px]:inline sm:hidden font-bold">Book</span>
         <span class="hidden sm:inline">Make Appointment</span>
-        <span class="sm:hidden font-bold">Book</span>
       </a>
 
       <!-- Mobile Hamburger Button -->
-      <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="xl:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-clinical-surface hover:bg-card-blush text-navy-dark flex items-center justify-center border border-border-subtle transition-colors shrink-0" aria-label="Toggle Navigation Menu">
-        <span class="material-symbols-outlined text-[22px]" id="mobile-menu-icon">menu</span>
+      <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="xl:hidden w-[34px] h-[34px] sm:w-10 sm:h-10 rounded-xl bg-clinical-surface hover:bg-card-blush text-navy-dark flex items-center justify-center border border-border-subtle transition-colors shrink-0" aria-label="Toggle Navigation Menu">
+        <span class="material-symbols-outlined text-[20px] sm:text-[22px]" id="mobile-menu-icon">menu</span>
       </button>
     </div>
   </div>
@@ -1879,7 +1888,7 @@
     }, 500);
   }
 </script>
-</main><footer class="w-full bg-navy-dark text-on-primary pt-space-2xl pb-space-lg border-t border-navy-soft"><div class="max-w-[1240px] mx-auto px-margin-mobile lg:px-margin-desktop grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-xl"><div class="space-y-space-md"><div class="flex items-center gap-space-sm"><div class="w-12 h-12 rounded-xl bg-clinical-white flex items-center justify-center shadow-md overflow-hidden p-1 shrink-0"><img src="assets/logo.png" alt="Sai Dento Care Clinic Logo" class="w-full h-full object-contain" /></div><div><span class="font-headline-sm text-headline-sm uppercase text-clinical-white font-extrabold block">Sai Dento Care</span><span class="font-category-eyebrow text-category-eyebrow text-crimson-coral block">Hospital of Dentistry</span></div></div><p class="text-body-sm font-body-sm text-border-subtle leading-relaxed">Sai Dento Care delivers patient-centric, hospital-grade multispeciality dental treatments with state-of-the-art 3D diagnostics, painless surgical implants, and cosmetic smile makeovers in Nandyal.</p><div class="pt-space-xs"><div class="inline-flex items-center gap-space-xs px-space-sm py-space-2xs rounded-full bg-navy-soft text-clinical-white text-stat-label font-stat-label"><span class="material-symbols-outlined text-crimson-coral text-[16px]">award_star</span><span>Recognized Super-Speciality Center</span></div></div></div><div class="space-y-space-md"><h3 class="font-headline-sm text-headline-sm text-clinical-white border-b border-navy-soft pb-space-2xs">Quick Links</h3><ul class="space-y-space-xs text-body-sm font-body-sm text-border-subtle">
+</main><footer class="w-full bg-navy-dark text-on-primary pt-space-2xl pb-space-lg border-t border-navy-soft"><div class="max-w-[1240px] mx-auto px-margin-mobile lg:px-margin-desktop grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-xl"><div class="space-y-space-md"><div class="flex items-center gap-space-sm"><div class="w-12 h-12 rounded-xl bg-clinical-white flex items-center justify-center shadow-md overflow-hidden p-1 shrink-0"><img src="assets/logo.png" alt="Sai Dento Care Clinic Logo" class="w-full h-full object-contain" /></div><div><span class="font-headline-sm text-headline-sm uppercase text-clinical-white font-extrabold block">Sai Dento Care</span><span class="font-category-eyebrow text-category-eyebrow text-crimson-coral block">Advanced Multi-Speciality Clinic</span></div></div><p class="text-body-sm font-body-sm text-border-subtle leading-relaxed">Sai Dento Care delivers patient-centric, hospital-grade multispeciality dental treatments with state-of-the-art 3D diagnostics, painless surgical implants, and cosmetic smile makeovers in Nandyal.</p><div class="pt-space-xs"><div class="inline-flex items-center gap-space-xs px-space-sm py-space-2xs rounded-full bg-navy-soft text-clinical-white text-stat-label font-stat-label"><span class="material-symbols-outlined text-crimson-coral text-[16px]">award_star</span><span>Recognized Super-Speciality Center</span></div></div></div><div class="space-y-space-md"><h3 class="font-headline-sm text-headline-sm text-clinical-white border-b border-navy-soft pb-space-2xs">Quick Links</h3><ul class="space-y-space-xs text-body-sm font-body-sm text-border-subtle">
 <li class="flex items-center gap-space-2xs hover:text-crimson-coral transition-colors"><span class="material-symbols-outlined text-crimson-coral text-[14px]">chevron_right</span><a href="#top">Home Overview</a></li>
 <li class="flex items-center gap-space-2xs hover:text-crimson-coral transition-colors"><span class="material-symbols-outlined text-crimson-coral text-[14px]">chevron_right</span><a href="#about-section">About Clinic &amp; Team</a></li>
 <li class="flex items-center gap-space-2xs hover:text-crimson-coral transition-colors"><span class="material-symbols-outlined text-crimson-coral text-[14px]">chevron_right</span><a href="#services-section">6 Dental Services</a></li>
