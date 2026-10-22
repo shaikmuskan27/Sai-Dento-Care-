@@ -1129,7 +1129,7 @@ body.modal-open {
 
       <!-- Right side Interactive Before / After Dual-Image Reveal Slider -->
       <div class="lg:col-span-7 flex justify-center">
-        <div class="w-full max-w-[420px] rounded-2xl overflow-hidden shadow-2xl bg-navy-deep border-2 border-navy-soft/80 relative">
+        <div id="gallery-case-image-card" class="w-full max-w-[420px] rounded-2xl overflow-hidden shadow-2xl bg-navy-deep border-2 border-navy-soft/80 relative">
           <!-- Image container -->
           <div class="relative w-full aspect-[9/16] ba-slider-container group" id="featured-slider" onmousemove="handleSliderMove(event, this)" ontouchmove="handleSliderTouch(event, this)">
             
@@ -1176,6 +1176,61 @@ body.modal-open {
             <span class="px-2.5 py-0.5 rounded-full bg-navy-soft text-border-subtle text-[10px] font-bold">Case Study</span>
           </div>
         </div>
+
+          <!-- Clinical Specifications Card (Shown for Case 2, 3, 4 where NO image is displayed) -->
+          <div id="gallery-case-clinical-card" class="w-full max-w-[420px] rounded-2xl overflow-hidden shadow-2xl bg-navy-deep border-2 border-navy-soft/80 p-5 space-y-4 hidden">
+            <div class="flex items-center justify-between border-b border-navy-soft pb-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-crimson-coral/20 flex items-center justify-center text-crimson-coral shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" id="clinical-card-icon">clinical_notes</span>
+                </div>
+                <div>
+                  <h5 class="text-clinical-white font-extrabold text-sm" id="clinical-card-heading">Clinical Treatment Protocol</h5>
+                  <span class="text-[10px] text-border-subtle" id="clinical-card-subheading">Super-Speciality Dental Procedure</span>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-bold border border-emerald-500/30">Verified Case</span>
+            </div>
+
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-navy-soft/40 border border-navy-soft space-y-0.5">
+                <span class="text-border-subtle text-[10px] uppercase font-bold block">Diagnostic Technology</span>
+                <p class="text-clinical-white font-semibold flex items-center gap-1.5" id="clinical-card-tech">
+                  <span class="material-symbols-outlined text-crimson-coral text-[16px]">biotech</span>
+                  <span>German 3D CBCT Volumetric Scan &amp; Digital Planning</span>
+                </p>
+              </div>
+
+              <div class="p-3 rounded-xl bg-navy-soft/40 border border-navy-soft space-y-0.5">
+                <span class="text-border-subtle text-[10px] uppercase font-bold block">Surgical / Clinical Method</span>
+                <p class="text-clinical-white font-semibold flex items-center gap-1.5" id="clinical-card-method">
+                  <span class="material-symbols-outlined text-crimson-coral text-[16px]">precision_manufacturing</span>
+                  <span>Computer-Guided Flapless Sub-Millimeter Precision</span>
+                </p>
+              </div>
+
+              <div class="p-3 rounded-xl bg-navy-soft/40 border border-navy-soft space-y-0.5">
+                <span class="text-border-subtle text-[10px] uppercase font-bold block">Specialist Surgeon</span>
+                <p class="text-clinical-white font-semibold flex items-center gap-1.5" id="clinical-card-doctor">
+                  <span class="material-symbols-outlined text-crimson-coral text-[16px]">stethoscope</span>
+                  <span>Dr. M. Sai Kumar, BDS (ICCOI Fellow, USA)</span>
+                </p>
+              </div>
+
+              <div class="p-3 rounded-xl bg-navy-soft/40 border border-navy-soft space-y-0.5">
+                <span class="text-border-subtle text-[10px] uppercase font-bold block">Hospital Safety &amp; Warranty</span>
+                <p class="text-clinical-white font-semibold flex items-center gap-1.5" id="clinical-card-safety">
+                  <span class="material-symbols-outlined text-emerald-400 text-[16px]">verified_user</span>
+                  <span>Class-B Sterilization &amp; 10-Year Clinical Warranty</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-navy-soft flex items-center justify-between text-[11px] text-border-subtle">
+              <span class="flex items-center gap-1"><span class="material-symbols-outlined text-crimson-coral text-[14px]">local_hospital</span> NABH Hospital Guidelines</span>
+              <button type="button" class="text-crimson-coral font-bold cursor-pointer hover:underline" onclick="openAboutModal()">View Story &rarr;</button>
+            </div>
+          </div>
       </div>
     </div>
   </div>
@@ -3462,45 +3517,62 @@ function switchGalleryCase(index) {
   if (cta) cta.onclick = () => selectServiceOption(c.serviceKey);
   if (aiBtn) aiBtn.onclick = () => triggerVoiceAgentWithQuery(c.aiQuery);
 
-  // Update images in slider
+  // Manage Image and Slider: IMAGE SHOWS UP FOR FIRST CASE ONLY
+  const imageCard = document.getElementById('gallery-case-image-card');
+  const clinicalCard = document.getElementById('gallery-case-clinical-card');
   const afterImg = document.getElementById('slider-after-img');
   const beforeImg = document.getElementById('slider-before-img');
-  const divider = document.getElementById('slider-divider');
-  const badges = document.getElementById('slider-badges');
-  const sliderControlsFooter = document.getElementById('slider-controls-footer');
-  const caseSingleFooter = document.getElementById('case-single-footer');
-  const sliderContainer = document.getElementById('featured-slider');
-  const beforeWrapper = document.getElementById('slider-before-wrapper');
-
-  if (afterImg) afterImg.src = c.afterImg;
-  if (beforeImg) beforeImg.src = c.beforeImg;
 
   if (index === 0) {
-    // Case 1 (Current Image): Interactive Before & After Reveal Slider ACTIVE
-    if (divider) divider.classList.remove('hidden');
-    if (badges) badges.classList.remove('hidden');
-    if (sliderControlsFooter) sliderControlsFooter.classList.remove('hidden');
-    if (caseSingleFooter) caseSingleFooter.classList.add('hidden');
-    if (sliderContainer) {
-      sliderContainer.classList.add('ba-slider-container');
-      sliderContainer.style.cursor = 'ew-resize';
-    }
+    // Case 1: IMAGE & SLIDER ACTIVE
+    if (imageCard) imageCard.classList.remove('hidden');
+    if (clinicalCard) clinicalCard.classList.add('hidden');
+    if (afterImg) afterImg.src = c.afterImg;
+    if (beforeImg) beforeImg.src = c.beforeImg;
     setSliderPercent(100);
   } else {
-    // Case 2, 3, 4 (Other Images): NO Before/After Slider
-    if (divider) divider.classList.add('hidden');
-    if (badges) badges.classList.add('hidden');
-    if (sliderControlsFooter) sliderControlsFooter.classList.add('hidden');
-    if (caseSingleFooter) {
-      caseSingleFooter.classList.remove('hidden');
-      caseSingleFooter.classList.add('flex');
-    }
-    if (sliderContainer) {
-      sliderContainer.classList.remove('ba-slider-container');
-      sliderContainer.style.cursor = 'default';
-    }
-    if (beforeWrapper) {
-      beforeWrapper.style.clipPath = 'polygon(0 0, 100% 0, 100% 100%, 0 100%)';
+    // Case 2, 3, 4: NO IMAGE SHOWS UP (Image card completely hidden)
+    if (imageCard) imageCard.classList.add('hidden');
+    if (clinicalCard) {
+      clinicalCard.classList.remove('hidden');
+
+      // Update clinical specifications card details per case
+      const cardHeading = document.getElementById('clinical-card-heading');
+      const cardSub = document.getElementById('clinical-card-subheading');
+      const cardTech = document.getElementById('clinical-card-tech');
+      const cardMethod = document.getElementById('clinical-card-method');
+      const cardDoc = document.getElementById('clinical-card-doctor');
+      const cardSafety = document.getElementById('clinical-card-safety');
+      const cardIcon = document.getElementById('clinical-card-icon');
+
+      if (index === 1) {
+        // Case 2: 3D Dental Implants
+        if (cardHeading) cardHeading.textContent = "3D Implant Surgical Protocol";
+        if (cardSub) cardSub.textContent = "Computer-Guided Titanium Fixtures";
+        if (cardIcon) cardIcon.textContent = "precision_manufacturing";
+        if (cardTech) cardTech.innerHTML = '<span class="material-symbols-outlined text-crimson-coral text-[16px]">biotech</span><span>German 3D CBCT Volumetric Jaw Diagnostics</span>';
+        if (cardMethod) cardMethod.innerHTML = '<span class="material-symbols-outlined text-crimson-coral text-[16px]">healing</span><span>Flapless Surgical Guide with 72-Hour Loading</span>';
+        if (cardDoc) cardDoc.innerHTML = '<span class="material-symbols-outlined text-crimson-coral text-[16px]">stethoscope</span><span>Dr. M. Sai Kumar, BDS (ICCOI Fellow, USA)</span>';
+        if (cardSafety) cardSafety.innerHTML = '<span class="material-symbols-outlined text-emerald-400 text-[16px]">verified_user</span><span>10-Year Implant Warranty • Grade-5 Titanium</span>';
+      } else if (index === 2) {
+        // Case 3: Orthodontics
+        if (cardHeading) cardHeading.textContent = "Orthodontic Realignment Protocol";
+        if (cardSub) cardSub.textContent = "Ceramic & Self-Ligating Brackets";
+        if (cardIcon) cardIcon.textContent = "straighten";
+        if (cardTech) cardTech.innerHTML = '<span class="material-symbols-outlined text-crimson-coral text-[16px]">view_in_ar</span><span>Intraoral 3D Digital Arch Modeling</span>';
+        if (cardMethod) cardMethod.innerHTML = '<span class="material-symbols-outlined text-crimson-coral text-[16px]">healing</span><span>Non-Extraction Arch Expansion & Alignment</span>';
+        if (cardDoc) cardDoc.innerHTML = '<span class="material-symbols-outlined text-crimson-coral text-[16px]">stethoscope</span><span>Dr. Ch. Sumanthi, MDS (Orthodontic Specialist)</span>';
+        if (cardSafety) cardSafety.innerHTML = '<span class="material-symbols-outlined text-emerald-400 text-[16px]">verified_user</span><span>Permanent Retention Protocol • Zero Relapse</span>';
+      } else if (index === 3) {
+        // Case 4: Full Mouth Rehab
+        if (cardHeading) cardHeading.textContent = "Full Mouth Rehabilitation";
+        if (cardSub) cardSub.textContent = "All-on-4 / All-on-6 Fixed Bridges";
+        if (cardIcon) cardIcon.textContent = "architecture";
+        if (cardTech) cardTech.innerHTML = '<span class="material-symbols-outlined text-crimson-coral text-[16px]">biotech</span><span>CAD/CAM In-House Precision Zirconia Lab</span>';
+        if (cardMethod) cardMethod.innerHTML = '<span class="material-symbols-outlined text-crimson-coral text-[16px]">healing</span><span>Immediate-Load Fixed Zirconia Bridge Delivery</span>';
+        if (cardDoc) cardDoc.innerHTML = '<span class="material-symbols-outlined text-crimson-coral text-[16px]">stethoscope</span><span>Dr. M. Sai Kumar &amp; Surgical Implant Team</span>';
+        if (cardSafety) cardSafety.innerHTML = '<span class="material-symbols-outlined text-emerald-400 text-[16px]">verified_user</span><span>100% Bite Strength Restored • Lifetime Warranty</span>';
+      }
     }
   }
 }
