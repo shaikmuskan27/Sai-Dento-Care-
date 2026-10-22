@@ -1142,7 +1142,7 @@ body.modal-open {
             </div>
 
             <!-- Interactive overlay badges -->
-            <div class="absolute inset-x-0 bottom-4 px-4 flex items-center justify-between pointer-events-none z-20">
+            <div id="slider-badges" class="absolute inset-x-0 bottom-4 px-4 flex items-center justify-between pointer-events-none z-20">
               <span class="px-3 py-1 bg-black/85 backdrop-blur-sm text-clinical-white text-[11px] font-extrabold uppercase rounded-full tracking-wider border border-white/20 shadow">
                 ◀ BEFORE
               </span>
@@ -1158,7 +1158,7 @@ body.modal-open {
               </div>
             </div>
           </div>
-          <div class="p-3 bg-navy-dark/95 text-center border-t border-navy-soft flex items-center justify-between px-4">
+          <div id="slider-controls-footer" class="p-3 bg-navy-dark/95 text-center border-t border-navy-soft flex items-center justify-between px-4">
             <p class="text-[11px] text-border-subtle font-medium flex items-center gap-1">
               <span class="material-symbols-outlined text-crimson-coral text-[14px]">touch_app</span>
               <span>Slide / Drag to reveal Before &amp; After</span>
@@ -1167,6 +1167,13 @@ body.modal-open {
               <button type="button" id="preset-btn-before" onclick="setSliderPercent(100)" class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-crimson-coral text-white transition-colors cursor-pointer shadow-sm">100% Before</button>
               <button type="button" id="preset-btn-after" onclick="setSliderPercent(0)" class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-navy-soft hover:bg-crimson-coral text-border-subtle hover:text-white transition-colors cursor-pointer">100% After</button>
             </div>
+          </div>
+          <div id="case-single-footer" class="p-3 bg-navy-dark/95 text-center border-t border-navy-soft hidden items-center justify-between px-4">
+            <p class="text-[11px] text-border-subtle font-medium flex items-center gap-1">
+              <span class="material-symbols-outlined text-crimson-coral text-[14px]">verified</span>
+              <span>Clinical Treatment Outcome • Sai Dento Care Nandyal</span>
+            </p>
+            <span class="px-2.5 py-0.5 rounded-full bg-navy-soft text-border-subtle text-[10px] font-bold">Case Study</span>
           </div>
         </div>
       </div>
@@ -3334,6 +3341,7 @@ function initSliderPointerEvents() {
   if (!container) return;
 
   function handlePointer(e) {
+    if (activeGalleryCase !== 0) return;
     const rect = container.getBoundingClientRect();
     const clientX = e.clientX !== undefined ? e.clientX : (e.touches && e.touches[0] ? e.touches[0].clientX : 0);
     const x = clientX - rect.left;
@@ -3365,6 +3373,7 @@ function initSliderPointerEvents() {
 }
 
 function handleSliderMove(e, container) {
+  if (activeGalleryCase !== 0) return;
   const rect = container.getBoundingClientRect();
   const x = e.clientX - rect.left;
   const pct = Math.max(0, Math.min(100, (x / rect.width) * 100));
@@ -3372,6 +3381,7 @@ function handleSliderMove(e, container) {
 }
 
 function handleSliderTouch(e, container) {
+  if (activeGalleryCase !== 0) return;
   if (!e.touches || e.touches.length === 0) return;
   const rect = container.getBoundingClientRect();
   const x = e.touches[0].clientX - rect.left;
@@ -3455,10 +3465,44 @@ function switchGalleryCase(index) {
   // Update images in slider
   const afterImg = document.getElementById('slider-after-img');
   const beforeImg = document.getElementById('slider-before-img');
+  const divider = document.getElementById('slider-divider');
+  const badges = document.getElementById('slider-badges');
+  const sliderControlsFooter = document.getElementById('slider-controls-footer');
+  const caseSingleFooter = document.getElementById('case-single-footer');
+  const sliderContainer = document.getElementById('featured-slider');
+  const beforeWrapper = document.getElementById('slider-before-wrapper');
+
   if (afterImg) afterImg.src = c.afterImg;
   if (beforeImg) beforeImg.src = c.beforeImg;
 
-  setSliderPercent(100);
+  if (index === 0) {
+    // Case 1 (Current Image): Interactive Before & After Reveal Slider ACTIVE
+    if (divider) divider.classList.remove('hidden');
+    if (badges) badges.classList.remove('hidden');
+    if (sliderControlsFooter) sliderControlsFooter.classList.remove('hidden');
+    if (caseSingleFooter) caseSingleFooter.classList.add('hidden');
+    if (sliderContainer) {
+      sliderContainer.classList.add('ba-slider-container');
+      sliderContainer.style.cursor = 'ew-resize';
+    }
+    setSliderPercent(100);
+  } else {
+    // Case 2, 3, 4 (Other Images): NO Before/After Slider
+    if (divider) divider.classList.add('hidden');
+    if (badges) badges.classList.add('hidden');
+    if (sliderControlsFooter) sliderControlsFooter.classList.add('hidden');
+    if (caseSingleFooter) {
+      caseSingleFooter.classList.remove('hidden');
+      caseSingleFooter.classList.add('flex');
+    }
+    if (sliderContainer) {
+      sliderContainer.classList.remove('ba-slider-container');
+      sliderContainer.style.cursor = 'default';
+    }
+    if (beforeWrapper) {
+      beforeWrapper.style.clipPath = 'polygon(0 0, 100% 0, 100% 100%, 0 100%)';
+    }
+  }
 }
 
 // -----------------------------------------------------------------------------
