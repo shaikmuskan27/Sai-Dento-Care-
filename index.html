@@ -1137,7 +1137,7 @@ body.modal-open {
             <img id="slider-after-img" src="assets/case1_after.jpg?v=3" alt="After Transformation by Sai Dento Care" class="absolute inset-0 w-full h-full object-cover select-none pointer-events-none" />
 
             <!-- Layer 2: BEFORE image (Top Layer, dynamically clipped from 0 to pct%) -->
-            <div id="slider-before-wrapper" class="absolute inset-0 w-full h-full overflow-hidden select-none pointer-events-none" style="clip-path: polygon(0 0, 90% 0, 90% 100%, 0 100%);">
+            <div id="slider-before-wrapper" class="absolute inset-0 w-full h-full overflow-hidden select-none pointer-events-none" style="clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);">
               <img id="slider-before-img" src="assets/case1_before.jpg?v=3" alt="Before Transformation by Sai Dento Care" class="w-full h-full object-cover select-none pointer-events-none" />
             </div>
 
@@ -1152,7 +1152,7 @@ body.modal-open {
             </div>
 
             <!-- Central Split Divider Handle -->
-            <div class="absolute inset-y-0 -translate-x-1/2 w-0.5 bg-clinical-white shadow-2xl flex items-center justify-center pointer-events-none z-10" id="slider-divider" style="left: 90%;">
+            <div class="absolute inset-y-0 -translate-x-1/2 w-0.5 bg-clinical-white shadow-2xl flex items-center justify-center pointer-events-none z-10" id="slider-divider" style="left: 100%;">
               <div class="w-9 h-9 rounded-full bg-clinical-white text-crimson-coral flex items-center justify-center shadow-2xl border-2 border-crimson-coral">
                 <span class="material-symbols-outlined text-[18px]">compare_arrows</span>
               </div>
@@ -1164,9 +1164,9 @@ body.modal-open {
               <span>Slide / Drag to reveal Before &amp; After</span>
             </p>
             <div class="flex items-center gap-1.5">
-              <button type="button" id="preset-btn-before" onclick="setSliderPercent(90)" class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-crimson-coral text-white transition-colors cursor-pointer shadow-sm">Before (90%)</button>
-              <button type="button" id="preset-btn-50" onclick="setSliderPercent(50)" class="px-2 py-0.5 rounded text-[10px] font-bold bg-navy-soft hover:bg-crimson-coral text-border-subtle hover:text-white transition-colors cursor-pointer">50%</button>
-              <button type="button" id="preset-btn-after" onclick="setSliderPercent(25)" class="px-2 py-0.5 rounded text-[10px] font-bold bg-navy-soft hover:bg-crimson-coral text-border-subtle hover:text-white transition-colors cursor-pointer">After (25%)</button>
+              <button type="button" id="preset-btn-before" onclick="setSliderPercent(100)" class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-crimson-coral text-white transition-colors cursor-pointer shadow-sm">100% Before</button>
+              <button type="button" id="preset-btn-50" onclick="setSliderPercent(50)" class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-navy-soft hover:bg-crimson-coral text-border-subtle hover:text-white transition-colors cursor-pointer">50% Split</button>
+              <button type="button" id="preset-btn-after" onclick="setSliderPercent(0)" class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-navy-soft hover:bg-crimson-coral text-border-subtle hover:text-white transition-colors cursor-pointer">100% After</button>
             </div>
           </div>
         </div>
@@ -3321,16 +3321,54 @@ function serviceModalAskAi() {
 }
 
 // -----------------------------------------------------------------------------
-// 10. INTERACTIVE BEFORE / AFTER SLIDER & CASE SWITCHER
+// 10. INTERACTIVE BEFORE / AFTER SLIDER & CASE SWITCHER (0% TO 100% FULL MOVEMENT)
 // -----------------------------------------------------------------------------
+let isSliderDragging = false;
+
 function initBeforeAfterSlider() {
-  setSliderPercent(90);
+  setSliderPercent(100);
+  initSliderPointerEvents();
+}
+
+function initSliderPointerEvents() {
+  const container = document.getElementById('featured-slider');
+  if (!container) return;
+
+  function handlePointer(e) {
+    const rect = container.getBoundingClientRect();
+    const clientX = e.clientX !== undefined ? e.clientX : (e.touches && e.touches[0] ? e.touches[0].clientX : 0);
+    const x = clientX - rect.left;
+    const pct = Math.max(0, Math.min(100, (x / rect.width) * 100));
+    setSliderPercent(pct);
+  }
+
+  container.addEventListener('pointerdown', (e) => {
+    isSliderDragging = true;
+    try { container.setPointerCapture(e.pointerId); } catch (_) {}
+    handlePointer(e);
+  });
+
+  container.addEventListener('pointermove', (e) => {
+    if (isSliderDragging) {
+      handlePointer(e);
+    }
+  });
+
+  const stopDrag = (e) => {
+    if (isSliderDragging) {
+      isSliderDragging = false;
+      try { container.releasePointerCapture(e.pointerId); } catch (_) {}
+    }
+  };
+
+  container.addEventListener('pointerup', stopDrag);
+  container.addEventListener('pointercancel', stopDrag);
 }
 
 function handleSliderMove(e, container) {
   const rect = container.getBoundingClientRect();
   const x = e.clientX - rect.left;
-  const pct = Math.max(5, Math.min(95, (x / rect.width) * 100));
+  const pct = Math.max(0, Math.min(100, (x / rect.width) * 100));
   updateSliderPosition(pct);
 }
 
@@ -3338,27 +3376,50 @@ function handleSliderTouch(e, container) {
   if (!e.touches || e.touches.length === 0) return;
   const rect = container.getBoundingClientRect();
   const x = e.touches[0].clientX - rect.left;
-  const pct = Math.max(5, Math.min(95, (x / rect.width) * 100));
+  const pct = Math.max(0, Math.min(100, (x / rect.width) * 100));
   updateSliderPosition(pct);
 }
 
 function setSliderPercent(pct) {
   updateSliderPosition(pct);
-  const b90 = document.getElementById('preset-btn-before');
+  const b100 = document.getElementById('preset-btn-before');
   const b50 = document.getElementById('preset-btn-50');
-  const b25 = document.getElementById('preset-btn-after');
-  if (b90 && b50 && b25) {
-    b90.className = Math.abs(pct - 90) < 6 ? "px-2.5 py-0.5 rounded text-[10px] font-bold bg-crimson-coral text-white transition-colors cursor-pointer shadow-sm" : "px-2.5 py-0.5 rounded text-[10px] font-bold bg-navy-soft hover:bg-crimson-coral text-border-subtle hover:text-white transition-colors cursor-pointer";
-    b50.className = Math.abs(pct - 50) < 6 ? "px-2.5 py-0.5 rounded text-[10px] font-bold bg-crimson-coral text-white transition-colors cursor-pointer shadow-sm" : "px-2.5 py-0.5 rounded text-[10px] font-bold bg-navy-soft hover:bg-crimson-coral text-border-subtle hover:text-white transition-colors cursor-pointer";
-    b25.className = Math.abs(pct - 25) < 6 ? "px-2.5 py-0.5 rounded text-[10px] font-bold bg-crimson-coral text-white transition-colors cursor-pointer shadow-sm" : "px-2.5 py-0.5 rounded text-[10px] font-bold bg-navy-soft hover:bg-crimson-coral text-border-subtle hover:text-white transition-colors cursor-pointer";
+  const b0 = document.getElementById('preset-btn-after');
+  if (b100 && b50 && b0) {
+    b100.className = pct >= 75 
+      ? "px-2.5 py-0.5 rounded text-[10px] font-bold bg-crimson-coral text-white transition-colors cursor-pointer shadow-sm" 
+      : "px-2.5 py-0.5 rounded text-[10px] font-bold bg-navy-soft hover:bg-crimson-coral text-border-subtle hover:text-white transition-colors cursor-pointer";
+    b50.className = (pct > 25 && pct < 75) 
+      ? "px-2.5 py-0.5 rounded text-[10px] font-bold bg-crimson-coral text-white transition-colors cursor-pointer shadow-sm" 
+      : "px-2.5 py-0.5 rounded text-[10px] font-bold bg-navy-soft hover:bg-crimson-coral text-border-subtle hover:text-white transition-colors cursor-pointer";
+    b0.className = pct <= 25 
+      ? "px-2.5 py-0.5 rounded text-[10px] font-bold bg-crimson-coral text-white transition-colors cursor-pointer shadow-sm" 
+      : "px-2.5 py-0.5 rounded text-[10px] font-bold bg-navy-soft hover:bg-crimson-coral text-border-subtle hover:text-white transition-colors cursor-pointer";
   }
 }
 
 function updateSliderPosition(pct) {
+  pct = Math.max(0, Math.min(100, pct));
   const divider = document.getElementById('slider-divider');
   const beforeWrapper = document.getElementById('slider-before-wrapper');
-  if (divider) divider.style.left = pct + '%';
-  if (beforeWrapper) beforeWrapper.style.clipPath = `polygon(0 0, ${pct}% 0, ${pct}% 100%, 0 100%)`;
+  
+  if (beforeWrapper) {
+    beforeWrapper.style.clipPath = `polygon(0 0, ${pct}% 0, ${pct}% 100%, 0 100%)`;
+  }
+  
+  if (divider) {
+    divider.style.left = pct + '%';
+    const handle = divider.querySelector('div');
+    if (handle) {
+      if (pct <= 4) {
+        handle.style.transform = `translateX(${18 - (pct / 4) * 18}px)`;
+      } else if (pct >= 96) {
+        handle.style.transform = `translateX(-${18 - ((100 - pct) / 4) * 18}px)`;
+      } else {
+        handle.style.transform = 'none';
+      }
+    }
+  }
 }
 
 function switchGalleryCase(index) {
@@ -3402,7 +3463,7 @@ function switchGalleryCase(index) {
   if (afterImg) afterImg.src = c.afterImg;
   if (beforeImg) beforeImg.src = c.beforeImg;
 
-  setSliderPercent(90);
+  setSliderPercent(100);
 }
 
 // -----------------------------------------------------------------------------
