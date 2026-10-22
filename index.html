@@ -1165,7 +1165,6 @@ body.modal-open {
             </p>
             <div class="flex items-center gap-1.5">
               <button type="button" id="preset-btn-before" onclick="setSliderPercent(100)" class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-crimson-coral text-white transition-colors cursor-pointer shadow-sm">100% Before</button>
-              <button type="button" id="preset-btn-50" onclick="setSliderPercent(50)" class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-navy-soft hover:bg-crimson-coral text-border-subtle hover:text-white transition-colors cursor-pointer">50% Split</button>
               <button type="button" id="preset-btn-after" onclick="setSliderPercent(0)" class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-navy-soft hover:bg-crimson-coral text-border-subtle hover:text-white transition-colors cursor-pointer">100% After</button>
             </div>
           </div>
@@ -3383,16 +3382,12 @@ function handleSliderTouch(e, container) {
 function setSliderPercent(pct) {
   updateSliderPosition(pct);
   const b100 = document.getElementById('preset-btn-before');
-  const b50 = document.getElementById('preset-btn-50');
   const b0 = document.getElementById('preset-btn-after');
-  if (b100 && b50 && b0) {
-    b100.className = pct >= 75 
+  if (b100 && b0) {
+    b100.className = pct >= 50 
       ? "px-2.5 py-0.5 rounded text-[10px] font-bold bg-crimson-coral text-white transition-colors cursor-pointer shadow-sm" 
       : "px-2.5 py-0.5 rounded text-[10px] font-bold bg-navy-soft hover:bg-crimson-coral text-border-subtle hover:text-white transition-colors cursor-pointer";
-    b50.className = (pct > 25 && pct < 75) 
-      ? "px-2.5 py-0.5 rounded text-[10px] font-bold bg-crimson-coral text-white transition-colors cursor-pointer shadow-sm" 
-      : "px-2.5 py-0.5 rounded text-[10px] font-bold bg-navy-soft hover:bg-crimson-coral text-border-subtle hover:text-white transition-colors cursor-pointer";
-    b0.className = pct <= 25 
+    b0.className = pct < 50 
       ? "px-2.5 py-0.5 rounded text-[10px] font-bold bg-crimson-coral text-white transition-colors cursor-pointer shadow-sm" 
       : "px-2.5 py-0.5 rounded text-[10px] font-bold bg-navy-soft hover:bg-crimson-coral text-border-subtle hover:text-white transition-colors cursor-pointer";
   }
