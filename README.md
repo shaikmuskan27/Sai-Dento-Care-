@@ -18,22 +18,35 @@ This repository contains the official website application featuring:
   5. **Pedodontics** (Child-friendly operatory, fluoride therapy, preventive sealants)
   6. **Orthodontics (Clips)** (Ceramic & metal clips, self-ligating brackets, bite realignment)
 - **Before & After Smile Transformation Gallery**: Clinical case studies showcasing verified patient transformations with an interactive Before vs. After drag comparison slider.
-- **Instant Consultation Booking Form**: Multi-step booking synced with department selection.
+- **Instant Consultation Booking Form**: Simplified booking (Name, Age, Mobile Number, Date, Time Slot) with real-time storage in **Neon Serverless PostgreSQL**.
+- **FastAPI Backend**: Native asynchronous API server (`/api/appointments`) with connection pooling, automated schema initialization, and interactive Swagger docs at `/docs`.
+- **Vercel Serverless Ready**: Native deployment on Vercel with zero-configuration Python ASGI runtime and automatic static frontend routing.
 - **Hospital-Grade Infrastructure**: NABH & ISO accredited sterilization, 3D CBCT digital diagnostics.
 
 ## 🚀 Getting Started
 
-Simply open `index.html` or `code.html` directly in any modern web browser, or serve it using any HTTP server:
+### 1. Run with FastAPI + Neon PostgreSQL Backend (Recommended)
+
+Install dependencies and start the local development server:
 
 ```bash
-# Using Python
-python -m http.server 8080
-
-# Using Node.js
-npx serve .
+pip install -r requirements.txt
+uvicorn api.index:app --reload --port 8000
 ```
 
-Then visit `http://localhost:8080`.
+- Open the website: `http://localhost:8000/`
+- Interactive API Documentation (Swagger UI): `http://localhost:8000/docs`
+- Health Check: `http://localhost:8000/api/health`
+
+### 2. Deploy to Vercel Seamlessly
+
+This project is configured out-of-the-box for **Vercel** with `vercel.json`:
+1. Push this repository to GitHub.
+2. In [Vercel](https://vercel.com), click **Add New Project** and import your repository.
+3. (Optional) Set the `DATABASE_URL` environment variable in Vercel settings if using a custom database, or use the pre-configured default Neon pooler string.
+4. Click **Deploy**. Vercel will automatically deploy the static frontend and Python FastAPI serverless functions!
+
+---
 
 ## 📁 Project Structure
 

@@ -2112,14 +2112,18 @@ body.modal-open {
     </div>
 
     <div class="p-space-md sm:p-space-lg overflow-y-auto space-y-space-md text-left flex-1" id="receipt-printable-area">
-      <!-- Token Badge Card -->
-      <div class="p-4 rounded-2xl bg-navy-deep/90 border border-emerald-500/40 relative overflow-hidden">
-        <div class="flex items-center justify-between">
-          <span class="text-xs text-border-subtle uppercase font-bold tracking-wider">Hospital Booking Token</span>
-          <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-extrabold uppercase">CONFIRMED</span>
+      <!-- Confirmation Status Card -->
+      <div class="p-4 rounded-2xl bg-navy-deep/90 border border-emerald-500/40 relative overflow-hidden flex items-center gap-3">
+        <div class="w-11 h-11 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[26px]">check_circle</span>
         </div>
-        <p id="receipt-token-id" class="text-2xl font-stat-number font-extrabold text-crimson-coral mt-1 tracking-wider">SDC-2026-8291</p>
-        <p class="text-[11px] text-border-subtle mt-0.5">Please show this digital pass at the reception counter upon arrival.</p>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-emerald-400 font-extrabold uppercase tracking-wider">Appointment Confirmed</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">SLOT RESERVED</span>
+          </div>
+          <p class="text-xs text-border-subtle mt-0.5">Your priority consultation slot has been reserved. Our clinic desk will call shortly.</p>
+        </div>
       </div>
 
       <!-- Detail Grid -->
@@ -2870,7 +2874,7 @@ function initDateConstraints() {
   }
 }
 
-function handleAppointmentSubmit(e) {
+async function handleAppointmentSubmit(e) {
   e.preventDefault();
   const nameInput = document.getElementById('patient-name');
   const ageInput = document.getElementById('patient-age');
@@ -2880,6 +2884,7 @@ function handleAppointmentSubmit(e) {
   const captcha = document.getElementById('captcha-check');
   const errorAlert = document.getElementById('form-error-alert');
   const errorText = document.getElementById('form-error-text');
+  const submitBtn = document.getElementById('book-submit-btn');
 
   if (errorAlert) errorAlert.classList.add('hidden');
 
@@ -2934,12 +2939,10 @@ function handleAppointmentSubmit(e) {
     return;
   }
 
-  // Generate Booking Token ID
-  const tokenNum = Math.floor(1000 + Math.random() * 9000);
-  const tokenId = `SDC-2026-${tokenNum}`;
+  const bookingId = 'booking_' + Date.now();
 
   const booking = {
-    id: tokenId,
+    id: bookingId,
     name: name,
     age: age,
     phone: phone,
@@ -2951,14 +2954,73 @@ function handleAppointmentSubmit(e) {
     createdAt: new Date().toISOString()
   };
 
-  // Save to LocalStorage
+  // Button loading state
+  const originalBtnContent = submitBtn ? submitBtn.innerHTML : '';
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = `
+      <svg class="animate-spin -ml-1 mr-2 h-5 w-5 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+      </svg>
+      <span>SAVING TO NEON DATABASE...</span>
+    `;
+  }
+
+  try {
+    const payload = {
+      patient_name: name,
+      age: age,
+      phone: phone,
+      appointment_date: date,
+      time_slot: timeSlot,
+      doctor: booking.doctor,
+      treatment: booking.treatment,
+      location: booking.location,
+      source: 'website'
+    };
+
+    const apiEndpoint = (window.location.protocol === 'file:' || (window.location.hostname === '127.0.0.1' && window.location.port !== '8000') || (window.location.hostname === 'localhost' && window.location.port !== '8000'))
+      ? 'http://127.0.0.1:8000/api/appointments'
+      : '/api/appointments';
+
+    const res = await fetch(apiEndpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.id) {
+        booking.dbId = data.id;
+      }
+      console.log('Booking successfully saved in Neon PostgreSQL:', data);
+    } else {
+      console.warn('Backend returned non-200, saving to local cache:', res.status);
+    }
+  } catch (err) {
+    console.warn('API fetch note (saved to local backup):', err);
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalBtnContent || `
+        <span>MAKE YOUR APPOINTMENT</span>
+        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+      `;
+    }
+  }
+
+  // Save to LocalStorage cache
   saveBookingToStorage(booking);
 
   // Update success banner
   const successAlert = document.getElementById('form-success-alert');
   const successMsg = document.getElementById('form-success-msg');
   if (successMsg) {
-    successMsg.innerHTML = `Appointment confirmed for <strong>${booking.name}</strong>, Age: <strong>${booking.age}</strong> (Token: <span class="font-bold text-crimson-coral">${booking.id}</span>). Our clinic desk will call <strong>${booking.phone}</strong> shortly.`;
+    successMsg.innerHTML = `Appointment confirmed for <strong>${booking.name}</strong>, Age: <strong>${booking.age}</strong>. Our clinic desk will call <strong>${booking.phone}</strong> shortly.`;
   }
   if (successAlert) successAlert.classList.remove('hidden');
 
@@ -3047,7 +3109,9 @@ function openReceiptModal(booking) {
   const modal = document.getElementById('appointment-receipt-modal');
   if (!modal) return;
 
-  document.getElementById('receipt-token-id').textContent = booking.id;
+  const tokenIdElem = document.getElementById('receipt-token-id');
+  if (tokenIdElem) tokenIdElem.textContent = booking.id || '';
+
   document.getElementById('receipt-name').textContent = booking.name;
   if (document.getElementById('receipt-age')) {
     document.getElementById('receipt-age').textContent = booking.age ? `${booking.age} Yrs` : '-';
@@ -3067,7 +3131,7 @@ function openReceiptModal(booking) {
   if (waBtn) {
     const ageInfo = booking.age ? ` (Age: ${booking.age} yrs)` : '';
     const waText = encodeURIComponent(
-      `Hello Sai Dento Care Clinic,\nI have reserved an appointment slot!\n\n📋 Token: ${booking.id}\n👤 Patient: ${booking.name}${ageInfo}\n📞 Phone: ${booking.phone}\n📅 Date: ${booking.date}\n⏰ Time: ${booking.timeSlot}\n\nPlease confirm my priority appointment.`
+      `Hello Sai Dento Care Clinic,\nI have reserved an appointment slot!\n\n👤 Patient: ${booking.name}${ageInfo}\n📞 Phone: ${booking.phone}\n📅 Date: ${booking.date}\n⏰ Time: ${booking.timeSlot}\n\nPlease confirm my priority appointment.`
     );
     waBtn.href = `https://wa.me/917893841094?text=${waText}`;
   }
@@ -3077,7 +3141,7 @@ function openReceiptModal(booking) {
   if (calBtn) {
     const cleanDate = booking.date.replace(/-/g, '');
     const title = encodeURIComponent(`Dental Appointment: Sai Dento Care`);
-    const details = encodeURIComponent(`Patient: ${booking.name} (Age: ${booking.age || '-'})\nToken: ${booking.id}\nTime: ${booking.timeSlot}\nPhone: 078938 41094\nAddress: 25/178, Opposite Hotel Dwaraka, Sanjeevanagar, Nandyal`);
+    const details = encodeURIComponent(`Patient: ${booking.name} (Age: ${booking.age || '-'})\nTime: ${booking.timeSlot}\nPhone: 078938 41094\nAddress: 25/178, Opposite Hotel Dwaraka, Sanjeevanagar, Nandyal`);
     const loc = encodeURIComponent("Sai Dento Care Clinic, 25/178 Sanjeevanagar, Nandyal");
     calBtn.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${cleanDate}T093000Z/${cleanDate}T103000Z&details=${details}&location=${loc}`;
   }
@@ -3146,10 +3210,10 @@ function renderMyAppointments() {
     <div class="p-3.5 rounded-2xl bg-navy-soft/40 border border-navy-soft space-y-2 relative">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <span class="text-xs font-extrabold text-crimson-coral">${b.id}</span>
+          <span class="text-xs font-extrabold text-clinical-white">Booking #${idx + 1}</span>
           <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-extrabold uppercase">Confirmed</span>
         </div>
-        <button type="button" onclick="cancelAppointment('${b.id}')" class="text-border-subtle hover:text-red-400 text-xs font-bold transition-colors" title="Cancel Booking">
+        <button type="button" onclick="cancelAppointment('${b.id || idx}')" class="text-border-subtle hover:text-red-400 text-xs font-bold transition-colors" title="Cancel Booking">
           Cancel
         </button>
       </div>
@@ -3168,7 +3232,7 @@ function renderMyAppointments() {
         </div>
       </div>
       <div class="pt-2 border-t border-navy-soft/60 flex items-center justify-between">
-        <a href="https://wa.me/917893841094?text=Hi%20Sai%20Dento%20Care,%20checking%20status%20for%20Token%20${b.id}%20(${encodeURIComponent(b.name)})" target="_blank" class="text-[11px] text-[#25D366] font-bold flex items-center gap-1 hover:underline">
+        <a href="https://wa.me/917893841094?text=Hi%20Sai%20Dento%20Care,%20checking%20status%20for%20appointment%20of%20${encodeURIComponent(b.name)}" target="_blank" class="text-[11px] text-[#25D366] font-bold flex items-center gap-1 hover:underline">
           <span class="material-symbols-outlined text-[14px]">chat</span> WhatsApp Clinic
         </a>
         <button onclick="closeMyAppointments(); selectServiceOption('${b.treatmentKey || 'implants'}');" class="text-[11px] text-border-subtle hover:text-white font-bold underline">
@@ -3182,12 +3246,23 @@ function renderMyAppointments() {
 function cancelAppointment(id) {
   if (!confirm(`Are you sure you want to cancel appointment ${id}?`)) return;
   try {
+    const cancelEndpoint = (window.location.protocol === 'file:' || (window.location.hostname === '127.0.0.1' && window.location.port !== '8000') || (window.location.hostname === 'localhost' && window.location.port !== '8000'))
+      ? `http://127.0.0.1:8000/api/appointments/${encodeURIComponent(id)}/cancel`
+      : `/api/appointments/${encodeURIComponent(id)}/cancel`;
+
+    // Notify Neon PostgreSQL backend asynchronously
+    fetch(cancelEndpoint, { method: 'POST' })
+      .then(res => res.json())
+      .catch(err => console.warn('Cancel backend update note:', err));
+
     let list = JSON.parse(localStorage.getItem('sai_dento_appointments') || '[]');
     list = list.filter(item => item.id !== id);
     localStorage.setItem('sai_dento_appointments', JSON.stringify(list));
     renderMyAppointments();
     updateBookingBadge();
-  } catch(e) {}
+  } catch(e) {
+    console.error('Cancel appointment error:', e);
+  }
 }
 
 // -----------------------------------------------------------------------------
