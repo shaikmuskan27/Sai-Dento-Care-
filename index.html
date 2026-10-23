@@ -331,72 +331,35 @@ body.modal-open {
 <form class="space-y-space-md" id="clinic-appointment-form" onsubmit="handleAppointmentSubmit(event)" novalidate>
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md">
   <!-- Patient Name -->
-  <div class="flex items-center gap-space-xs bg-clinical-surface rounded-lg px-space-md py-space-sm focus-within:ring-2 focus-within:ring-crimson-coral border border-border-subtle/70">
+  <div class="col-span-1 md:col-span-2 lg:col-span-2 flex items-center gap-space-xs bg-clinical-surface rounded-lg px-space-md py-space-sm focus-within:ring-2 focus-within:ring-crimson-coral border border-border-subtle/70">
     <span class="material-symbols-outlined text-crimson-coral text-[20px]">person</span>
     <input id="patient-name" name="patientName" class="w-full bg-transparent outline-none text-text-dark font-body-md text-xs uppercase tracking-wider font-semibold placeholder:text-text-muted" placeholder="PATIENT FULL NAME *" required="" type="text"/>
   </div>
-  <!-- Email -->
-  <div class="flex items-center gap-space-xs bg-clinical-surface rounded-lg px-space-md py-space-sm focus-within:ring-2 focus-within:ring-crimson-coral border border-border-subtle/70">
-    <span class="material-symbols-outlined text-crimson-coral text-[20px]">mail</span>
-    <input id="patient-email" name="patientEmail" class="w-full bg-transparent outline-none text-text-dark font-body-md text-xs uppercase tracking-wider font-semibold placeholder:text-text-muted" placeholder="EMAIL ADDRESS *" required="" type="email"/>
+  <!-- Patient Age -->
+  <div class="col-span-1 md:col-span-1 lg:col-span-1 flex items-center gap-space-xs bg-clinical-surface rounded-lg px-space-md py-space-sm focus-within:ring-2 focus-within:ring-crimson-coral border border-border-subtle/70">
+    <span class="material-symbols-outlined text-crimson-coral text-[20px]">cake</span>
+    <input id="patient-age" name="patientAge" class="w-full bg-transparent outline-none text-text-dark font-body-md text-xs uppercase tracking-wider font-semibold placeholder:text-text-muted" placeholder="AGE *" required="" type="number" min="1" max="120"/>
   </div>
-  <!-- Phone -->
-  <div class="flex items-center gap-space-xs bg-clinical-surface rounded-lg px-space-md py-space-sm focus-within:ring-2 focus-within:ring-crimson-coral border border-border-subtle/70">
+  <!-- Phone Number -->
+  <div class="col-span-1 md:col-span-1 lg:col-span-1 flex items-center gap-space-xs bg-clinical-surface rounded-lg px-space-md py-space-sm focus-within:ring-2 focus-within:ring-crimson-coral border border-border-subtle/70">
     <span class="material-symbols-outlined text-crimson-coral text-[20px]">call</span>
-    <input id="patient-phone" name="patientPhone" class="w-full bg-transparent outline-none text-text-dark font-body-md text-xs uppercase tracking-wider font-semibold placeholder:text-text-muted" placeholder="MOBILE (10 DIGITS) *" required="" type="tel" maxlength="14"/>
+    <input id="patient-phone" name="patientPhone" class="w-full bg-transparent outline-none text-text-dark font-body-md text-xs uppercase tracking-wider font-semibold placeholder:text-text-muted" placeholder="PHONE NUMBER (10 DIGITS) *" required="" type="tel" maxlength="14"/>
   </div>
   <!-- Preferred Date -->
-  <div class="flex items-center gap-space-xs bg-clinical-surface rounded-lg px-space-md py-space-sm focus-within:ring-2 focus-within:ring-crimson-coral border border-border-subtle/70">
+  <div class="col-span-1 md:col-span-1 lg:col-span-1 flex items-center gap-space-xs bg-clinical-surface rounded-lg px-space-md py-space-sm focus-within:ring-2 focus-within:ring-crimson-coral border border-border-subtle/70">
     <span class="material-symbols-outlined text-crimson-coral text-[20px]">calendar_today</span>
     <input id="appointment-date" name="appointmentDate" class="w-full bg-transparent outline-none text-text-dark font-body-md text-xs uppercase tracking-wider font-semibold cursor-pointer" required="" type="date"/>
   </div>
-  <!-- Preferred Time Slot -->
-  <div class="flex items-center gap-space-xs bg-clinical-surface rounded-lg px-space-md py-space-sm focus-within:ring-2 focus-within:ring-crimson-coral border border-border-subtle/70">
+  <!-- Preferred Time -->
+  <div class="col-span-1 md:col-span-1 lg:col-span-1 flex items-center gap-space-xs bg-clinical-surface rounded-lg px-space-md py-space-sm focus-within:ring-2 focus-within:ring-crimson-coral border border-border-subtle/70">
     <span class="material-symbols-outlined text-crimson-coral text-[20px]">schedule</span>
-    <select id="time-slot-select" name="timeSlot" class="w-full bg-transparent outline-none text-text-dark font-body-md text-xs uppercase tracking-wider cursor-pointer font-semibold">
-      <option value="Morning (09:30 AM - 01:00 PM)">Morning Slot (09:30 AM - 01:00 PM)</option>
-      <option value="Afternoon (02:00 PM - 05:00 PM)">Afternoon Slot (02:00 PM - 05:00 PM)</option>
-      <option value="Evening (05:00 PM - 08:30 PM)">Evening Slot (05:00 PM - 08:30 PM)</option>
-      <option value="Emergency Immediate">Emergency / Immediate Slot</option>
+    <select id="time-slot-select" name="timeSlot" class="w-full bg-transparent outline-none text-text-dark font-body-md text-xs uppercase tracking-wider cursor-pointer font-semibold" required="">
+      <option value="Morning Slot (09:30 AM - 01:00 PM)">MORNING SLOT (09:30 AM - 01:00 PM)</option>
+      <option value="Afternoon Slot (02:00 PM - 05:00 PM)">AFTERNOON SLOT (02:00 PM - 05:00 PM)</option>
+      <option value="Evening Slot (05:00 PM - 08:30 PM)">EVENING SLOT (05:00 PM - 08:30 PM)</option>
+      <option value="Emergency / Immediate Slot">EMERGENCY / IMMEDIATE SLOT</option>
     </select>
   </div>
-  <!-- Preferred Doctor -->
-  <div class="flex items-center gap-space-xs bg-clinical-surface rounded-lg px-space-md py-space-sm focus-within:ring-2 focus-within:ring-crimson-coral border border-border-subtle/70">
-    <span class="material-symbols-outlined text-crimson-coral text-[20px]">stethoscope</span>
-    <select id="doctor-select" name="doctor" class="w-full bg-transparent outline-none text-text-dark font-body-md text-xs uppercase tracking-wider cursor-pointer font-semibold">
-      <option value="Any Available Senior Specialist">Any Available Senior Specialist</option>
-      <option value="Dr. M. Sai Kumar (Implantologist)">Dr. M. Sai Kumar, BDS (Implantologist &amp; Oral Surgeon)</option>
-      <option value="Dr. Ch. Sumanthi (Endodontist)">Dr. Ch. Sumanthi, MDS (Endodontist &amp; Smile Architect)</option>
-    </select>
-  </div>
-  <!-- Treatment Select -->
-  <div class="md:col-span-2 flex items-center gap-space-xs bg-clinical-surface rounded-lg px-space-md py-space-sm focus-within:ring-2 focus-within:ring-crimson-coral border border-border-subtle/70">
-    <span class="material-symbols-outlined text-crimson-coral text-[20px]">folder_special</span>
-    <select id="treatment-select" name="treatment" class="w-full bg-transparent outline-none text-text-dark font-body-md text-xs uppercase tracking-wider cursor-pointer font-semibold">
-      <option value="checkup">FREE DENTAL CHECKUP &amp; 3D X-RAY</option>
-      <option value="implants">1. DENTAL IMPLANTS (3D Guided Flapless)</option>
-      <option value="smile">2. SMILE DESIGNING (Digital Smile Design &amp; Veneers)</option>
-      <option value="rehab">3. FULL MOUTH REHABILITATION (All-on-4 / All-on-6 in 72 Hrs)</option>
-      <option value="rct">4. LASER ROUTE CANAL TREATMENT (Single-Sitting Painless)</option>
-      <option value="pedodontics">5. PEDODONTICS (KIDS DENTAL CARE &amp; CAVITY PREVENT)</option>
-      <option value="orthodontics">6. ORTHODONTICS (CERAMIC &amp; SELF-LIGATING CLIPS)</option>
-      <option value="emergency">EMERGENCY TOOTHACHE RELIEF (24/7 SURGICAL CARE)</option>
-    </select>
-  </div>
-  <!-- Location Select -->
-  <div class="flex items-center gap-space-xs bg-clinical-surface rounded-lg px-space-md py-space-sm focus-within:ring-2 focus-within:ring-crimson-coral border border-border-subtle/70">
-    <span class="material-symbols-outlined text-crimson-coral text-[20px]">location_on</span>
-    <select id="clinic-location" name="location" class="w-full bg-transparent outline-none text-text-dark font-body-md text-xs uppercase tracking-wider cursor-pointer font-semibold">
-      <option value="Nandyal - Sanjeevanagar (Opp Hotel Dwaraka)">Nandyal - Sanjeevanagar (Opp Hotel Dwaraka)</option>
-      <option value="Regional Tele-Dental Consultation">Regional Video Tele-Consultation</option>
-      <option value="Home Dental Visit (Senior Citizens)">Home Dental Visit (Senior Citizens)</option>
-    </select>
-  </div>
-</div>
-<!-- Message Area -->
-<div class="flex items-start gap-space-xs bg-clinical-surface rounded-lg px-space-md py-space-sm focus-within:ring-2 focus-within:ring-crimson-coral border border-border-subtle/70">
-  <span class="material-symbols-outlined text-crimson-coral text-[20px] mt-1">notes</span>
-  <textarea id="patient-notes" name="patientNotes" class="w-full bg-transparent outline-none text-text-dark font-body-md text-xs uppercase tracking-wider resize-none font-semibold placeholder:text-text-muted" placeholder="DESCRIBE YOUR DENTAL SYMPTOMS, TOOTHACHE DURATION, OR TREATMENT GOALS (OPTIONAL)" rows="2"></textarea>
 </div>
 <!-- Bot Verification & Submit Row -->
 <div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-space-xs">
@@ -2166,24 +2129,20 @@ body.modal-open {
           <span id="receipt-name" class="font-extrabold text-clinical-white text-[13px] block mt-0.5">Patient Name</span>
         </div>
         <div class="p-2.5 rounded-xl bg-navy-soft/40 border border-navy-soft">
-          <span class="text-border-subtle block text-[10px] uppercase font-bold">Contact Mobile</span>
+          <span class="text-border-subtle block text-[10px] uppercase font-bold">Age</span>
+          <span id="receipt-age" class="font-extrabold text-clinical-white text-[13px] block mt-0.5">-</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-navy-soft/40 border border-navy-soft">
+          <span class="text-border-subtle block text-[10px] uppercase font-bold">Phone Number</span>
           <span id="receipt-phone" class="font-extrabold text-clinical-white text-[13px] block mt-0.5">+91 00000 00000</span>
         </div>
         <div class="p-2.5 rounded-xl bg-navy-soft/40 border border-navy-soft">
           <span class="text-border-subtle block text-[10px] uppercase font-bold">Scheduled Date</span>
           <span id="receipt-date" class="font-extrabold text-clinical-white text-[13px] block mt-0.5">Tomorrow</span>
         </div>
-        <div class="p-2.5 rounded-xl bg-navy-soft/40 border border-navy-soft">
+        <div class="col-span-2 p-2.5 rounded-xl bg-navy-soft/40 border border-navy-soft">
           <span class="text-border-subtle block text-[10px] uppercase font-bold">Time Window</span>
           <span id="receipt-time" class="font-extrabold text-crimson-coral text-[13px] block mt-0.5">Morning Slot</span>
-        </div>
-        <div class="col-span-2 p-2.5 rounded-xl bg-navy-soft/40 border border-navy-soft">
-          <span class="text-border-subtle block text-[10px] uppercase font-bold">Assigned Specialist</span>
-          <span id="receipt-doctor" class="font-extrabold text-clinical-white text-[13px] block mt-0.5">Dr. M. Sai Kumar (Implantologist)</span>
-        </div>
-        <div class="col-span-2 p-2.5 rounded-xl bg-navy-soft/40 border border-navy-soft">
-          <span class="text-border-subtle block text-[10px] uppercase font-bold">Treatment / Service</span>
-          <span id="receipt-treatment" class="font-extrabold text-clinical-white text-[13px] block mt-0.5">1. Dental Implants</span>
         </div>
         <div class="col-span-2 p-2.5 rounded-xl bg-navy-deep border border-navy-soft">
           <span class="text-border-subtle block text-[10px] uppercase font-bold">Clinic Address</span>
@@ -2914,14 +2873,10 @@ function initDateConstraints() {
 function handleAppointmentSubmit(e) {
   e.preventDefault();
   const nameInput = document.getElementById('patient-name');
-  const emailInput = document.getElementById('patient-email');
+  const ageInput = document.getElementById('patient-age');
   const phoneInput = document.getElementById('patient-phone');
   const dateInput = document.getElementById('appointment-date');
   const timeSelect = document.getElementById('time-slot-select');
-  const doctorSelect = document.getElementById('doctor-select');
-  const treatSelect = document.getElementById('treatment-select');
-  const locSelect = document.getElementById('clinic-location');
-  const notesInput = document.getElementById('patient-notes');
   const captcha = document.getElementById('captcha-check');
   const errorAlert = document.getElementById('form-error-alert');
   const errorText = document.getElementById('form-error-text');
@@ -2930,9 +2885,10 @@ function handleAppointmentSubmit(e) {
 
   // Validation
   const name = nameInput ? nameInput.value.trim() : '';
-  const email = emailInput ? emailInput.value.trim() : '';
+  const age = ageInput ? parseInt(ageInput.value.trim(), 10) : null;
   let phone = phoneInput ? phoneInput.value.trim() : '';
   const date = dateInput ? dateInput.value : '';
+  const timeSlot = timeSelect ? timeSelect.value : 'Morning Slot (09:30 AM - 01:00 PM)';
 
   if (!isCaptchaVerified) {
     const widget = document.getElementById('recaptcha-widget');
@@ -2948,15 +2904,14 @@ function handleAppointmentSubmit(e) {
   }
 
   if (!name || name.length < 2) {
-    showFormError("Please enter your full name.");
+    showFormError("Please enter the patient's full name.");
     if (nameInput) nameInput.focus();
     return;
   }
 
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!email || !emailRegex.test(email)) {
-    showFormError("Please enter a valid email address.");
-    if (emailInput) emailInput.focus();
+  if (!age || isNaN(age) || age < 1 || age > 120) {
+    showFormError("Please enter a valid patient age (1 - 120 years).");
+    if (ageInput) ageInput.focus();
     return;
   }
 
@@ -2986,15 +2941,13 @@ function handleAppointmentSubmit(e) {
   const booking = {
     id: tokenId,
     name: name,
-    email: email,
+    age: age,
     phone: phone,
     date: date,
-    timeSlot: timeSelect ? timeSelect.value : 'Morning Slot (09:30 AM - 01:00 PM)',
-    doctor: doctorSelect ? doctorSelect.options[doctorSelect.selectedIndex].text : 'Dr. M. Sai Kumar',
-    treatment: treatSelect ? treatSelect.options[treatSelect.selectedIndex].text : '1. Dental Implants',
-    treatmentKey: treatSelect ? treatSelect.value : 'implants',
-    location: locSelect ? locSelect.value : 'Nandyal - Sanjeevanagar',
-    notes: notesInput ? notesInput.value.trim() : '',
+    timeSlot: timeSlot,
+    doctor: 'Assigned Senior Dental Specialist',
+    treatment: 'Comprehensive Consultation & Checkup',
+    location: 'Nandyal - Sanjeevanagar (Opp Hotel Dwaraka)',
     createdAt: new Date().toISOString()
   };
 
@@ -3005,7 +2958,7 @@ function handleAppointmentSubmit(e) {
   const successAlert = document.getElementById('form-success-alert');
   const successMsg = document.getElementById('form-success-msg');
   if (successMsg) {
-    successMsg.innerHTML = `Appointment confirmed for <strong>${booking.name}</strong> (Token: <span class="font-bold text-crimson-coral">${booking.id}</span>). Our clinic desk will call <strong>${booking.phone}</strong> shortly.`;
+    successMsg.innerHTML = `Appointment confirmed for <strong>${booking.name}</strong>, Age: <strong>${booking.age}</strong> (Token: <span class="font-bold text-crimson-coral">${booking.id}</span>). Our clinic desk will call <strong>${booking.phone}</strong> shortly.`;
   }
   if (successAlert) successAlert.classList.remove('hidden');
 
@@ -3014,7 +2967,9 @@ function handleAppointmentSubmit(e) {
   resetRecaptcha();
 
   // Reset form inputs
-  if (notesInput) notesInput.value = '';
+  if (nameInput) nameInput.value = '';
+  if (ageInput) ageInput.value = '';
+  if (phoneInput) phoneInput.value = '';
 }
 
 function showFormError(msg) {
@@ -3094,17 +3049,25 @@ function openReceiptModal(booking) {
 
   document.getElementById('receipt-token-id').textContent = booking.id;
   document.getElementById('receipt-name').textContent = booking.name;
+  if (document.getElementById('receipt-age')) {
+    document.getElementById('receipt-age').textContent = booking.age ? `${booking.age} Yrs` : '-';
+  }
   document.getElementById('receipt-phone').textContent = booking.phone;
   document.getElementById('receipt-date').textContent = booking.date;
   document.getElementById('receipt-time').textContent = booking.timeSlot;
-  document.getElementById('receipt-doctor').textContent = booking.doctor;
-  document.getElementById('receipt-treatment').textContent = booking.treatment;
+  if (document.getElementById('receipt-doctor')) {
+    document.getElementById('receipt-doctor').textContent = booking.doctor || 'Senior Specialist on Duty';
+  }
+  if (document.getElementById('receipt-treatment')) {
+    document.getElementById('receipt-treatment').textContent = booking.treatment || 'Consultation & Checkup';
+  }
 
   // Pre-fill WhatsApp Confirmation link
   const waBtn = document.getElementById('receipt-whatsapp-btn');
   if (waBtn) {
+    const ageInfo = booking.age ? ` (Age: ${booking.age} yrs)` : '';
     const waText = encodeURIComponent(
-      `Hello Sai Dento Care Clinic,\nI have reserved an appointment slot!\n\n📋 Token: ${booking.id}\n👤 Patient: ${booking.name}\n📞 Phone: ${booking.phone}\n📅 Date: ${booking.date}\n⏰ Time: ${booking.timeSlot}\n👨‍⚕️ Specialist: ${booking.doctor}\n🦷 Treatment: ${booking.treatment}\n\nPlease confirm my priority appointment.`
+      `Hello Sai Dento Care Clinic,\nI have reserved an appointment slot!\n\n📋 Token: ${booking.id}\n👤 Patient: ${booking.name}${ageInfo}\n📞 Phone: ${booking.phone}\n📅 Date: ${booking.date}\n⏰ Time: ${booking.timeSlot}\n\nPlease confirm my priority appointment.`
     );
     waBtn.href = `https://wa.me/917893841094?text=${waText}`;
   }
@@ -3113,8 +3076,8 @@ function openReceiptModal(booking) {
   const calBtn = document.getElementById('receipt-calendar-btn');
   if (calBtn) {
     const cleanDate = booking.date.replace(/-/g, '');
-    const title = encodeURIComponent(`Dental Appointment: ${booking.treatment} - Sai Dento Care`);
-    const details = encodeURIComponent(`Patient: ${booking.name}\nToken: ${booking.id}\nDoctor: ${booking.doctor}\nPhone: 078938 41094\nAddress: 25/178, Opposite Hotel Dwaraka, Sanjeevanagar, Nandyal`);
+    const title = encodeURIComponent(`Dental Appointment: Sai Dento Care`);
+    const details = encodeURIComponent(`Patient: ${booking.name} (Age: ${booking.age || '-'})\nToken: ${booking.id}\nTime: ${booking.timeSlot}\nPhone: 078938 41094\nAddress: 25/178, Opposite Hotel Dwaraka, Sanjeevanagar, Nandyal`);
     const loc = encodeURIComponent("Sai Dento Care Clinic, 25/178 Sanjeevanagar, Nandyal");
     calBtn.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${cleanDate}T093000Z/${cleanDate}T103000Z&details=${details}&location=${loc}`;
   }
@@ -3193,15 +3156,15 @@ function renderMyAppointments() {
       <div class="grid grid-cols-2 gap-2 text-xs">
         <div>
           <span class="text-border-subtle block text-[10px] uppercase font-bold">Patient</span>
-          <span class="text-white font-bold">${b.name}</span>
+          <span class="text-white font-bold">${b.name} ${b.age ? `(${b.age} yrs)` : ''}</span>
         </div>
         <div>
-          <span class="text-border-subtle block text-[10px] uppercase font-bold">Date &amp; Time</span>
-          <span class="text-white font-bold">${b.date} • ${b.timeSlot.split(' ')[0]}</span>
+          <span class="text-border-subtle block text-[10px] uppercase font-bold">Phone</span>
+          <span class="text-white font-bold">${b.phone}</span>
         </div>
         <div class="col-span-2">
-          <span class="text-border-subtle block text-[10px] uppercase font-bold">Specialist &amp; Treatment</span>
-          <span class="text-white">${b.doctor} — <span class="text-crimson-coral font-bold">${b.treatment}</span></span>
+          <span class="text-border-subtle block text-[10px] uppercase font-bold">Appointment Schedule</span>
+          <span class="text-white font-bold">${b.date} • <span class="text-crimson-coral">${b.timeSlot}</span></span>
         </div>
       </div>
       <div class="pt-2 border-t border-navy-soft/60 flex items-center justify-between">
