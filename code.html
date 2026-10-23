@@ -2997,9 +2997,13 @@ async function handleAppointmentSubmit(e) {
       if (data && data.id) {
         booking.dbId = data.id;
       }
+      if (data && data.token) {
+        booking.token = data.token;
+      }
       console.log('Booking successfully saved in Neon PostgreSQL:', data);
     } else {
-      console.warn('Backend returned non-200, saving to local cache:', res.status);
+      const errText = await res.text();
+      console.warn('API returned non-200 status:', res.status, errText);
     }
   } catch (err) {
     console.warn('API fetch note (saved to local backup):', err);

@@ -1,21 +1,48 @@
 import os
+import re
+import random
 import uuid
 from contextlib import asynccontextmanager
 from typing import Optional, List
 from datetime import datetime
 
-from dotenv import load_dotenv
+import asyncpg
 from fastapi import FastAPI, APIRouter, HTTPException, Query, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
-import asyncpg
 
-# Load environment variables from .env file for local development
-load_dotenv()
+# Safe loading of .env for local development without crashing if dotenv is not in serverless runtime
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
 
-DATABASE_URL = os.getenv("DATABASE_URL")
+# Check multiple common variable names (Vercel Neon integration often sets POSTGRES_URL)
+RAW_DATABASE_URL = (
+    os.getenv("DATABASE_URL") or
+    os.getenv("POSTGRES_URL") or
+    os.getenv("POSTGRES_PRISMA_URL") or
+    os.getenv("POSTGRES_URL_NON_POOLING")
+)
+
+
+def sanitize_db_url(url: Optional[str]) -> Optional[str]:
+    """Sanitize PostgreSQL URL for asyncpg compatibility across Linux/serverless."""
+    if not url:
+        return None
+    url = url.strip()
+    # asyncpg on some Linux environments may not recognize channel_binding
+    if "channel_binding=" in url:
+        url = re.sub(r'[&?]channel_binding=[^&]*', '', url)
+        if '?' not in url and '&' in url:
+            url = url.replace('&', '?', 1)
+    return url
+
+
+DATABASE_URL = sanitize_db_url(RAW_DATABASE_URL)
 
 # Root directory for static frontend files
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -23,20 +50,21 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 async def get_db_connection():
     """Create a new database connection with SSL required for Neon."""
-    if not DATABASE_URL:
+    current_url = sanitize_db_url(
+        os.getenv("DATABASE_URL") or
+        os.getenv("POSTGRES_URL") or
+        RAW_DATABASE_URL
+    )
+    if not current_url:
         raise HTTPException(
             status_code=500,
-            detail="DATABASE_URL environment variable is not configured. Please set it in Vercel or your .env file."
+            detail="DATABASE_URL environment variable is not configured. Please set it in Vercel Project Settings."
         )
-    return await asyncpg.connect(DATABASE_URL)
+    return await asyncpg.connect(current_url)
 
 
 async def init_db():
     """Ensure appointments table and helpful indexes exist."""
-    if not DATABASE_URL:
-        print("[DB Init Notice] DATABASE_URL not set; skipping startup table check.")
-        return
-    conn = None
     try:
         conn = await get_db_connection()
         await conn.execute("""
@@ -60,16 +88,19 @@ async def init_db():
             CREATE INDEX IF NOT EXISTS idx_appointments_phone ON appointments(phone);
             CREATE INDEX IF NOT EXISTS idx_appointments_token ON appointments(token);
         """)
+        await conn.close()
     except Exception as e:
-        print(f"[DB Init Notice] Table check warning: {e}")
-    finally:
-        if conn:
-            await conn.close()
+        print(f"[DB Init Notice] Table check: {e}")
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    await init_db()
+    # Only try to init if a DB URL is provided
+    if RAW_DATABASE_URL:
+        try:
+            await init_db()
+        except Exception:
+            pass
     yield
 
 
@@ -80,7 +111,7 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-# Enable CORS for seamless frontend calls
+# Enable CORS for seamless frontend calls from any origin
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -99,7 +130,7 @@ class AppointmentCreate(BaseModel):
     age: Optional[int] = Field(None, ge=1, le=120)
     phone: str = Field(..., min_length=10, max_length=25)
     email: Optional[str] = None
-    appointment_date: str = Field(..., min_length=8)
+    appointment_date: str = Field(..., min_length=4)
     time_slot: str = Field(..., min_length=3)
     doctor: Optional[str] = "Assigned Senior Dental Specialist"
     treatment: Optional[str] = "Comprehensive Consultation & Checkup"
@@ -136,7 +167,8 @@ router = APIRouter()
 async def health_check():
     """Verify API service and Neon PostgreSQL database connectivity."""
     db_status = "not configured"
-    if DATABASE_URL:
+    active_url = os.getenv("DATABASE_URL") or os.getenv("POSTGRES_URL") or RAW_DATABASE_URL
+    if active_url:
         try:
             conn = await get_db_connection()
             row = await conn.fetchval("SELECT 1;")
@@ -157,10 +189,9 @@ async def health_check():
 @router.post("/appointments", response_model=AppointmentResponse, status_code=status.HTTP_201_CREATED)
 async def create_appointment(payload: AppointmentCreate):
     """Save an appointment booking into Neon PostgreSQL."""
-    # Internal unique identifier for DB constraint without exposing or requiring token from user
     token = payload.token
     if not token or not token.strip():
-        token = f"apt_{uuid.uuid4().hex[:12]}"
+        token = f"SDC-2026-{random.randint(1000, 9999)}"
 
     phone = payload.phone.strip()
     patient_name = payload.patient_name.strip()
@@ -219,13 +250,23 @@ async def create_appointment(payload: AppointmentCreate):
 @router.get("/appointments", response_model=List[AppointmentResponse])
 async def list_appointments(
     phone: Optional[str] = Query(None, description="Filter by phone number"),
+    token: Optional[str] = Query(None, description="Filter by token"),
     limit: int = Query(50, ge=1, le=200)
 ):
     """Retrieve appointments from Neon PostgreSQL."""
     conn = None
     try:
         conn = await get_db_connection()
-        if phone:
+        if token:
+            rows = await conn.fetch("""
+                SELECT id, token, patient_name, age, phone, email,
+                       appointment_date, time_slot, doctor, treatment,
+                       location, notes, status, source, created_at
+                FROM appointments
+                WHERE token = $1
+                ORDER BY id DESC LIMIT $2;
+            """, token.strip(), limit)
+        elif phone:
             clean_digits = "".join(filter(str.isdigit, phone))
             rows = await conn.fetch("""
                 SELECT id, token, patient_name, age, phone, email,
@@ -278,15 +319,14 @@ async def cancel_appointment(id_or_token: str):
     conn = None
     try:
         conn = await get_db_connection()
-        # Handle either integer id or token string
         if id_or_token.isdigit():
-            result = await conn.execute("""
+            await conn.execute("""
                 UPDATE appointments
                 SET status = 'cancelled'
                 WHERE id = $1;
             """, int(id_or_token))
         else:
-            result = await conn.execute("""
+            await conn.execute("""
                 UPDATE appointments
                 SET status = 'cancelled'
                 WHERE token = $1;
