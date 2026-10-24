@@ -2,6 +2,14 @@
   "version": 2,
   "rewrites": [
     {
+      "source": "/admin",
+      "destination": "https://sai-dental-chatbot.vercel.app/admin"
+    },
+    {
+      "source": "/admin/(.*)",
+      "destination": "https://sai-dental-chatbot.vercel.app/admin/$1"
+    },
+    {
       "source": "/api",
       "destination": "/api/index.py"
     },
