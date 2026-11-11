@@ -1,0 +1,12 @@
+{
+  "name": "sai-dento-care-clinic",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Sai Dento Care Clinic Website & Serverless API for Netlify",
+  "scripts": {
+    "start": "node netlify/functions/api.mjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4"
+  }
+}

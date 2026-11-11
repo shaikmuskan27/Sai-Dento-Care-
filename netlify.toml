@@ -1,0 +1,21 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api"
+  status = 200
+
+[[redirects]]
+  from = "/admin"
+  to = "https://sai-dental-chatbot.vercel.app/admin"
+  status = 302
+
+[[redirects]]
+  from = "/admin/*"
+  to = "https://sai-dental-chatbot.vercel.app/admin/:splat"
+  status = 302

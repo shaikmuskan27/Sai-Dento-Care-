@@ -1,8 +1,6 @@
-# Cloudflare Pages Redirects & Reverse Proxy
-# All frontend calls to /api/* are seamlessly proxied to the Back4App backend container
-/api/*  https://sai-dento-api.b4a.run/api/:splat  200
+# Netlify native serverless function routing for API
+/api/*  /.netlify/functions/api  200
 
 # Retain admin chatbot portal redirection
 /admin      https://sai-dental-chatbot.vercel.app/admin        302
 /admin/*    https://sai-dental-chatbot.vercel.app/admin/:splat  302
-
