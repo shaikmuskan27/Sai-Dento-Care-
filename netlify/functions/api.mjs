@@ -267,3 +267,4 @@ export default async (req, context) => {
 export const config = {
   path: ['/api/health', '/api/appointments', '/api/appointments/*'],
 };
+

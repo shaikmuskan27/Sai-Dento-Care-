@@ -1,3 +1,6 @@
+# Block Netlify HUD & badge injection script
+/.netlify/scripts/hud*  /404  404!
+
 # Netlify native serverless function routing for API
 /api/*  /.netlify/functions/api  200
 
