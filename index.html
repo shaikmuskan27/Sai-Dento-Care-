@@ -187,12 +187,6 @@ body.modal-open {
 
     <!-- Header Actions (AI Voice Agent + Book Button + Mobile Hamburger) -->
     <div class="flex items-center gap-1.5 sm:gap-space-sm shrink-0">
-      <button type="button" onclick="openMyAppointments()" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-clinical-surface hover:bg-card-blush text-navy-dark hover:text-crimson-coral text-xs font-bold transition-all border border-border-subtle cursor-pointer shrink-0" title="View My Booked Appointments">
-        <span class="material-symbols-outlined text-[16px] text-crimson-coral">event_available</span>
-        <span>My Bookings</span>
-        <span id="booking-badge-count" class="hidden px-1.5 py-0.2 rounded-full bg-crimson-coral text-[10px] text-white font-extrabold leading-tight">0</span>
-      </button>
-
       <button onclick="openVoiceAgent()" class="hidden md:inline-flex items-center gap-space-2xs bg-navy-dark hover:bg-navy-soft text-clinical-white font-cta-label text-cta-label uppercase px-space-md py-space-sm rounded-full shadow-sm transition-all hover:scale-[1.02] border border-navy-soft group">
         <span class="flex items-center gap-0.5 h-3 px-1">
           <span class="w-1 bg-crimson-coral rounded-full eq-bar-1 inline-block"></span>
@@ -238,9 +232,6 @@ body.modal-open {
       </a>
     </div>
     <div class="pt-2 border-t border-border-subtle flex flex-col gap-2">
-      <button onclick="closeMobileMenu(); openMyAppointments();" class="w-full flex items-center justify-center gap-2 py-2 rounded-full bg-clinical-surface hover:bg-card-blush text-navy-dark text-xs font-bold uppercase tracking-wider border border-border-subtle transition-colors">
-        <span class="material-symbols-outlined text-[16px] text-crimson-coral">event_available</span> View My Booked Appointments
-      </button>
       <button onclick="closeMobileMenu(); openVoiceAgent();" class="w-full flex items-center justify-center gap-2 py-2.5 rounded-full bg-navy-dark text-clinical-white text-xs font-bold uppercase tracking-wider shadow">
         <span class="material-symbols-outlined text-[16px] text-crimson-coral">mic</span> Launch AI Voice Agent
       </button>
