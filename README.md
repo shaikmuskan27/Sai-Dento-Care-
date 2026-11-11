@@ -70,7 +70,7 @@ This project is configured out-of-the-box for **Vercel** with `vercel.json`:
 - **Address**: 25/178, Opposite Hotel Dwaraka, Sanjeevanagar, Nandyal - 518501, Andhra Pradesh, India
 - **Phone**: [078938 41094](tel:07893841094)
 - **Hours**: Mon – Sat: 9:00 AM – 9:00 PM | Sun: 9:00 AM – 2:00 PM
-- **Emergency**: Priority 24/7 Dental Emergency Care
+- **Emergency**: Priority Dental Emergency Care
 
 ---
 © 2024 Sai Dento Care Multi-Speciality Dental Hospital. All Rights Reserved.
