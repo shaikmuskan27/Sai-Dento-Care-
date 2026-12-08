@@ -457,50 +457,19 @@ header.sdc-scrolled {
     </select>
   </div>
 </div>
-<!-- Bot Verification & Submit Row -->
-<div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-space-xs">
-  <!-- Real & Workable Google reCAPTCHA v2 Widget Matching Reference Image -->
-  <div id="recaptcha-widget" class="relative inline-flex items-center justify-between w-[302px] h-[76px] bg-[#f9f9f9] border border-[#d3d3d3] rounded-[3px] px-3.5 py-2 shadow-[0_0_4px_1px_rgba(0,0,0,0.08)] select-none transition-all">
-    <!-- Left Side: Interactive Checkbox & Label -->
-    <div class="flex items-center gap-3">
-      <!-- Interactive Checkbox Square (Unchecked by default as in user's image) -->
-      <button type="button" id="recaptcha-checkbox-btn" onclick="toggleRecaptcha()" class="w-7 h-7 bg-white border-2 border-[#c1c1c1] hover:border-[#b2b2b2] rounded-[2px] flex items-center justify-center cursor-pointer transition-all relative shrink-0 focus:outline-none focus:ring-2 focus:ring-[#1A73E8]/30" role="checkbox" aria-checked="false" title="Click to verify you are not a robot">
-        <!-- Spinner element (visible during verification) -->
-        <div id="recaptcha-spinner" class="hidden w-5 h-5 border-[3px] border-[#1A73E8] border-t-transparent rounded-full animate-spin"></div>
-        <!-- Green Checkmark (visible after verification) -->
-        <svg id="recaptcha-checkmark" class="hidden w-6 h-6 text-[#009688] animate-scaleIn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="20 6 9 17 4 12"></polyline>
-        </svg>
-      </button>
-      
-      <!-- Checkbox Label -->
-      <label id="recaptcha-label" onclick="toggleRecaptcha()" class="text-[14px] text-[#282828] font-normal cursor-pointer select-none font-['Roboto',Arial,sans-serif] leading-tight">
-        I'm not a robot
-      </label>
-    </div>
-
-    <!-- Hidden validation input -->
-    <input type="checkbox" id="captcha-check" class="hidden" />
-
-    <!-- Right Side: Authentic Google reCAPTCHA branding -->
-    <div class="flex flex-col items-center justify-center pl-2 shrink-0">
-      <!-- Iconic Double-Arrow reCAPTCHA Logo -->
-      <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M24 4C14.06 4 6 12.06 6 22H11C11 14.82 16.82 9 24 9C28.2 9 31.94 11 34.34 14.1L30 18.44H42V6.44L37.86 10.58C34.34 6.52 29.48 4 24 4Z" fill="#1A73E8"/>
-        <path d="M24 44C33.94 44 42 35.94 42 26H37C37 33.18 31.18 39 24 39C19.8 39 16.06 37 13.66 33.9L18 29.56H6V41.56L10.14 37.42C13.66 41.48 18.52 44 24 44Z" fill="#757575"/>
-      </svg>
-      <span class="text-[10px] text-[#555555] font-normal leading-tight font-['Roboto',Arial,sans-serif]">reCAPTCHA</span>
-      <div class="flex items-center gap-1 text-[8px] text-[#555555] leading-none pt-0.5 font-['Roboto',Arial,sans-serif]">
-        <a href="https://www.google.com/intl/en/policies/privacy/" target="_blank" rel="noopener" class="hover:underline">Privacy</a>
-        <span>-</span>
-        <a href="https://www.google.com/intl/en/policies/terms/" target="_blank" rel="noopener" class="hover:underline">Terms</a>
-      </div>
-    </div>
+<!-- Consent & Submit Row -->
+<div class="space-y-space-sm pt-space-xs">
+  <label for="consent-check" class="inline-flex items-start sm:items-center gap-2.5 cursor-pointer select-none">
+    <input type="checkbox" id="consent-check" checked class="mt-0.5 sm:mt-0 w-4 h-4 rounded border-border-subtle accent-[#1A73E8] cursor-pointer shrink-0" />
+    <span class="text-[13px] sm:text-body-md text-text-muted leading-snug">I agree to be contacted by Sai Dento Care Clinic about my appointment request.</span>
+  </label>
+  <div class="flex flex-col items-start gap-2">
+    <button id="book-submit-btn" class="w-full sm:w-auto sm:min-w-[280px] inline-flex items-center justify-center gap-space-xs bg-crimson-coral hover:bg-crimson-hover text-on-primary font-cta-label text-cta-label uppercase px-space-xl py-space-md rounded-full shadow-xl transition-all hover:scale-105 active:scale-95 cursor-pointer" type="submit">
+      <span>REQUEST APPOINTMENT</span>
+      <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+    </button>
+    <p class="text-body-sm text-text-muted">Appointment subject to clinic confirmation.</p>
   </div>
-  <button id="book-submit-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-space-xs bg-crimson-coral hover:bg-crimson-hover text-on-primary font-cta-label text-cta-label uppercase px-space-xl py-space-md rounded-full shadow-xl transition-all hover:scale-105 active:scale-95 cursor-pointer" type="submit">
-    <span>MAKE YOUR APPOINTMENT</span>
-    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-  </button>
 </div>
 <!-- Error message container -->
 <div id="form-error-alert" class="hidden p-space-sm rounded-lg bg-red-50 text-red-800 text-body-sm font-body-sm flex items-center gap-space-xs border border-red-200">
@@ -2978,7 +2947,7 @@ async function handleAppointmentSubmit(e) {
   const phoneInput = document.getElementById('patient-phone');
   const dateInput = document.getElementById('appointment-date');
   const timeSelect = document.getElementById('time-slot-select');
-  const captcha = document.getElementById('captcha-check');
+  const consentCheck = document.getElementById('consent-check');
   const errorAlert = document.getElementById('form-error-alert');
   const errorText = document.getElementById('form-error-text');
   const submitBtn = document.getElementById('book-submit-btn');
@@ -2991,19 +2960,6 @@ async function handleAppointmentSubmit(e) {
   let phone = phoneInput ? phoneInput.value.trim() : '';
   const date = dateInput ? dateInput.value : '';
   const timeSlot = timeSelect ? timeSelect.value : 'Morning Slot (09:30 AM - 01:00 PM)';
-
-  if (!isCaptchaVerified) {
-    const widget = document.getElementById('recaptcha-widget');
-    if (widget) {
-      widget.classList.add('ring-2', 'ring-red-500', 'border-red-500', 'animate-shake');
-      widget.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      setTimeout(() => {
-        widget.classList.remove('animate-shake');
-      }, 500);
-    }
-    showFormError("Please verify that you are not a robot by clicking the reCAPTCHA checkbox.");
-    return;
-  }
 
   if (!name || name.length < 2) {
     showFormError("Please enter the patient's full name.");
@@ -3031,8 +2987,9 @@ async function handleAppointmentSubmit(e) {
     return;
   }
 
-  if (captcha && !captcha.checked) {
-    showFormError("Please check the 'I\\'m not a robot' verification checkbox.");
+  if (consentCheck && !consentCheck.checked) {
+    showFormError("Please agree to be contacted by Sai Dento Care Clinic about your appointment request.");
+    consentCheck.focus();
     return;
   }
 
@@ -3108,7 +3065,7 @@ async function handleAppointmentSubmit(e) {
     if (submitBtn) {
       submitBtn.disabled = false;
       submitBtn.innerHTML = originalBtnContent || `
-        <span>MAKE YOUR APPOINTMENT</span>
+        <span>REQUEST APPOINTMENT</span>
         <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
       `;
     }
@@ -3127,7 +3084,6 @@ async function handleAppointmentSubmit(e) {
 
   // Open confirmation token modal
   openReceiptModal(booking);
-  resetRecaptcha();
 
   // Reset form inputs
   if (nameInput) nameInput.value = '';
