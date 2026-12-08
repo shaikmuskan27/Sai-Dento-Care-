@@ -1111,13 +1111,10 @@ header.sdc-scrolled {
         <span>Case 1: Smile Designing</span>
       </button>
       <button type="button" onclick="switchGalleryCase(1)" id="case-tab-1" class="px-3.5 py-1.5 rounded-full bg-navy-soft/60 hover:bg-navy-soft text-border-subtle hover:text-white text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer">
-        <span>Case 2: 3D Dental Implants</span>
+        <span>Case 2: Ceramic Clips</span>
       </button>
       <button type="button" onclick="switchGalleryCase(2)" id="case-tab-2" class="px-3.5 py-1.5 rounded-full bg-navy-soft/60 hover:bg-navy-soft text-border-subtle hover:text-white text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer">
-        <span>Case 3: Orthodontics Clips</span>
-      </button>
-      <button type="button" onclick="switchGalleryCase(3)" id="case-tab-3" class="px-3.5 py-1.5 rounded-full bg-navy-soft/60 hover:bg-navy-soft text-border-subtle hover:text-white text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer">
-        <span>Case 4: Full Mouth Rehab</span>
+        <span>Case 3: Clear Aligners</span>
       </button>
     </div>
 
@@ -1126,13 +1123,13 @@ header.sdc-scrolled {
       <div class="lg:col-span-5 space-y-space-md">
         <div class="inline-flex items-center gap-space-2xs px-space-sm py-1 rounded-full bg-navy-soft/80 text-crimson-coral font-stat-label text-stat-label uppercase font-extrabold tracking-wider">
           <span class="material-symbols-outlined text-[16px]">auto_awesome</span>
-          <span id="gallery-case-badge">Featured Case 01</span>
+          <span id="gallery-case-badge">Real Case 01</span>
         </div>
         <h3 id="gallery-case-title" class="font-headline-lg text-[26px] sm:text-[30px] text-clinical-white font-extrabold leading-tight">
-          Complete Aesthetic Smile Makeover
+          Smile Designing &amp; Aesthetic Closure
         </h3>
         <p id="gallery-case-desc" class="font-body-md text-border-subtle leading-relaxed">
-          This patient presented with severe enamel attrition, discoloration, and uneven dental margins. Utilizing <strong>Digital Smile Design (DSD)</strong> and ultra-thin hand-layered porcelain veneers, we restored radiant aesthetics, full functional biting strength, and youthfulness.
+          Patient presented with a prominent midline gap (diastema) and uneven anterior proportions. Using <strong>Digital Smile Design (DSD)</strong> and precision aesthetic restorations, we achieved balanced, natural smile symmetry and complete gap closure.
         </p>
         <div class="grid grid-cols-2 gap-space-sm pt-space-xs">
           <div class="p-space-sm rounded-xl bg-navy-soft/50 border border-navy-soft">
@@ -1157,16 +1154,16 @@ header.sdc-scrolled {
 
       <!-- Right side Interactive Before / After Dual-Image Reveal Slider -->
       <div class="lg:col-span-7 flex justify-center">
-        <div id="gallery-case-image-card" class="w-full max-w-[420px] rounded-2xl overflow-hidden shadow-2xl bg-navy-deep border-2 border-navy-soft/80 relative">
+        <div id="gallery-case-image-card" class="w-full max-w-[440px] rounded-2xl overflow-hidden shadow-2xl bg-navy-deep border-2 border-navy-soft/80 relative">
           <!-- Image container -->
-          <div class="relative w-full aspect-[9/16] ba-slider-container group" id="featured-slider" onmousemove="handleSliderMove(event, this)" ontouchmove="handleSliderTouch(event, this)">
+          <div class="relative w-full aspect-square ba-slider-container group" id="featured-slider" onmousemove="handleSliderMove(event, this)" ontouchmove="handleSliderTouch(event, this)">
             
             <!-- Layer 1: AFTER image (Underneath / Full width) -->
-            <img id="slider-after-img" src="assets/case1_after.jpg?v=3" alt="After Transformation by Sai Dento Care" class="absolute inset-0 w-full h-full object-cover select-none pointer-events-none" />
+            <img id="slider-after-img" src="assets/real_smile_after.jpg" alt="After Smile Designing Transformation by Sai Dento Care" class="absolute inset-0 w-full h-full object-cover select-none pointer-events-none" />
 
             <!-- Layer 2: BEFORE image (Top Layer, dynamically clipped from 0 to pct%) -->
-            <div id="slider-before-wrapper" class="absolute inset-0 w-full h-full overflow-hidden select-none pointer-events-none" style="clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);">
-              <img id="slider-before-img" src="assets/case1_before.jpg?v=3" alt="Before Transformation by Sai Dento Care" class="w-full h-full object-cover select-none pointer-events-none" />
+            <div id="slider-before-wrapper" class="absolute inset-0 w-full h-full overflow-hidden select-none pointer-events-none" style="clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);">
+              <img id="slider-before-img" src="assets/real_smile_before.jpg" alt="Before Smile Designing Transformation by Sai Dento Care" class="w-full h-full object-cover select-none pointer-events-none" />
             </div>
 
             <!-- Interactive overlay badges -->
@@ -1275,11 +1272,11 @@ header.sdc-scrolled {
       </span>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-lg">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
       <!-- Case 1: Smile Designing -->
       <div class="bg-clinical-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between border border-border-subtle/80 group">
-        <div class="relative w-full aspect-[9/16] overflow-hidden bg-slate-100">
-          <img src="assets/case1_smile_design.jpg?v=3" alt="Before and After Smile Designing by Sai Dento Care" onclick="switchGalleryCase(0); document.getElementById('featured-slider').scrollIntoView({behavior:'smooth', block:'center'});" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        <div class="relative w-full aspect-[2/1] overflow-hidden bg-slate-100">
+          <img src="assets/real_smile_split.jpg" alt="Real Before and After Smile Designing by Sai Dento Care" onclick="switchGalleryCase(0); document.getElementById('featured-slider').scrollIntoView({behavior:'smooth', block:'center'});" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" />
           <div class="absolute bottom-3 left-3 px-2.5 py-0.5 bg-black/75 backdrop-blur-sm text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">Before</div>
           <div class="absolute bottom-3 right-3 px-2.5 py-0.5 bg-crimson-coral text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">After</div>
           <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-white/60 pointer-events-none"></div>
@@ -1291,14 +1288,14 @@ header.sdc-scrolled {
               <span>3 Visits</span>
             </div>
             <h4 class="font-headline-sm text-[15px] text-navy-dark font-extrabold leading-snug group-hover:text-crimson-coral transition-colors">
-              Smile Designing &amp; Veneers
+              Smile Designing
             </h4>
             <p class="text-[12px] text-text-muted mt-1 leading-relaxed">
-              Complete cosmetic transformation for severe attrition, discoloration, and irregular bite lines.
+              Complete anterior diastema closure and balanced aesthetic contour restoration.
             </p>
           </div>
           <div class="pt-space-sm border-t border-border-subtle/50 mt-space-sm flex items-center justify-between">
-            <span class="text-[11px] font-bold text-navy-dark">Porcelain Laminates</span>
+            <span class="text-[11px] font-bold text-navy-dark">Digital Smile Design</span>
             <a href="#appointment-box" onclick="selectServiceOption('smile')" class="text-crimson-coral font-bold text-xs hover:underline flex items-center gap-0.5">
               <span>Consult</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
             </a>
@@ -1306,10 +1303,10 @@ header.sdc-scrolled {
         </div>
       </div>
 
-      <!-- Case 2: Dental Implants -->
+      <!-- Case 2: Ceramic Clips -->
       <div class="bg-clinical-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between border border-border-subtle/80 group">
-        <div class="relative w-full aspect-[9/16] overflow-hidden bg-slate-100">
-          <img src="assets/case2_implants.jpg" alt="Before and After Full Arch Dental Implants at Sai Dento Care" onclick="switchGalleryCase(1); document.getElementById('featured-slider').scrollIntoView({behavior:'smooth', block:'center'});" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        <div class="relative w-full aspect-[2/1] overflow-hidden bg-slate-100">
+          <img src="assets/real_ceramic_split.jpg" alt="Real Before and After Ceramic Clips Orthodontics at Sai Dento Care" onclick="switchGalleryCase(1); document.getElementById('featured-slider').scrollIntoView({behavior:'smooth', block:'center'});" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" />
           <div class="absolute bottom-3 left-3 px-2.5 py-0.5 bg-black/75 backdrop-blur-sm text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">Before</div>
           <div class="absolute bottom-3 right-3 px-2.5 py-0.5 bg-crimson-coral text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">After</div>
           <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-white/60 pointer-events-none"></div>
@@ -1318,28 +1315,28 @@ header.sdc-scrolled {
           <div>
             <div class="flex items-center justify-between text-[11px] text-crimson-coral font-bold uppercase mb-1">
               <span>Case 02</span>
-              <span>72 Hours</span>
+              <span>Orthodontics</span>
             </div>
             <h4 class="font-headline-sm text-[15px] text-navy-dark font-extrabold leading-snug group-hover:text-crimson-coral transition-colors">
-              Full Arch Dental Implants
+              Ceramic Clips
             </h4>
             <p class="text-[12px] text-text-muted mt-1 leading-relaxed">
-              Permanent tooth replacement for decayed loose dentition with immediate load titanium implants.
+              Natural smile realignment correcting spacing and anterior tooth alignment with aesthetic ceramic clips.
             </p>
           </div>
           <div class="pt-space-sm border-t border-border-subtle/50 mt-space-sm flex items-center justify-between">
-            <span class="text-[11px] font-bold text-navy-dark">All-on-4 / All-on-6</span>
-            <a href="#appointment-box" onclick="selectServiceOption('implants')" class="text-crimson-coral font-bold text-xs hover:underline flex items-center gap-0.5">
+            <span class="text-[11px] font-bold text-navy-dark">Aesthetic Ceramic Clips</span>
+            <a href="#appointment-box" onclick="selectServiceOption('orthodontics')" class="text-crimson-coral font-bold text-xs hover:underline flex items-center gap-0.5">
               <span>Consult</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
             </a>
           </div>
         </div>
       </div>
 
-      <!-- Case 3: Orthodontics (Clips) -->
+      <!-- Case 3: Clear Aligners -->
       <div class="bg-clinical-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between border border-border-subtle/80 group">
-        <div class="relative w-full aspect-[9/16] overflow-hidden bg-slate-100">
-          <img src="assets/case3_ortho.jpg" alt="Before and After Orthodontics Clips at Sai Dento Care" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        <div class="relative w-full aspect-[2/1] overflow-hidden bg-slate-100">
+          <img src="assets/real_aligners_split.jpg" alt="Real Before and After Clear Aligners at Sai Dento Care" onclick="switchGalleryCase(2); document.getElementById('featured-slider').scrollIntoView({behavior:'smooth', block:'center'});" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" />
           <div class="absolute bottom-3 left-3 px-2.5 py-0.5 bg-black/75 backdrop-blur-sm text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">Before</div>
           <div class="absolute bottom-3 right-3 px-2.5 py-0.5 bg-crimson-coral text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">After</div>
           <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-white/60 pointer-events-none"></div>
@@ -1348,48 +1345,18 @@ header.sdc-scrolled {
           <div>
             <div class="flex items-center justify-between text-[11px] text-crimson-coral font-bold uppercase mb-1">
               <span>Case 03</span>
-              <span>10 Months</span>
+              <span>Invisible</span>
             </div>
             <h4 class="font-headline-sm text-[15px] text-navy-dark font-extrabold leading-snug group-hover:text-crimson-coral transition-colors">
-              Orthodontics (Clips)
+              Clear Aligners
             </h4>
             <p class="text-[12px] text-text-muted mt-1 leading-relaxed">
-              Non-extraction correction of crowded overlapping teeth and anterior bite misalignment.
+              Precision midline gap closure and arch alignment using removable transparent clear aligners.
             </p>
           </div>
           <div class="pt-space-sm border-t border-border-subtle/50 mt-space-sm flex items-center justify-between">
-            <span class="text-[11px] font-bold text-navy-dark">Ceramic Clips</span>
+            <span class="text-[11px] font-bold text-navy-dark">Transparent Aligners</span>
             <a href="#appointment-box" onclick="selectServiceOption('orthodontics')" class="text-crimson-coral font-bold text-xs hover:underline flex items-center gap-0.5">
-              <span>Consult</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Case 4: Full Mouth Rehabilitation -->
-      <div class="bg-clinical-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between border border-border-subtle/80 group">
-        <div class="relative w-full aspect-[9/16] overflow-hidden bg-slate-100">
-          <img src="assets/case4_rehab.jpg" alt="Before and After Full Mouth Rehabilitation at Sai Dento Care" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-          <div class="absolute bottom-3 left-3 px-2.5 py-0.5 bg-black/75 backdrop-blur-sm text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">Before</div>
-          <div class="absolute bottom-3 right-3 px-2.5 py-0.5 bg-crimson-coral text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">After</div>
-          <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-white/60 pointer-events-none"></div>
-        </div>
-        <div class="p-space-md bg-clinical-white text-left flex-1 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-[11px] text-crimson-coral font-bold uppercase mb-1">
-              <span>Case 04</span>
-              <span>4 Visits</span>
-            </div>
-            <h4 class="font-headline-sm text-[15px] text-navy-dark font-extrabold leading-snug group-hover:text-crimson-coral transition-colors">
-              Full Mouth Rehabilitation
-            </h4>
-            <p class="text-[12px] text-text-muted mt-1 leading-relaxed">
-              Reconstruction of deep bite collapse, chipped enamel, and multiple missing posterior teeth.
-            </p>
-          </div>
-          <div class="pt-space-sm border-t border-border-subtle/50 mt-space-sm flex items-center justify-between">
-            <span class="text-[11px] font-bold text-navy-dark">Zirconia Crowns</span>
-            <a href="#appointment-box" onclick="selectServiceOption('rehab')" class="text-crimson-coral font-bold text-xs hover:underline flex items-center gap-0.5">
               <span>Consult</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
             </a>
           </div>
@@ -2605,55 +2572,43 @@ function resetRecaptcha() {
 }
 
 
-// Before & After Gallery Cases
+// Before & After Gallery Cases (Real Clinical Transformations)
 const GALLERY_CASES = [
   {
-    title: "Complete Aesthetic Smile Makeover",
-    badge: "Featured Case 01",
+    title: "Smile Designing & Aesthetic Closure",
+    badge: "Real Case 01",
     treatment: "Smile Designing",
     duration: "3 Visits (Painless)",
     serviceKey: "smile",
     ctaText: "Book Smile Design",
     aiQuery: "How much does Smile Designing cost at Sai Dento Care?",
-    desc: "This patient presented with severe enamel attrition, discoloration, and uneven dental margins. Utilizing <strong>Digital Smile Design (DSD)</strong> and ultra-thin hand-layered porcelain veneers, we restored radiant aesthetics, full functional biting strength, and youthfulness.",
-    beforeImg: "assets/case1_before.jpg?v=3",
-    afterImg: "assets/case1_after.jpg?v=3"
+    desc: "Patient presented with a prominent midline gap (diastema) and uneven anterior proportions. Using <strong>Digital Smile Design (DSD)</strong> and precision aesthetic restorations, we achieved balanced, natural smile symmetry and complete gap closure.",
+    beforeImg: "assets/real_smile_before.jpg",
+    afterImg: "assets/real_smile_after.jpg"
   },
   {
-    title: "Full Arch 3D Guided Dental Implants",
-    badge: "Clinical Case 02",
-    treatment: "Dental Implants",
-    duration: "Single Sitting + Loading",
-    serviceKey: "implants",
-    ctaText: "Book Dental Implants",
-    aiQuery: "Tell me about Dental Implants and procedure details at Sai Dento Care",
-    desc: "Patient suffered severe bone resorption and multiple missing posterior teeth. Utilizing computer-guided flapless 3D implantology, titanium fixtures were placed with sub-millimeter precision, restoring 100% masticatory bite pressure.",
-    beforeImg: "assets/case2_implants.jpg",
-    afterImg: "assets/case2_implants.jpg"
-  },
-  {
-    title: "Orthodontics Aesthetic Realignment",
-    badge: "Clinical Case 03",
-    treatment: "Orthodontics (Clips)",
-    duration: "10 Months Treatment",
+    title: "Ceramic Clips Smile Correction",
+    badge: "Real Case 02",
+    treatment: "Ceramic Clips",
+    duration: "Orthodontic Care",
     serviceKey: "orthodontics",
     ctaText: "Consult Orthodontist",
     aiQuery: "What types of Orthodontics clips do you offer?",
-    desc: "Bite realignment for crowded upper anterior dentition and severe midline deviation using modern self-ligating aesthetic ceramic brackets, creating balanced facial harmony without premolar extractions.",
-    beforeImg: "assets/case3_ortho.jpg",
-    afterImg: "assets/case3_ortho.jpg"
+    desc: "Orthodontic correction of spacing and anterior tooth alignment using aesthetic ceramic brackets. Gently guided teeth into natural, harmonious alignment and balanced smile posture.",
+    beforeImg: "assets/real_ceramic_before.jpg",
+    afterImg: "assets/real_ceramic_after.jpg"
   },
   {
-    title: "Full Mouth Fixed Bridge Rehabilitation",
-    badge: "Clinical Case 04",
-    treatment: "Full Mouth Rehab",
-    duration: "72 Hours to Fixed Teeth",
-    serviceKey: "rehab",
-    ctaText: "Book Full Mouth Rehab",
-    aiQuery: "Explain Full Mouth Rehabilitation procedure and recovery time",
-    desc: "Reconstruction of collapsed vertical dimension and terminal dentition. Utilizing immediate-load All-on-4 and All-on-6 fixed zirconia bridges, permanent non-removable teeth were delivered in just 72 hours.",
-    beforeImg: "assets/case4_rehab.jpg",
-    afterImg: "assets/case4_rehab.jpg"
+    title: "Clear Aligners Gap & Bite Alignment",
+    badge: "Real Case 03",
+    treatment: "Clear Aligners",
+    duration: "Invisible Alignment",
+    serviceKey: "orthodontics",
+    ctaText: "Book Aligners Consult",
+    aiQuery: "Tell me about Clear Aligners treatment at Sai Dento Care",
+    desc: "Complete closure of central spacing and upper arch alignment using custom removable transparent aligners, delivering a clean, confident bite without visible metal brackets.",
+    beforeImg: "assets/real_aligners_before.jpg",
+    afterImg: "assets/real_aligners_after.jpg"
   }
 ];
 
@@ -3482,7 +3437,7 @@ function serviceModalAskAi() {
 let isSliderDragging = false;
 
 function initBeforeAfterSlider() {
-  setSliderPercent(100);
+  setSliderPercent(50);
   initSliderPointerEvents();
 }
 
@@ -3491,7 +3446,6 @@ function initSliderPointerEvents() {
   if (!container) return;
 
   function handlePointer(e) {
-    if (activeGalleryCase !== 0) return;
     const rect = container.getBoundingClientRect();
     const clientX = e.clientX !== undefined ? e.clientX : (e.touches && e.touches[0] ? e.touches[0].clientX : 0);
     const x = clientX - rect.left;
@@ -3523,7 +3477,6 @@ function initSliderPointerEvents() {
 }
 
 function handleSliderMove(e, container) {
-  if (activeGalleryCase !== 0) return;
   const rect = container.getBoundingClientRect();
   const x = e.clientX - rect.left;
   const pct = Math.max(0, Math.min(100, (x / rect.width) * 100));
@@ -3531,7 +3484,6 @@ function handleSliderMove(e, container) {
 }
 
 function handleSliderTouch(e, container) {
-  if (activeGalleryCase !== 0) return;
   if (!e.touches || e.touches.length === 0) return;
   const rect = container.getBoundingClientRect();
   const x = e.touches[0].clientX - rect.left;
@@ -3582,7 +3534,7 @@ function switchGalleryCase(index) {
   const c = GALLERY_CASES[index] || GALLERY_CASES[0];
 
   // Update tabs
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < GALLERY_CASES.length; i++) {
     const tab = document.getElementById(`case-tab-${i}`);
     if (tab) {
       if (i === index) {
@@ -3612,64 +3564,17 @@ function switchGalleryCase(index) {
   if (cta) cta.onclick = () => selectServiceOption(c.serviceKey);
   if (aiBtn) aiBtn.onclick = () => triggerVoiceAgentWithQuery(c.aiQuery);
 
-  // Manage Image and Slider: IMAGE SHOWS UP FOR FIRST CASE ONLY
+  // Show interactive Before / After slider for all real cases
   const imageCard = document.getElementById('gallery-case-image-card');
   const clinicalCard = document.getElementById('gallery-case-clinical-card');
   const afterImg = document.getElementById('slider-after-img');
   const beforeImg = document.getElementById('slider-before-img');
 
-  if (index === 0) {
-    // Case 1: IMAGE & SLIDER ACTIVE
-    if (imageCard) imageCard.classList.remove('hidden');
-    if (clinicalCard) clinicalCard.classList.add('hidden');
-    if (afterImg) afterImg.src = c.afterImg;
-    if (beforeImg) beforeImg.src = c.beforeImg;
-    setSliderPercent(100);
-  } else {
-    // Case 2, 3, 4: NO IMAGE SHOWS UP (Image card completely hidden)
-    if (imageCard) imageCard.classList.add('hidden');
-    if (clinicalCard) {
-      clinicalCard.classList.remove('hidden');
-
-      // Update clinical specifications card details per case
-      const cardHeading = document.getElementById('clinical-card-heading');
-      const cardSub = document.getElementById('clinical-card-subheading');
-      const cardTech = document.getElementById('clinical-card-tech');
-      const cardMethod = document.getElementById('clinical-card-method');
-      const cardDoc = document.getElementById('clinical-card-doctor');
-      const cardSafety = document.getElementById('clinical-card-safety');
-      const cardIcon = document.getElementById('clinical-card-icon');
-
-      if (index === 1) {
-        // Case 2: 3D Dental Implants
-        if (cardHeading) cardHeading.textContent = "3D Implant Surgical Protocol";
-        if (cardSub) cardSub.textContent = "Computer-Guided Titanium Fixtures";
-        if (cardIcon) cardIcon.textContent = "precision_manufacturing";
-        if (cardTech) cardTech.innerHTML = '<span class="material-symbols-outlined text-crimson-coral text-[16px]">biotech</span><span>German 3D CBCT Volumetric Jaw Diagnostics</span>';
-        if (cardMethod) cardMethod.innerHTML = '<span class="material-symbols-outlined text-crimson-coral text-[16px]">healing</span><span>Flapless Surgical Guide with 72-Hour Loading</span>';
-        if (cardDoc) cardDoc.innerHTML = '<span class="material-symbols-outlined text-crimson-coral text-[16px]">stethoscope</span><span>Dr. M. Sai Kumar, BDS (ICCOI Fellow, USA)</span>';
-        if (cardSafety) cardSafety.innerHTML = '<span class="material-symbols-outlined text-emerald-400 text-[16px]">verified_user</span><span>10-Year Implant Warranty • Grade-5 Titanium</span>';
-      } else if (index === 2) {
-        // Case 3: Orthodontics
-        if (cardHeading) cardHeading.textContent = "Orthodontic Realignment Protocol";
-        if (cardSub) cardSub.textContent = "Ceramic & Self-Ligating Brackets";
-        if (cardIcon) cardIcon.textContent = "straighten";
-        if (cardTech) cardTech.innerHTML = '<span class="material-symbols-outlined text-crimson-coral text-[16px]">view_in_ar</span><span>Intraoral 3D Digital Arch Modeling</span>';
-        if (cardMethod) cardMethod.innerHTML = '<span class="material-symbols-outlined text-crimson-coral text-[16px]">healing</span><span>Non-Extraction Arch Expansion & Alignment</span>';
-        if (cardDoc) cardDoc.innerHTML = '<span class="material-symbols-outlined text-crimson-coral text-[16px]">stethoscope</span><span>Dr. Ch. Sumanthi, MDS (Orthodontic Specialist)</span>';
-        if (cardSafety) cardSafety.innerHTML = '<span class="material-symbols-outlined text-emerald-400 text-[16px]">verified_user</span><span>Permanent Retention Protocol • Zero Relapse</span>';
-      } else if (index === 3) {
-        // Case 4: Full Mouth Rehab
-        if (cardHeading) cardHeading.textContent = "Full Mouth Rehabilitation";
-        if (cardSub) cardSub.textContent = "All-on-4 / All-on-6 Fixed Bridges";
-        if (cardIcon) cardIcon.textContent = "architecture";
-        if (cardTech) cardTech.innerHTML = '<span class="material-symbols-outlined text-crimson-coral text-[16px]">biotech</span><span>CAD/CAM In-House Precision Zirconia Lab</span>';
-        if (cardMethod) cardMethod.innerHTML = '<span class="material-symbols-outlined text-crimson-coral text-[16px]">healing</span><span>Immediate-Load Fixed Zirconia Bridge Delivery</span>';
-        if (cardDoc) cardDoc.innerHTML = '<span class="material-symbols-outlined text-crimson-coral text-[16px]">stethoscope</span><span>Dr. M. Sai Kumar &amp; Surgical Implant Team</span>';
-        if (cardSafety) cardSafety.innerHTML = '<span class="material-symbols-outlined text-emerald-400 text-[16px]">verified_user</span><span>100% Bite Strength Restored • Lifetime Warranty</span>';
-      }
-    }
-  }
+  if (imageCard) imageCard.classList.remove('hidden');
+  if (clinicalCard) clinicalCard.classList.add('hidden');
+  if (afterImg) afterImg.src = c.afterImg;
+  if (beforeImg) beforeImg.src = c.beforeImg;
+  setSliderPercent(50);
 }
 
 // -----------------------------------------------------------------------------
