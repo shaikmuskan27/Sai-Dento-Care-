@@ -1116,6 +1116,12 @@ header.sdc-scrolled {
       <button type="button" onclick="switchGalleryCase(2)" id="case-tab-2" class="px-3.5 py-1.5 rounded-full bg-navy-soft/60 hover:bg-navy-soft text-border-subtle hover:text-white text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer">
         <span>Case 3: Clear Aligners</span>
       </button>
+      <button type="button" onclick="switchGalleryCase(3)" id="case-tab-3" class="px-3.5 py-1.5 rounded-full bg-navy-soft/60 hover:bg-navy-soft text-border-subtle hover:text-white text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer">
+        <span>Case 4: Dental Implants</span>
+      </button>
+      <button type="button" onclick="switchGalleryCase(4)" id="case-tab-4" class="px-3.5 py-1.5 rounded-full bg-navy-soft/60 hover:bg-navy-soft text-border-subtle hover:text-white text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer">
+        <span>Case 5: Veneers</span>
+      </button>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
@@ -1272,9 +1278,9 @@ header.sdc-scrolled {
       </span>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+    <div class="flex flex-wrap justify-center gap-space-lg">
       <!-- Case 1: Smile Designing -->
-      <div class="bg-clinical-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between border border-border-subtle/80 group">
+      <div class="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] bg-clinical-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between border border-border-subtle/80 group">
         <div class="relative w-full aspect-[2/1] overflow-hidden bg-slate-100">
           <img src="assets/real_smile_split.jpg" alt="Real Before and After Smile Designing by Sai Dento Care" onclick="switchGalleryCase(0); document.getElementById('featured-slider').scrollIntoView({behavior:'smooth', block:'center'});" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" />
           <div class="absolute bottom-3 left-3 px-2.5 py-0.5 bg-black/75 backdrop-blur-sm text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">Before</div>
@@ -1304,7 +1310,7 @@ header.sdc-scrolled {
       </div>
 
       <!-- Case 2: Ceramic Clips -->
-      <div class="bg-clinical-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between border border-border-subtle/80 group">
+      <div class="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] bg-clinical-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between border border-border-subtle/80 group">
         <div class="relative w-full aspect-[2/1] overflow-hidden bg-slate-100">
           <img src="assets/real_ceramic_split.jpg" alt="Real Before and After Ceramic Clips Orthodontics at Sai Dento Care" onclick="switchGalleryCase(1); document.getElementById('featured-slider').scrollIntoView({behavior:'smooth', block:'center'});" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" />
           <div class="absolute bottom-3 left-3 px-2.5 py-0.5 bg-black/75 backdrop-blur-sm text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">Before</div>
@@ -1334,7 +1340,7 @@ header.sdc-scrolled {
       </div>
 
       <!-- Case 3: Clear Aligners -->
-      <div class="bg-clinical-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between border border-border-subtle/80 group">
+      <div class="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] bg-clinical-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between border border-border-subtle/80 group">
         <div class="relative w-full aspect-[2/1] overflow-hidden bg-slate-100">
           <img src="assets/real_aligners_split.jpg" alt="Real Before and After Clear Aligners at Sai Dento Care" onclick="switchGalleryCase(2); document.getElementById('featured-slider').scrollIntoView({behavior:'smooth', block:'center'});" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" />
           <div class="absolute bottom-3 left-3 px-2.5 py-0.5 bg-black/75 backdrop-blur-sm text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">Before</div>
@@ -1357,6 +1363,66 @@ header.sdc-scrolled {
           <div class="pt-space-sm border-t border-border-subtle/50 mt-space-sm flex items-center justify-between">
             <span class="text-[11px] font-bold text-navy-dark">Transparent Aligners</span>
             <a href="#appointment-box" onclick="selectServiceOption('orthodontics')" class="text-crimson-coral font-bold text-xs hover:underline flex items-center gap-0.5">
+              <span>Consult</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Case 4: Dental Implants -->
+      <div class="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] bg-clinical-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between border border-border-subtle/80 group">
+        <div class="relative w-full aspect-[2/1] overflow-hidden bg-slate-100">
+          <img src="assets/real_implants_split.jpg" alt="Real Before and After Full Arch Dental Implants at Sai Dento Care" onclick="switchGalleryCase(3); document.getElementById('featured-slider').scrollIntoView({behavior:'smooth', block:'center'});" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" />
+          <div class="absolute bottom-3 left-3 px-2.5 py-0.5 bg-black/75 backdrop-blur-sm text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">Before</div>
+          <div class="absolute bottom-3 right-3 px-2.5 py-0.5 bg-crimson-coral text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">After</div>
+          <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-white/60 pointer-events-none"></div>
+        </div>
+        <div class="p-space-md bg-clinical-white text-left flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-[11px] text-crimson-coral font-bold uppercase mb-1">
+              <span>Case 04</span>
+              <span>72 Hours</span>
+            </div>
+            <h4 class="font-headline-sm text-[15px] text-navy-dark font-extrabold leading-snug group-hover:text-crimson-coral transition-colors">
+              Full Arch Dental Implants
+            </h4>
+            <p class="text-[12px] text-text-muted mt-1 leading-relaxed">
+              Complete fixed tooth restoration for severe decay and missing dentition using dental implants.
+            </p>
+          </div>
+          <div class="pt-space-sm border-t border-border-subtle/50 mt-space-sm flex items-center justify-between">
+            <span class="text-[11px] font-bold text-navy-dark">Fixed Implant Bridge</span>
+            <a href="#appointment-box" onclick="selectServiceOption('implants')" class="text-crimson-coral font-bold text-xs hover:underline flex items-center gap-0.5">
+              <span>Consult</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Case 5: Porcelain Veneers -->
+      <div class="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] bg-clinical-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between border border-border-subtle/80 group">
+        <div class="relative w-full aspect-[2/1] overflow-hidden bg-slate-100">
+          <img src="assets/real_veneers_split.jpg" alt="Real Before and After Porcelain Veneers at Sai Dento Care" onclick="switchGalleryCase(4); document.getElementById('featured-slider').scrollIntoView({behavior:'smooth', block:'center'});" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" />
+          <div class="absolute bottom-3 left-3 px-2.5 py-0.5 bg-black/75 backdrop-blur-sm text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">Before</div>
+          <div class="absolute bottom-3 right-3 px-2.5 py-0.5 bg-crimson-coral text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">After</div>
+          <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-white/60 pointer-events-none"></div>
+        </div>
+        <div class="p-space-md bg-clinical-white text-left flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-[11px] text-crimson-coral font-bold uppercase mb-1">
+              <span>Case 05</span>
+              <span>Cosmetic</span>
+            </div>
+            <h4 class="font-headline-sm text-[15px] text-navy-dark font-extrabold leading-snug group-hover:text-crimson-coral transition-colors">
+              Porcelain Veneers
+            </h4>
+            <p class="text-[12px] text-text-muted mt-1 leading-relaxed">
+              Bright, uniform shade and symmetrical tooth contour achieved with custom ceramic veneers.
+            </p>
+          </div>
+          <div class="pt-space-sm border-t border-border-subtle/50 mt-space-sm flex items-center justify-between">
+            <span class="text-[11px] font-bold text-navy-dark">Porcelain Laminates</span>
+            <a href="#appointment-box" onclick="selectServiceOption('smile')" class="text-crimson-coral font-bold text-xs hover:underline flex items-center gap-0.5">
               <span>Consult</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
             </a>
           </div>
@@ -2609,6 +2675,30 @@ const GALLERY_CASES = [
     desc: "Complete closure of central spacing and upper arch alignment using custom removable transparent aligners, delivering a clean, confident bite without visible metal brackets.",
     beforeImg: "assets/real_aligners_before.jpg",
     afterImg: "assets/real_aligners_after.jpg"
+  },
+  {
+    title: "Full Arch 3D Guided Dental Implants",
+    badge: "Real Case 04",
+    treatment: "Dental Implants",
+    duration: "72 Hours to Fixed Teeth",
+    serviceKey: "implants",
+    ctaText: "Book Dental Implants",
+    aiQuery: "Tell me about Dental Implants and procedure details at Sai Dento Care",
+    desc: "Complete full-arch rehabilitation for severely decayed and missing teeth. Utilizing computer-guided dental implants and fixed zirconia prosthetics, natural aesthetics and full chewing strength were restored.",
+    beforeImg: "assets/real_implants_before.jpg",
+    afterImg: "assets/real_implants_after.jpg"
+  },
+  {
+    title: "Porcelain Veneers Smile Makeover",
+    badge: "Real Case 05",
+    treatment: "Porcelain Veneers",
+    duration: "3 Visits (Painless)",
+    serviceKey: "smile",
+    ctaText: "Book Veneers Consult",
+    aiQuery: "How do Porcelain Veneers work at Sai Dento Care?",
+    desc: "Handcrafted ultra-thin porcelain veneers custom-shaded and contoured to transform worn, discolored enamel into a bright, symmetrical, natural smile.",
+    beforeImg: "assets/real_veneers_before.jpg",
+    afterImg: "assets/real_veneers_after.jpg"
   }
 ];
 
