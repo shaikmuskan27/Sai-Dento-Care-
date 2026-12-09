@@ -4,6 +4,6 @@
 # Netlify native serverless function routing for API
 /api/*  /.netlify/functions/api  200
 
-# Retain admin chatbot portal redirection
-/admin      https://sai-dental-chatbot.vercel.app/admin        302
-/admin/*    https://sai-dental-chatbot.vercel.app/admin/:splat  302
+# Serve built-in Clinic Reception & Analytics Portal
+/admin      /admin.html  200
+/admin/*    /admin.html  200

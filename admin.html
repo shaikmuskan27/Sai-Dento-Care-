@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reception &amp; Clinic Register | Sai Dento Care Clinic</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              deep: '#001226',
+              dark: '#001D3D',
+              soft: '#0D2C4D',
+            },
+            crimson: {
+              coral: '#FE235B',
+              hover: '#E01A4D',
+            },
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"DM Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #receipt-print-area, #receipt-print-area * {
+        visibility: visible !important;
+      }
+      #receipt-print-area {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 24px !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-crimson-coral/15 selection:text-crimson-coral">
+
+  <!-- ===================================================================== -->
+  <!-- 1. INLINE AUTHENTICATION GATE (FIRST-RUN SETUP OR SIGN IN)            -->
+  <!-- ===================================================================== -->
+  <div id="auth-gate" class="min-h-screen flex items-center justify-center p-4 bg-slate-50">
+    <div class="w-full max-w-md bg-white border border-slate-200 rounded-xl p-8">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-10 h-10 rounded-lg bg-navy-dark text-white flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px] text-crimson-coral">dentistry</span>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-slate-500">Sai Dento Care Clinic · Nandyal</p>
+          <h1 class="font-display text-xl font-bold text-navy-dark tracking-tight">Reception &amp; Patient Register</h1>
+        </div>
+      </div>
+
+      <div id="auth-loading" class="py-8 text-center text-sm text-slate-500">
+        Checking desk access status...
+      </div>
+
+      <!-- First-Run Setup Form -->
+      <form id="auth-setup-form" class="hidden space-y-4" onsubmit="handleAuthSetup(event)">
+        <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
+          No staff passcode is configured yet. Create a clinic desk passcode (minimum 6 characters) to unlock the reception register.
+        </div>
+        <div>
+          <label for="setup-passcode" class="block text-xs font-semibold text-slate-700 mb-1.5">New Staff Passcode</label>
+          <input id="setup-passcode" type="password" minlength="6" maxlength="128" required autocomplete="new-password"
+                 placeholder="Enter 6+ character passcode"
+                 class="w-full h-11 px-3.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-navy-dark focus:ring-2 focus:ring-navy-dark/10" />
+        </div>
+        <div>
+          <label for="setup-passcode-confirm" class="block text-xs font-semibold text-slate-700 mb-1.5">Confirm Passcode</label>
+          <input id="setup-passcode-confirm" type="password" minlength="6" maxlength="128" required autocomplete="new-password"
+                 placeholder="Re-enter passcode"
+                 class="w-full h-11 px-3.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-navy-dark focus:ring-2 focus:ring-navy-dark/10" />
+        </div>
+        <p id="auth-setup-error" class="hidden text-xs font-medium text-red-600"></p>
+        <button id="auth-setup-btn" type="submit"
+                class="w-full h-11 rounded-lg bg-crimson-coral hover:bg-crimson-hover text-white font-display text-sm font-semibold transition-colors cursor-pointer">
+          Set Passcode &amp; Open Desk
+        </button>
+      </form>
+
+      <!-- Standard Login Form -->
+      <form id="auth-login-form" class="hidden space-y-4" onsubmit="handleAuthLogin(event)">
+        <div>
+          <label for="login-passcode" class="block text-xs font-semibold text-slate-700 mb-1.5">Clinic Staff Passcode</label>
+          <input id="login-passcode" type="password" maxlength="128" required autocomplete="current-password"
+                 placeholder="Enter staff passcode"
+                 class="w-full h-11 px-3.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-navy-dark focus:ring-2 focus:ring-navy-dark/10" />
+        </div>
+        <p id="auth-login-error" class="hidden text-xs font-medium text-red-600"></p>
+        <button id="auth-login-btn" type="submit"
+                class="w-full h-11 rounded-lg bg-navy-dark hover:bg-navy-soft text-white font-display text-sm font-semibold transition-colors cursor-pointer">
+          Sign In to Reception Desk
+        </button>
+      </form>
+
+      <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+        <a href="/" class="hover:text-navy-dark transition-colors">← Back to Clinic Website</a>
+        <span>Sanjeevanagar · Nandyal</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. MAIN WORKSPACE SHELL                                               -->
+  <!-- ===================================================================== -->
+  <div id="app-shell" class="hidden min-h-screen flex bg-slate-50">
+
+    <!-- Left Sidebar (240px on Desktop, Slide Drawer on Mobile) -->
+    <aside id="sidebar-drawer" class="fixed inset-y-0 left-0 z-40 w-[240px] bg-navy-dark text-white flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-200 shrink-0">
+      <div>
+        <!-- Brand Header -->
+        <div class="h-16 px-5 flex items-center justify-between border-b border-white/10">
+          <a href="/admin" class="font-display text-base font-bold tracking-tight text-white whitespace-nowrap shrink-0">
+            Sai Dento Care
+          </a>
+          <button onclick="toggleSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10" aria-label="Close navigation">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <!-- Workspace Links -->
+        <nav class="p-3 space-y-1">
+          <button data-tab="queue" onclick="switchView('queue')" class="nav-tab w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-left transition-colors whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-[19px]">event_note</span>
+            <span>Desk &amp; Queue</span>
+          </button>
+          <button data-tab="patients" onclick="switchView('patients')" class="nav-tab w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-left transition-colors whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-[19px]">folder_shared</span>
+            <span>Patient Register</span>
+          </button>
+          <button data-tab="billing" onclick="switchView('billing')" class="nav-tab w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-left transition-colors whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-[19px]">payments</span>
+            <span>Billing &amp; Ledger</span>
+          </button>
+          <button data-tab="analytics" onclick="switchView('analytics')" class="nav-tab w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-left transition-colors whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-[19px]">bar_chart</span>
+            <span>Analytics</span>
+          </button>
+        </nav>
+
+        <!-- Register Utilities -->
+        <div class="px-3 pt-4 mt-3 border-t border-white/10 space-y-1">
+          <p class="px-3.5 pb-1 text-xs font-medium text-slate-400">Register Tools</p>
+          <button onclick="exportRegisterCsv()" class="w-full flex items-center gap-3 px-3.5 py-2 rounded-lg text-sm text-slate-300 hover:text-white hover:bg-white/10 transition-colors text-left whitespace-nowrap shrink-0 cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]">download</span>
+            <span>Export Register CSV</span>
+          </button>
+          <button id="change-passcode-nav-btn" onclick="openChangePasscodeModal()" class="w-full flex items-center gap-3 px-3.5 py-2 rounded-lg text-sm text-slate-300 hover:text-white hover:bg-white/10 transition-colors text-left whitespace-nowrap shrink-0 cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]">key</span>
+            <span>Change Passcode</span>
+          </button>
+          <a href="/" target="_blank" rel="noopener" class="w-full flex items-center gap-3 px-3.5 py-2 rounded-lg text-sm text-slate-300 hover:text-white hover:bg-white/10 transition-colors whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+            <span>Public Website</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="p-3 border-t border-white/10">
+        <button onclick="signOutAdmin()" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-slate-300 hover:text-white hover:bg-white/10 transition-colors text-left whitespace-nowrap shrink-0 cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Sidebar Scrim -->
+    <div id="sidebar-scrim" onclick="toggleSidebar(false)" class="fixed inset-0 z-30 bg-slate-900/50 hidden lg:hidden"></div>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Clean 3-Zone Top Bar -->
+      <header class="h-16 bg-white border-b border-slate-200 px-4 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <!-- Zone 1: Breadcrumb / View Title -->
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="toggleSidebar(true)" class="lg:hidden p-2 -ml-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Open menu">
+            <span class="material-symbols-outlined text-[22px]">menu</span>
+          </button>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 text-xs text-slate-500">
+              <span>Clinic Portal</span>
+              <span aria-hidden="true">/</span>
+              <span id="header-date-label" class="font-mono tabular-nums">Today</span>
+            </div>
+            <h2 id="header-view-title" class="font-display text-base font-bold text-slate-900 truncate">Desk &amp; Appointment Queue</h2>
+          </div>
+        </div>
+
+        <!-- Zone 2: Global Search -->
+        <div class="hidden md:flex items-center flex-1 max-w-md relative">
+          <span class="material-symbols-outlined text-[18px] text-slate-400 absolute left-3 pointer-events-none">search</span>
+          <input id="global-search-input" type="search" placeholder="Search patient name, 10-digit phone, or token..."
+                 oninput="handleGlobalSearch(this.value)"
+                 class="w-full h-10 pl-9 pr-3 rounded-lg border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-navy-dark" />
+        </div>
+
+        <!-- Zone 3: Single Primary Action -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button onclick="refreshAllData()" title="Refresh records" class="h-10 px-3 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm font-medium inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]">refresh</span>
+            <span class="hidden sm:inline">Refresh</span>
+          </button>
+          <button onclick="openWalkInModal()" class="h-10 px-4 rounded-lg bg-crimson-coral hover:bg-crimson-hover text-white font-display text-sm font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]">person_add</span>
+            <span>New Walk-In</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace Viewport -->
+      <main class="flex-1 p-4 lg:p-8 max-w-[1440px] w-full mx-auto space-y-6">
+
+        <!-- Toast Feedback Banner -->
+        <div id="toast-banner" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-lg bg-navy-dark text-white text-sm font-medium shadow-lg flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[18px] text-emerald-400">check_circle</span>
+          <span id="toast-message">Saved</span>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 1: DESK & APPOINTMENT QUEUE                                -->
+        <!-- =============================================================== -->
+        <section id="view-queue" class="space-y-6">
+
+          <!-- 4-Column KPI Summary Strip -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="bg-white border border-slate-200 rounded-xl p-5">
+              <p class="text-xs font-medium text-slate-500">Today's Visits</p>
+              <p id="kpi-today-visits" class="font-mono tabular-nums text-2xl font-bold text-slate-900 mt-1">0</p>
+              <p id="kpi-today-split" class="text-xs text-slate-500 mt-1.5 tabular-nums">0 walk-in · 0 website</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-5">
+              <p class="text-xs font-medium text-slate-500">Active in Queue</p>
+              <p id="kpi-active-queue" class="font-mono tabular-nums text-2xl font-bold text-slate-900 mt-1">0</p>
+              <p id="kpi-completed-today" class="text-xs text-slate-500 mt-1.5 tabular-nums">0 completed today</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-5">
+              <p class="text-xs font-medium text-slate-500">Today's Collection</p>
+              <p id="kpi-today-collection" class="font-mono tabular-nums text-2xl font-bold text-emerald-700 mt-1">₹0</p>
+              <p id="kpi-total-collected" class="text-xs text-slate-500 mt-1.5 tabular-nums">Total collected: ₹0</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-5">
+              <p class="text-xs font-medium text-slate-500">Pending Balances</p>
+              <p id="kpi-pending-dues" class="font-mono tabular-nums text-2xl font-bold text-amber-700 mt-1">₹0</p>
+              <p id="kpi-total-patients" class="text-xs text-slate-500 mt-1.5 tabular-nums">0 registered patients</p>
+            </div>
+          </div>
+
+          <!-- Filter Toolbar -->
+          <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <!-- Date Mode Segmented Buttons -->
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex items-center p-1 bg-slate-100 rounded-lg">
+                <button id="date-btn-today" onclick="setQueueDateMode('today')" class="px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer">Today</button>
+                <button id="date-btn-all" onclick="setQueueDateMode('all')" class="px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer">All Dates</button>
+              </div>
+              <input id="queue-date-picker" type="date" onchange="setQueueCustomDate(this.value)"
+                     class="h-9 px-2.5 rounded-lg border border-slate-200 text-xs font-mono text-slate-700 focus:outline-none focus:border-navy-dark" />
+            </div>
+
+            <!-- Source, Status, Doctor & Mobile Search -->
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="mobile-search-queue" type="search" placeholder="Search name/phone..." oninput="handleGlobalSearch(this.value)"
+                     class="md:hidden h-9 px-3 rounded-lg border border-slate-200 text-xs w-40" />
+              <select id="filter-source" onchange="loadVisits()" class="h-9 px-3 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 bg-white focus:outline-none focus:border-navy-dark">
+                <option value="">All Sources</option>
+                <option value="walk_in">Walk-In Only</option>
+                <option value="website">Website Bookings</option>
+              </select>
+              <select id="filter-status" onchange="loadVisits()" class="h-9 px-3 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 bg-white focus:outline-none focus:border-navy-dark">
+                <option value="">All Statuses</option>
+                <option value="confirmed">Confirmed (Online)</option>
+                <option value="waiting">Waiting at Desk</option>
+                <option value="in_chair">In Chair</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+              <select id="filter-doctor" onchange="loadVisits()" class="h-9 px-3 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 bg-white focus:outline-none focus:border-navy-dark">
+                <option value="">All Doctors</option>
+                <option value="Dr. M. Sai Kumar">Dr. M. Sai Kumar</option>
+                <option value="Dr. Ch. Sumanthi">Dr. Ch. Sumanthi</option>
+                <option value="Assigned Senior Dental Specialist">Assigned Senior Dental Specialist</option>
+              </select>
+              <label class="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 cursor-pointer select-none">
+                <input id="filter-pending-only" type="checkbox" onchange="loadVisits()" class="rounded border-slate-300 text-crimson-coral focus:ring-crimson-coral" />
+                <span class="whitespace-nowrap">Dues Only</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Visits Register Table -->
+          <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 bg-slate-50/70 text-xs font-semibold text-slate-500">
+                    <th class="py-3 px-4">Patient &amp; Token</th>
+                    <th class="py-3 px-4">Contact</th>
+                    <th class="py-3 px-4">Date &amp; Source</th>
+                    <th class="py-3 px-4">Treatment &amp; Doctor</th>
+                    <th class="py-3 px-4">Visit Status</th>
+                    <th class="py-3 px-4 text-right">Fee / Paid / Due</th>
+                    <th class="py-3 px-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="visits-table-body" class="divide-y divide-slate-100 text-sm">
+                  <tr><td colspan="7" class="py-12 text-center text-slate-400">Loading clinic register...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 2: PATIENT REGISTER & HISTORY                              -->
+        <!-- =============================================================== -->
+        <section id="view-patients" class="hidden space-y-6">
+          <div class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="font-display text-lg font-bold text-slate-900">Master Patient Register</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Every walk-in and website patient is automatically matched by mobile number into one chronological file.</p>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <input id="patient-search-input" type="search" placeholder="Filter by name, phone, or SDC-P code..."
+                     oninput="loadPatients(this.value)"
+                     class="h-10 px-3.5 rounded-lg border border-slate-200 text-sm w-full sm:w-72 focus:outline-none focus:border-navy-dark" />
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 bg-slate-50/70 text-xs font-semibold text-slate-500">
+                    <th class="py-3 px-4">Patient File</th>
+                    <th class="py-3 px-4">Mobile Number</th>
+                    <th class="py-3 px-4">Demographics &amp; Alerts</th>
+                    <th class="py-3 px-4 text-right">Total Visits</th>
+                    <th class="py-3 px-4">Last Visit</th>
+                    <th class="py-3 px-4 text-right">Total Paid</th>
+                    <th class="py-3 px-4 text-right">Pending Due</th>
+                    <th class="py-3 px-4 text-right">Open File</th>
+                  </tr>
+                </thead>
+                <tbody id="patients-table-body" class="divide-y divide-slate-100 text-sm">
+                  <tr><td colspan="8" class="py-12 text-center text-slate-400">Loading patient register...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 3: BILLING & PAYMENTS LEDGER                               -->
+        <!-- =============================================================== -->
+        <section id="view-billing" class="hidden space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="bg-white border border-slate-200 rounded-xl p-5">
+              <p class="text-xs font-medium text-slate-500">Total Billed</p>
+              <p id="bill-total-billed" class="font-mono tabular-nums text-2xl font-bold text-slate-900 mt-1">₹0</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-5">
+              <p class="text-xs font-medium text-slate-500">Total Collected</p>
+              <p id="bill-total-collected" class="font-mono tabular-nums text-2xl font-bold text-emerald-700 mt-1">₹0</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-5">
+              <p class="text-xs font-medium text-slate-500">Pending Dues</p>
+              <p id="bill-total-pending" class="font-mono tabular-nums text-2xl font-bold text-amber-700 mt-1">₹0</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-5">
+              <p class="text-xs font-medium text-slate-500">Receipts Recorded</p>
+              <p id="bill-receipt-count" class="font-mono tabular-nums text-2xl font-bold text-slate-900 mt-1">0</p>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <h3 class="font-display text-base font-bold text-slate-900">Payment Receipts Ledger</h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="payment-search-input" type="search" placeholder="Search receipt, patient, phone..."
+                     oninput="loadPayments()"
+                     class="h-9 px-3 rounded-lg border border-slate-200 text-xs w-56 focus:outline-none focus:border-navy-dark" />
+              <select id="payment-mode-filter" onchange="loadPayments()" class="h-9 px-3 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 bg-white">
+                <option value="">All Payment Modes</option>
+                <option value="Cash">Cash</option>
+                <option value="UPI">UPI</option>
+                <option value="Card">Card</option>
+                <option value="0% EMI">0% EMI</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 bg-slate-50/70 text-xs font-semibold text-slate-500">
+                    <th class="py-3 px-4">Receipt No</th>
+                    <th class="py-3 px-4">Paid Date</th>
+                    <th class="py-3 px-4">Patient</th>
+                    <th class="py-3 px-4">Treatment &amp; Doctor</th>
+                    <th class="py-3 px-4">Mode</th>
+                    <th class="py-3 px-4 text-right">Amount Paid</th>
+                    <th class="py-3 px-4 text-right">Receipt</th>
+                  </tr>
+                </thead>
+                <tbody id="payments-table-body" class="divide-y divide-slate-100 text-sm">
+                  <tr><td colspan="7" class="py-12 text-center text-slate-400">Loading payment records...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 4: ANALYTICS & VISUALIZATIONS                              -->
+        <!-- =============================================================== -->
+        <section id="view-analytics" class="hidden space-y-6">
+          <div class="bg-white border border-slate-200 rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h3 class="font-display text-lg font-bold text-slate-900">Patient Flow &amp; Clinic Revenue Analytics</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Live visual breakdown across walk-in patients, website appointments, treatments, and collections.</p>
+            </div>
+            <div class="inline-flex items-center p-1 bg-slate-100 rounded-lg">
+              <button onclick="setAnalyticsDays(7)" data-days="7" class="analytics-days-btn px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer">7 Days</button>
+              <button onclick="setAnalyticsDays(14)" data-days="14" class="analytics-days-btn px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer">14 Days</button>
+              <button onclick="setAnalyticsDays(30)" data-days="30" class="analytics-days-btn px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer">30 Days</button>
+              <button onclick="setAnalyticsDays(90)" data-days="90" class="analytics-days-btn px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer">90 Days</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+            <!-- Chart 1: Daily Visits & Collections Trend (2 cols) -->
+            <div class="xl:col-span-2 bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div>
+                  <h4 class="font-display text-base font-bold text-slate-900">Daily Visits &amp; Revenue Trend</h4>
+                  <p class="text-xs text-slate-500">Hover any day bar to inspect Walk-In vs Website counts and ₹ collections</p>
+                </div>
+                <div class="flex items-center gap-4 text-xs text-slate-600">
+                  <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-navy-dark inline-block"></span>Walk-In</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-crimson-coral inline-block"></span>Website</span>
+                </div>
+              </div>
+              <div id="chart-daily-container" class="relative w-full h-64"></div>
+            </div>
+
+            <!-- Chart 2: Source Split & Queue Status Donut -->
+            <div class="bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between">
+              <div>
+                <h4 class="font-display text-base font-bold text-slate-900">Walk-In vs Website Bookings</h4>
+                <p class="text-xs text-slate-500 mt-0.5">All non-cancelled clinic visits</p>
+              </div>
+              <div id="chart-source-donut" class="my-4 flex items-center justify-center"></div>
+              <div id="chart-status-breakdown" class="pt-4 border-t border-slate-100 grid grid-cols-2 gap-y-2 gap-x-4 text-xs"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Chart 3: Top Treatments -->
+            <div class="bg-white border border-slate-200 rounded-xl p-6">
+              <h4 class="font-display text-base font-bold text-slate-900">Top Treatments by Volume &amp; Revenue</h4>
+              <p class="text-xs text-slate-500 mt-0.5 mb-5">Most requested procedures across walk-in and online patients</p>
+              <div id="chart-treatments" class="space-y-3.5"></div>
+            </div>
+
+            <!-- Chart 4: Doctor Workload & Payment Modes -->
+            <div class="bg-white border border-slate-200 rounded-xl p-6 space-y-6">
+              <div>
+                <h4 class="font-display text-base font-bold text-slate-900">Doctor Workload &amp; Collections</h4>
+                <p class="text-xs text-slate-500 mt-0.5 mb-4">Patient visits and collected fees per specialist</p>
+                <div id="chart-doctors" class="space-y-3"></div>
+              </div>
+              <div class="pt-5 border-t border-slate-100">
+                <h4 class="font-display text-sm font-bold text-slate-900 mb-3">Collections by Payment Mode</h4>
+                <div id="chart-payment-modes" class="grid grid-cols-2 gap-3"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. SLIDE-OVER DRAWER: PATIENT CLINICAL & BILLING HISTORY              -->
+  <!-- ===================================================================== -->
+  <div id="patient-drawer" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[1px] flex justify-end" onclick="if(event.target===this) closePatientDrawer()">
+    <div class="w-full max-w-2xl bg-white h-full shadow-2xl border-l border-slate-200 flex flex-col">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
+        <div>
+          <p id="drawer-patient-code" class="font-mono text-xs text-slate-500">SDC-P-0000</p>
+          <h3 id="drawer-patient-name" class="font-display text-lg font-bold text-slate-900">Patient Record</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="openWalkInForCurrentPatient()" class="h-9 px-3.5 rounded-lg bg-crimson-coral hover:bg-crimson-hover text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+            <span class="material-symbols-outlined text-[16px]">add</span>
+            <span>Add Visit</span>
+          </button>
+          <button onclick="closePatientDrawer()" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer" aria-label="Close drawer">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="drawer-body" class="flex-1 overflow-y-auto p-6 space-y-6">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 4. MODAL: NEW WALK-IN / REGISTER ENTRY                                -->
+  <!-- ===================================================================== -->
+  <div id="walkin-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('walkin-modal')">
+    <div class="bg-white border border-slate-200 rounded-xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden shadow-xl">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-lg font-bold text-slate-900">New Walk-In / Register Entry</h3>
+          <p class="text-xs text-slate-500">Enter 10-digit mobile first to auto-match returning patients</p>
+        </div>
+        <button onclick="closeModal('walkin-modal')" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <form id="walkin-form" onsubmit="submitWalkIn(event)" class="p-6 overflow-y-auto space-y-4">
+        <div id="walkin-match-banner" class="hidden p-3 rounded-lg bg-blue-50 border border-blue-200 text-xs text-blue-900"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Mobile Number *</label>
+            <input id="wi-phone" type="tel" required maxlength="15" placeholder="10-digit mobile"
+                   oninput="handleWalkInPhoneLookup(this.value)"
+                   class="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm font-mono focus:outline-none focus:border-navy-dark" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Patient Full Name *</label>
+            <input id="wi-name" type="text" required minlength="2" maxlength="150" placeholder="e.g. Ramesh Reddy"
+                   class="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-navy-dark" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Age</label>
+              <input id="wi-age" type="number" min="1" max="120" placeholder="Yrs"
+                     class="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm font-mono focus:outline-none focus:border-navy-dark" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Gender</label>
+              <select id="wi-gender" class="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:border-navy-dark">
+                <option value="">Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Address / Locality</label>
+            <input id="wi-address" type="text" maxlength="250" placeholder="e.g. Sanjeevanagar, Nandyal"
+                   class="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-navy-dark" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Medical Alerts / Allergies (Optional)</label>
+          <input id="wi-alerts" type="text" maxlength="250" placeholder="e.g. Diabetic, BP medication, Penicillin allergy"
+                 class="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-navy-dark" />
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Doctor *</label>
+            <select id="wi-doctor" class="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:border-navy-dark">
+              <option value="Dr. M. Sai Kumar">Dr. M. Sai Kumar (Chief Implantologist)</option>
+              <option value="Dr. Ch. Sumanthi">Dr. Ch. Sumanthi (Endodontist)</option>
+              <option value="Assigned Senior Dental Specialist">Assigned Senior Dental Specialist</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Treatment / Service *</label>
+            <select id="wi-treatment" class="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:border-navy-dark">
+              <option value="Comprehensive Consultation &amp; Checkup">Comprehensive Consultation &amp; Checkup</option>
+              <option value="Dental Implants">Dental Implants</option>
+              <option value="Laser Route Canal (RCT)">Laser Route Canal (RCT)</option>
+              <option value="Smile Designing">Smile Designing</option>
+              <option value="Clear Aligners">Clear Aligners</option>
+              <option value="Ceramic Clips / Braces">Ceramic Clips / Braces</option>
+              <option value="Porcelain Veneers">Porcelain Veneers</option>
+              <option value="Full Mouth Rehabilitation">Full Mouth Rehabilitation</option>
+              <option value="Scaling &amp; Polishing">Scaling &amp; Polishing</option>
+              <option value="Tooth Extraction">Tooth Extraction</option>
+              <option value="Crown &amp; Bridge">Crown &amp; Bridge</option>
+              <option value="Pedodontics (Kids Dental)">Pedodontics (Kids Dental)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Visit Date *</label>
+            <input id="wi-date" type="date" required class="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm font-mono focus:outline-none focus:border-navy-dark" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Initial Queue Status *</label>
+            <select id="wi-status" class="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:border-navy-dark">
+              <option value="waiting">Waiting at Desk</option>
+              <option value="in_chair">In Chair (Immediate)</option>
+              <option value="completed">Completed</option>
+              <option value="confirmed">Scheduled / Confirmed</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Chief Complaint / Clinical Notes</label>
+          <textarea id="wi-notes" rows="2" placeholder="Toothache in lower right molar, X-ray advised, etc."
+                    class="w-full p-3 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-navy-dark resize-none"></textarea>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Total Fee (₹)</label>
+            <input id="wi-fee" type="number" min="0" step="1" value="0"
+                   class="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm font-mono focus:outline-none focus:border-navy-dark" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Paid Now (₹)</label>
+            <input id="wi-paid" type="number" min="0" step="1" value="0"
+                   class="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm font-mono focus:outline-none focus:border-navy-dark" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Payment Mode</label>
+            <select id="wi-pay-mode" class="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:border-navy-dark">
+              <option value="Cash">Cash</option>
+              <option value="UPI">UPI</option>
+              <option value="Card">Card</option>
+              <option value="0% EMI">0% EMI</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="wi-error" class="hidden text-xs font-medium text-red-600"></p>
+
+        <div class="pt-3 flex items-center justify-end gap-2.5">
+          <button type="button" onclick="closeModal('walkin-modal')" class="h-10 px-4 rounded-lg border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50 cursor-pointer">
+            Cancel
+          </button>
+          <button id="wi-submit-btn" type="submit" class="h-10 px-5 rounded-lg bg-crimson-coral hover:bg-crimson-hover text-white font-display text-sm font-semibold cursor-pointer">
+            Save Walk-In Entry
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 5. MODAL: EDIT VISIT & CLINICAL NOTES                                 -->
+  <!-- ===================================================================== -->
+  <div id="edit-visit-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('edit-visit-modal')">
+    <div class="bg-white border border-slate-200 rounded-xl w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden shadow-xl">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-base font-bold text-slate-900">Update Visit &amp; Clinical Notes</h3>
+          <p id="ev-subtitle" class="text-xs text-slate-500">Patient</p>
+        </div>
+        <button onclick="closeModal('edit-visit-modal')" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <form onsubmit="submitEditVisit(event)" class="p-6 overflow-y-auto space-y-4">
+        <input id="ev-id" type="hidden" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Status</label>
+            <select id="ev-status" class="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm bg-white">
+              <option value="confirmed">Confirmed (Online)</option>
+              <option value="waiting">Waiting at Desk</option>
+              <option value="in_chair">In Chair</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Total Fee (₹)</label>
+            <input id="ev-fee" type="number" min="0" step="1" class="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm font-mono" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Doctor</label>
+            <select id="ev-doctor" class="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm bg-white">
+              <option value="Dr. M. Sai Kumar">Dr. M. Sai Kumar</option>
+              <option value="Dr. Ch. Sumanthi">Dr. Ch. Sumanthi</option>
+              <option value="Assigned Senior Dental Specialist">Assigned Senior Dental Specialist</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Treatment</label>
+            <input id="ev-treatment" type="text" required class="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Chief Complaint</label>
+          <input id="ev-complaint" type="text" class="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Clinical Notes &amp; Prescription Summary</label>
+          <textarea id="ev-notes" rows="3" class="w-full p-3 rounded-lg border border-slate-300 text-sm resize-none"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Next Follow-Up Date (Optional)</label>
+          <input id="ev-followup" type="date" class="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm font-mono" />
+        </div>
+        <div class="pt-2 flex items-center justify-end gap-2.5">
+          <button type="button" onclick="closeModal('edit-visit-modal')" class="h-10 px-4 rounded-lg border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50 cursor-pointer">Cancel</button>
+          <button type="submit" class="h-10 px-5 rounded-lg bg-navy-dark hover:bg-navy-soft text-white font-display text-sm font-semibold cursor-pointer">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 6. MODAL: COLLECT PAYMENT                                             -->
+  <!-- ===================================================================== -->
+  <div id="payment-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('payment-modal')">
+    <div class="bg-white border border-slate-200 rounded-xl w-full max-w-md overflow-hidden shadow-xl">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-base font-bold text-slate-900">Record Payment</h3>
+          <p id="pm-patient-label" class="text-xs text-slate-500">Patient</p>
+        </div>
+        <button onclick="closeModal('payment-modal')" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <form onsubmit="submitPayment(event)" class="p-6 space-y-4">
+        <input id="pm-visit-id" type="hidden" />
+        <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 grid grid-cols-3 gap-2 text-center">
+          <div>
+            <p class="text-xs text-slate-500">Total Fee</p>
+            <p id="pm-summary-fee" class="font-mono tabular-nums text-sm font-bold text-slate-900">₹0</p>
+          </div>
+          <div>
+            <p class="text-xs text-slate-500">Paid</p>
+            <p id="pm-summary-paid" class="font-mono tabular-nums text-sm font-bold text-emerald-700">₹0</p>
+          </div>
+          <div>
+            <p class="text-xs text-slate-500">Balance</p>
+            <p id="pm-summary-due" class="font-mono tabular-nums text-sm font-bold text-amber-700">₹0</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Update Total Fee (₹)</label>
+            <input id="pm-total-fee" type="number" min="0" step="1" class="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Amount Paying Now (₹) *</label>
+            <input id="pm-amount" type="number" min="1" step="1" required class="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm font-mono" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Payment Mode *</label>
+          <select id="pm-mode" class="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm bg-white">
+            <option value="UPI">UPI (GPay / PhonePe / Paytm)</option>
+            <option value="Cash">Cash</option>
+            <option value="Card">Card</option>
+            <option value="0% EMI">0% EMI</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Remarks (Optional)</label>
+          <input id="pm-notes" type="text" placeholder="e.g. Advance for RCT / Implant stage 1" class="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm" />
+        </div>
+
+        <p id="pm-error" class="hidden text-xs font-medium text-red-600"></p>
+
+        <div class="pt-2 flex items-center justify-end gap-2.5">
+          <button type="button" onclick="closeModal('payment-modal')" class="h-10 px-4 rounded-lg border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50 cursor-pointer">Cancel</button>
+          <button type="submit" class="h-10 px-5 rounded-lg bg-crimson-coral hover:bg-crimson-hover text-white font-display text-sm font-semibold cursor-pointer">Save &amp; Print Receipt</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 7. MODAL: PRINTABLE CLINIC RECEIPT                                    -->
+  <!-- ===================================================================== -->
+  <div id="receipt-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('receipt-modal')">
+    <div class="bg-white border border-slate-200 rounded-xl w-full max-w-md overflow-hidden shadow-2xl">
+      <div id="receipt-print-area" class="p-6 space-y-4">
+        <div class="text-center border-b border-slate-200 pb-4">
+          <h3 class="font-display text-lg font-bold text-navy-dark">Sai Dento Care Clinic</h3>
+          <p class="text-xs text-slate-500 mt-0.5">25/178, Opposite Hotel Dwaraka, Sanjeevanagar, Nandyal - 518501</p>
+          <p class="text-xs text-slate-500 font-mono">Ph: 078938 41094</p>
+        </div>
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-slate-500">Receipt / Token: <strong id="rec-no" class="font-mono text-slate-900">-</strong></span>
+          <span id="rec-date" class="font-mono text-slate-600">-</span>
+        </div>
+        <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5 text-xs">
+          <div class="flex justify-between"><span class="text-slate-500">Patient:</span><strong id="rec-patient" class="text-slate-900">-</strong></div>
+          <div class="flex justify-between"><span class="text-slate-500">Mobile:</span><span id="rec-phone" class="font-mono text-slate-800">-</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Doctor:</span><span id="rec-doctor" class="text-slate-800">-</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Treatment:</span><span id="rec-treatment" class="text-slate-800 text-right max-w-[60%]">-</span></div>
+        </div>
+        <div class="border-t border-slate-200 pt-3 space-y-1.5 text-sm">
+          <div class="flex justify-between text-xs text-slate-600"><span>Total Treatment Fee</span><span id="rec-fee" class="font-mono tabular-nums">₹0</span></div>
+          <div class="flex justify-between text-xs text-slate-600"><span>Payment Mode</span><span id="rec-mode" class="font-medium">-</span></div>
+          <div class="flex justify-between font-bold text-slate-900 pt-1"><span>Amount Paid</span><span id="rec-paid" class="font-mono tabular-nums">₹0</span></div>
+          <div class="flex justify-between text-xs text-amber-700 font-semibold"><span>Remaining Balance</span><span id="rec-balance" class="font-mono tabular-nums">₹0</span></div>
+        </div>
+        <p class="text-center text-xs text-slate-400 pt-3 border-t border-slate-100">Thank you for choosing Sai Dento Care Clinic</p>
+      </div>
+      <div class="no-print px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2.5">
+        <button onclick="closeModal('receipt-modal')" class="h-9 px-4 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">Close</button>
+        <button onclick="window.print()" class="h-9 px-4 rounded-lg bg-navy-dark hover:bg-navy-soft text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+          <span class="material-symbols-outlined text-[16px]">print</span>
+          <span>Print Receipt</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 8. MODAL: CHANGE STAFF PASSCODE                                       -->
+  <!-- ===================================================================== -->
+  <div id="passcode-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('passcode-modal')">
+    <div class="bg-white border border-slate-200 rounded-xl w-full max-w-sm overflow-hidden shadow-xl">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="font-display text-base font-bold text-slate-900">Change Staff Passcode</h3>
+        <button onclick="closeModal('passcode-modal')" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <form onsubmit="submitChangePasscode(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Current Passcode</label>
+          <input id="cp-current" type="password" required autocomplete="current-password" class="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">New Passcode (6+ chars)</label>
+          <input id="cp-new" type="password" minlength="6" maxlength="128" required autocomplete="new-password" class="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm" />
+        </div>
+        <p id="cp-error" class="hidden text-xs font-medium text-red-600"></p>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeModal('passcode-modal')" class="h-9 px-4 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer">Cancel</button>
+          <button type="submit" class="h-9 px-4 rounded-lg bg-navy-dark text-white text-xs font-semibold cursor-pointer">Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PORTAL APPLICATION SCRIPT                                             -->
+  <!-- ===================================================================== -->
+  <script>
+    // Bearer token stored exclusively in JS memory (never in localStorage/sessionStorage)
+    let authToken = null;
+    let authSource = 'none';
+    let currentView = 'queue';
+    let queueDateMode = 'today';
+    let queueCustomDate = '';
+    let globalSearchQuery = '';
+    let analyticsDays = 14;
+
+    let cachedVisits = [];
+    let cachedPatients = [];
+    let cachedPayments = [];
+    let cachedAnalytics = null;
+    let activeDrawerPatient = null;
+    let lookupDebounceTimer = null;
+
+    function getTodayIst() {
+      const now = new Date();
+      const ist = new Date(now.getTime() + (5.5 * 3600000));
+      return ist.toISOString().slice(0, 10);
+    }
+
+    function esc(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatInr(amount) {
+      const n = Number(amount || 0);
+      return '₹' + n.toLocaleString('en-IN', { maximumFractionDigits: 0 });
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const txt = document.getElementById('toast-message');
+      if (!banner || !txt) return;
+      txt.textContent = msg;
+      banner.classList.remove('hidden');
+      setTimeout(() => banner.classList.add('hidden'), 3200);
+    }
+
+    async function apiFetch(url, options = {}) {
+      const headers = { ...(options.headers || {}) };
+      if (authToken) {
+        headers['Authorization'] = `Bearer ${authToken}`;
+      }
+      if (options.body && !headers['Content-Type']) {
+        headers['Content-Type'] = 'application/json';
+      }
+      const res = await fetch(url, { ...options, headers });
+      if (res.status === 401 && authToken) {
+        authToken = null;
+        showAuthGate();
+        throw new Error('Session expired. Please sign in again.');
+      }
+      return res;
+    }
+
+    // -----------------------------------------------------------------------
+    // AUTHENTICATION FLOW
+    // -----------------------------------------------------------------------
+    async function initAuthGate() {
+      const loading = document.getElementById('auth-loading');
+      const setupForm = document.getElementById('auth-setup-form');
+      const loginForm = document.getElementById('auth-login-form');
+      loading.classList.remove('hidden');
+      setupForm.classList.add('hidden');
+      loginForm.classList.add('hidden');
+
+      try {
+        const res = await fetch('/api/admin/auth/status');
+        const data = await res.json();
+        authSource = data.source || 'none';
+        loading.classList.add('hidden');
+        if (!data.configured) {
+          setupForm.classList.remove('hidden');
+        } else {
+          loginForm.classList.remove('hidden');
+          document.getElementById('login-passcode').focus();
+        }
+      } catch (err) {
+        loading.textContent = 'Unable to connect to clinic server. Please refresh.';
+      }
+    }
+
+    async function handleAuthSetup(e) {
+      e.preventDefault();
+      const p1 = document.getElementById('setup-passcode').value.trim();
+      const p2 = document.getElementById('setup-passcode-confirm').value.trim();
+      const errEl = document.getElementById('auth-setup-error');
+      errEl.classList.add('hidden');
+
+      if (p1.length < 6) {
+        errEl.textContent = 'Passcode must be at least 6 characters.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (p1 !== p2) {
+        errEl.textContent = 'Passcodes do not match.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/admin/auth/setup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ passcode: p1 }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          errEl.textContent = data.detail || 'Could not configure passcode.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        authToken = data.token;
+        authSource = data.source || 'claimed';
+        document.getElementById('setup-passcode').value = '';
+        document.getElementById('setup-passcode-confirm').value = '';
+        enterWorkspace();
+      } catch (err) {
+        errEl.textContent = 'Network error while saving passcode.';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    async function handleAuthLogin(e) {
+      e.preventDefault();
+      const passcode = document.getElementById('login-passcode').value.trim();
+      const errEl = document.getElementById('auth-login-error');
+      errEl.classList.add('hidden');
+
+      try {
+        const res = await fetch('/api/admin/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ passcode }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          errEl.textContent = data.detail || 'Invalid passcode.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        authToken = data.token;
+        authSource = data.source || 'claimed';
+        document.getElementById('login-passcode').value = '';
+        enterWorkspace();
+      } catch (err) {
+        errEl.textContent = 'Network error during sign in.';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function showAuthGate() {
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('auth-gate').classList.remove('hidden');
+      initAuthGate();
+    }
+
+    function signOutAdmin() {
+      authToken = null;
+      cachedVisits = [];
+      cachedPatients = [];
+      cachedPayments = [];
+      cachedAnalytics = null;
+      showAuthGate();
+    }
+
+    function enterWorkspace() {
+      document.getElementById('auth-gate').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      const cpBtn = document.getElementById('change-passcode-nav-btn');
+      if (cpBtn) {
+        cpBtn.classList.toggle('hidden', authSource === 'env');
+      }
+      document.getElementById('header-date-label').textContent = getTodayIst();
+      document.getElementById('wi-date').value = getTodayIst();
+      switchView('queue');
+      refreshAllData();
+    }
+
+    // -----------------------------------------------------------------------
+    // NAVIGATION & VIEW SWITCHING
+    // -----------------------------------------------------------------------
+    function toggleSidebar(open) {
+      const drawer = document.getElementById('sidebar-drawer');
+      const scrim = document.getElementById('sidebar-scrim');
+      if (open) {
+        drawer.classList.remove('-translate-x-full');
+        scrim.classList.remove('hidden');
+      } else {
+        drawer.classList.add('-translate-x-full');
+        scrim.classList.add('hidden');
+      }
+    }
+
+    function switchView(tab) {
+      currentView = tab;
+      toggleSidebar(false);
+
+      const titles = {
+        queue: 'Desk & Appointment Queue',
+        patients: 'Patient Register & History',
+        billing: 'Billing & Payments Ledger',
+        analytics: 'Clinic Analytics & Insights',
+      };
+      document.getElementById('header-view-title').textContent = titles[tab] || 'Clinic Portal';
+
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? 'nav-tab w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-semibold text-left transition-colors whitespace-nowrap shrink-0 bg-crimson-coral text-white'
+          : 'nav-tab w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-left transition-colors whitespace-nowrap shrink-0 text-slate-300 hover:text-white hover:bg-white/10';
+      });
+
+      ['queue', 'patients', 'billing', 'analytics'].forEach((v) => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tab);
+      });
+
+      if (tab === 'queue') loadVisits();
+      if (tab === 'patients') loadPatients();
+      if (tab === 'billing') loadPayments();
+      if (tab === 'analytics') loadAnalytics();
+    }
+
+    function handleGlobalSearch(val) {
+      globalSearchQuery = val.trim();
+      const mainInput = document.getElementById('global-search-input');
+      const mobInput = document.getElementById('mobile-search-queue');
+      if (mainInput && mainInput.value !== val) mainInput.value = val;
+      if (mobInput && mobInput.value !== val) mobInput.value = val;
+
+      if (currentView === 'queue') loadVisits();
+      else if (currentView === 'patients') loadPatients(globalSearchQuery);
+      else if (currentView === 'billing') loadPayments();
+    }
+
+    async function refreshAllData() {
+      await Promise.all([loadAnalytics(), loadVisits(), loadPatients(), loadPayments()]);
+    }
+
+    // -----------------------------------------------------------------------
+    // QUEUE & VISITS
+    // -----------------------------------------------------------------------
+    function setQueueDateMode(mode) {
+      queueDateMode = mode;
+      if (mode === 'today' || mode === 'all') {
+        queueCustomDate = '';
+        document.getElementById('queue-date-picker').value = '';
+      }
+      updateDateButtons();
+      loadVisits();
+    }
+
+    function setQueueCustomDate(val) {
+      queueCustomDate = val;
+      queueDateMode = val ? 'custom' : 'all';
+      updateDateButtons();
+      loadVisits();
+    }
+
+    function updateDateButtons() {
+      const todayBtn = document.getElementById('date-btn-today');
+      const allBtn = document.getElementById('date-btn-all');
+      todayBtn.className = queueDateMode === 'today'
+        ? 'px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer bg-white text-slate-900 shadow-sm'
+        : 'px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer text-slate-600 hover:text-slate-900';
+      allBtn.className = queueDateMode === 'all'
+        ? 'px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer bg-white text-slate-900 shadow-sm'
+        : 'px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer text-slate-600 hover:text-slate-900';
+    }
+
+    async function loadVisits() {
+      updateDateButtons();
+      const params = new URLSearchParams();
+      if (queueDateMode === 'today') params.set('date', getTodayIst());
+      else if (queueDateMode === 'custom' && queueCustomDate) params.set('date', queueCustomDate);
+
+      const src = document.getElementById('filter-source').value;
+      const st = document.getElementById('filter-status').value;
+      const doc = document.getElementById('filter-doctor').value;
+      const pendingOnly = document.getElementById('filter-pending-only').checked;
+
+      if (src) params.set('source', src);
+      if (st) params.set('status', st);
+      if (doc) params.set('doctor', doc);
+      if (pendingOnly) params.set('pending_only', 'true');
+      if (globalSearchQuery) params.set('search', globalSearchQuery);
+
+      try {
+        const res = await apiFetch(`/api/admin/visits?${params.toString()}`);
+        cachedVisits = await res.json();
+        renderVisitsTable();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function statusMeta(st) {
+      const map = {
+        confirmed: { label: 'Confirmed (Online)', cls: 'text-blue-700 bg-blue-50 border-blue-200' },
+        waiting: { label: 'Waiting', cls: 'text-amber-700 bg-amber-50 border-amber-200' },
+        in_chair: { label: 'In Chair', cls: 'text-indigo-700 bg-indigo-50 border-indigo-200' },
+        completed: { label: 'Completed', cls: 'text-emerald-700 bg-emerald-50 border-emerald-200' },
+        cancelled: { label: 'Cancelled', cls: 'text-red-700 bg-red-50 border-red-200' },
+      };
+      return map[st] || map.waiting;
+    }
+
+    function renderVisitsTable() {
+      const tbody = document.getElementById('visits-table-body');
+      if (!cachedVisits.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-12 px-4 text-center">
+              <p class="text-sm font-medium text-slate-600">No visits match the active filters.</p>
+              <p class="text-xs text-slate-400 mt-1">Switch to "All Dates" or register a new walk-in patient.</p>
+              <div class="mt-4 flex items-center justify-center gap-2">
+                <button onclick="setQueueDateMode('all')" class="h-9 px-3.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">Show All Dates</button>
+                <button onclick="openWalkInModal()" class="h-9 px-3.5 rounded-lg bg-crimson-coral text-white text-xs font-semibold cursor-pointer">+ New Walk-In</button>
+              </div>
+            </td>
+          </tr>`;
+        return;
+      }
+
+      tbody.innerHTML = cachedVisits.map((v) => {
+        const sm = statusMeta(v.status);
+        const due = Math.max(0, Number(v.balance_due || 0));
+        const ageText = v.age ? `${v.age} yrs` : '';
+        const srcText = v.source === 'website' ? 'Website Booking' : 'Walk-In Desk';
+        const nextAction = v.status === 'confirmed'
+          ? `<button onclick="quickAdvanceStatus(${v.id}, 'waiting')" class="text-xs font-semibold text-blue-700 hover:underline cursor-pointer whitespace-nowrap">Check In</button>`
+          : v.status === 'waiting'
+            ? `<button onclick="quickAdvanceStatus(${v.id}, 'in_chair')" class="text-xs font-semibold text-indigo-700 hover:underline cursor-pointer whitespace-nowrap">Seat</button>`
+            : v.status === 'in_chair'
+              ? `<button onclick="quickAdvanceStatus(${v.id}, 'completed')" class="text-xs font-semibold text-emerald-700 hover:underline cursor-pointer whitespace-nowrap">Complete</button>`
+              : '';
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition-colors">
+            <td class="py-3 px-4 align-top">
+              <button onclick="openPatientHistory(${v.patient_id || 0})" class="font-display font-semibold text-slate-900 hover:text-crimson-coral text-left cursor-pointer">
+                ${esc(v.patient_name)}
+              </button>
+              <div class="text-xs text-slate-500 mt-0.5 font-mono tabular-nums">
+                ${esc(v.token)}${ageText ? ` · ${esc(ageText)}` : ''}
+              </div>
+              ${v.medical_alerts ? `<div class="text-xs text-red-700 font-medium mt-0.5">Alert: ${esc(v.medical_alerts)}</div>` : ''}
+            </td>
+            <td class="py-3 px-4 align-top">
+              <div class="font-mono tabular-nums text-xs font-medium text-slate-800">${esc(v.phone)}</div>
+              <div class="flex items-center gap-2.5 mt-1 text-xs text-slate-500">
+                <a href="tel:${esc(v.phone)}" class="hover:text-navy-dark">Call</a>
+                <span aria-hidden="true">·</span>
+                <a href="https://wa.me/91${esc(String(v.phone).replace(/\D/g, '').slice(-10))}" target="_blank" rel="noopener" class="hover:text-emerald-700">WhatsApp</a>
+              </div>
+            </td>
+            <td class="py-3 px-4 align-top">
+              <div class="font-mono tabular-nums text-xs font-medium text-slate-800">${esc(v.visit_date)}</div>
+              <div class="text-xs text-slate-500 mt-0.5">${esc(srcText)} · ${esc(v.time_slot)}</div>
+            </td>
+            <td class="py-3 px-4 align-top max-w-[230px]">
+              <div class="text-xs font-semibold text-slate-900 truncate" title="${esc(v.treatment)}">${esc(v.treatment)}</div>
+              <div class="text-xs text-slate-500 mt-0.5 truncate">${esc(v.doctor)}</div>
+            </td>
+            <td class="py-3 px-4 align-top">
+              <div class="flex items-center gap-2">
+                <select onchange="quickAdvanceStatus(${v.id}, this.value)"
+                        class="h-8 px-2 rounded-md border text-xs font-semibold ${sm.cls} focus:outline-none cursor-pointer">
+                  <option value="confirmed" ${v.status === 'confirmed' ? 'selected' : ''}>Confirmed</option>
+                  <option value="waiting" ${v.status === 'waiting' ? 'selected' : ''}>Waiting</option>
+                  <option value="in_chair" ${v.status === 'in_chair' ? 'selected' : ''}>In Chair</option>
+                  <option value="completed" ${v.status === 'completed' ? 'selected' : ''}>Completed</option>
+                  <option value="cancelled" ${v.status === 'cancelled' ? 'selected' : ''}>Cancelled</option>
+                </select>
+                ${nextAction}
+              </div>
+            </td>
+            <td class="py-3 px-4 align-top text-right font-mono tabular-nums">
+              <div class="text-xs text-slate-800">${formatInr(v.paid_amount)} / ${formatInr(v.total_fee)}</div>
+              ${due > 0
+                ? `<div class="text-xs font-semibold text-amber-700 mt-0.5">Due ${formatInr(due)}</div>`
+                : `<div class="text-xs text-slate-400 mt-0.5">${v.total_fee > 0 ? 'Settled' : 'Fee unset'}</div>`}
+            </td>
+            <td class="py-3 px-4 align-top text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1.5">
+                <button onclick="openPaymentModal(${v.id})" class="h-8 px-2.5 rounded-md border border-slate-200 hover:border-navy-dark text-xs font-semibold text-slate-700 hover:text-navy-dark cursor-pointer">
+                  Collect ₹
+                </button>
+                <button onclick="openEditVisitModal(${v.id})" class="h-8 px-2.5 rounded-md border border-slate-200 hover:bg-slate-100 text-xs font-medium text-slate-700 cursor-pointer">
+                  Notes
+                </button>
+                <button onclick="openReceiptFromVisit(${v.id})" class="h-8 px-2 rounded-md border border-slate-200 hover:bg-slate-100 text-slate-600 cursor-pointer" title="Print Receipt">
+                  <span class="material-symbols-outlined text-[16px] align-middle">receipt_long</span>
+                </button>
+              </div>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    async function quickAdvanceStatus(visitId, newStatus) {
+      try {
+        const res = await apiFetch(`/api/admin/visits/${visitId}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ status: newStatus }),
+        });
+        if (!res.ok) throw new Error('Update failed');
+        showToast(`Status updated to ${newStatus.replace('_', ' ')}`);
+        await Promise.all([loadVisits(), loadAnalytics()]);
+        if (activeDrawerPatient && !document.getElementById('patient-drawer').classList.contains('hidden')) {
+          openPatientHistory(activeDrawerPatient.id);
+        }
+      } catch (err) {
+        showToast(err.message || 'Could not update status');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // PATIENT REGISTER & SLIDE-OVER HISTORY
+    // -----------------------------------------------------------------------
+    async function loadPatients(searchOverride) {
+      const q = searchOverride !== undefined ? searchOverride : (document.getElementById('patient-search-input')?.value || globalSearchQuery);
+      const params = new URLSearchParams();
+      if (q && q.trim()) params.set('search', q.trim());
+
+      try {
+        const res = await apiFetch(`/api/admin/patients?${params.toString()}`);
+        cachedPatients = await res.json();
+        renderPatientsTable();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function renderPatientsTable() {
+      const tbody = document.getElementById('patients-table-body');
+      if (!cachedPatients.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="py-12 px-4 text-center">
+              <p class="text-sm font-medium text-slate-600">No patients registered yet.</p>
+              <button onclick="openWalkInModal()" class="mt-3 h-9 px-4 rounded-lg bg-crimson-coral text-white text-xs font-semibold cursor-pointer">+ Register First Walk-In</button>
+            </td>
+          </tr>`;
+        return;
+      }
+
+      tbody.innerHTML = cachedPatients.map((p) => {
+        const demo = [p.age ? `${p.age} yrs` : null, p.gender, p.address].filter(Boolean).join(' · ') || 'No extra details';
+        return `
+          <tr onclick="openPatientHistory(${p.id})" class="hover:bg-slate-50 cursor-pointer transition-colors">
+            <td class="py-3 px-4">
+              <div class="font-display font-semibold text-slate-900">${esc(p.full_name)}</div>
+              <div class="font-mono text-xs text-slate-500">${esc(p.patient_code)}</div>
+            </td>
+            <td class="py-3 px-4 font-mono tabular-nums text-xs font-medium text-slate-800">${esc(p.phone)}</td>
+            <td class="py-3 px-4">
+              <div class="text-xs text-slate-600">${esc(demo)}</div>
+              ${p.medical_alerts ? `<div class="text-xs font-medium text-red-700 mt-0.5">Alert: ${esc(p.medical_alerts)}</div>` : ''}
+            </td>
+            <td class="py-3 px-4 text-right font-mono tabular-nums text-xs font-semibold text-slate-900">${p.visit_count || 0}</td>
+            <td class="py-3 px-4 font-mono tabular-nums text-xs text-slate-600">${esc(p.last_visit_date || '—')}</td>
+            <td class="py-3 px-4 text-right font-mono tabular-nums text-xs font-semibold text-emerald-700">${formatInr(p.total_paid)}</td>
+            <td class="py-3 px-4 text-right font-mono tabular-nums text-xs font-semibold ${p.pending_due > 0 ? 'text-amber-700' : 'text-slate-400'}">${formatInr(p.pending_due)}</td>
+            <td class="py-3 px-4 text-right">
+              <span class="text-xs font-semibold text-navy-dark hover:underline">History →</span>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    async function openPatientHistory(patientId) {
+      if (!patientId) return;
+      const drawer = document.getElementById('patient-drawer');
+      const body = document.getElementById('drawer-body');
+      drawer.classList.remove('hidden');
+      body.innerHTML = `<p class="text-sm text-slate-400 py-8 text-center">Loading clinical file...</p>`;
+
+      try {
+        const res = await apiFetch(`/api/admin/patients/${patientId}`);
+        if (!res.ok) throw new Error('Patient record not found');
+        const data = await res.json();
+        activeDrawerPatient = data.patient;
+        document.getElementById('drawer-patient-code').textContent = `${data.patient.patient_code} · ${data.patient.phone}`;
+        document.getElementById('drawer-patient-name').textContent = data.patient.full_name;
+
+        const p = data.patient;
+        const s = data.summary;
+
+        const visitsHtml = data.visits.length
+          ? data.visits.map((v) => {
+              const sm = statusMeta(v.status);
+              return `
+                <div class="p-4 rounded-lg border border-slate-200 space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 text-xs">
+                      <span class="font-mono font-semibold text-slate-900">${esc(v.visit_date)}</span>
+                      <span class="text-slate-400">·</span>
+                      <span class="text-slate-600">${esc(v.source === 'website' ? 'Website' : 'Walk-In')}</span>
+                      <span class="text-slate-400">·</span>
+                      <span class="font-mono text-slate-500">${esc(v.token)}</span>
+                    </div>
+                    <span class="px-2 py-0.5 rounded border text-xs font-semibold ${sm.cls}">${esc(sm.label)}</span>
+                  </div>
+                  <div class="flex items-start justify-between gap-4">
+                    <div>
+                      <p class="text-sm font-semibold text-slate-900">${esc(v.treatment)}</p>
+                      <p class="text-xs text-slate-500">${esc(v.doctor)} · ${esc(v.time_slot)}</p>
+                    </div>
+                    <div class="text-right font-mono tabular-nums text-xs">
+                      <div>Paid ${formatInr(v.paid_amount)} / ${formatInr(v.total_fee)}</div>
+                      ${v.balance_due > 0 ? `<div class="text-amber-700 font-semibold">Due ${formatInr(v.balance_due)}</div>` : ''}
+                    </div>
+                  </div>
+                  ${v.chief_complaint ? `<p class="text-xs text-slate-600"><span class="font-semibold">Complaint:</span> ${esc(v.chief_complaint)}</p>` : ''}
+                  ${v.clinical_notes ? `<p class="text-xs text-slate-700 bg-slate-50 p-2.5 rounded border border-slate-100"><span class="font-semibold">Clinical Notes:</span> ${esc(v.clinical_notes)}</p>` : ''}
+                  ${v.follow_up_date ? `<p class="text-xs text-blue-700 font-mono">Follow-up: ${esc(v.follow_up_date)}</p>` : ''}
+                  <div class="pt-1 flex items-center gap-3 text-xs">
+                    <button onclick="openEditVisitModalDirect(${v.id})" class="font-semibold text-navy-dark hover:underline cursor-pointer">Edit Notes / Status</button>
+                    <button onclick="openPaymentModalDirect(${v.id})" class="font-semibold text-crimson-coral hover:underline cursor-pointer">Collect ₹</button>
+                  </div>
+                </div>`;
+            }).join('')
+          : `<p class="text-xs text-slate-500">No visits recorded yet.</p>`;
+
+        const paymentsHtml = data.payments.length
+          ? data.payments.map((pay) => `
+              <div class="flex items-center justify-between py-2.5 border-b border-slate-100 last:border-0 text-xs">
+                <div>
+                  <span class="font-mono font-semibold text-slate-900">${esc(pay.receipt_no)}</span>
+                  <span class="text-slate-400 mx-1">·</span>
+                  <span class="text-slate-600">${esc(pay.payment_mode)}</span>
+                  <span class="text-slate-400 mx-1">·</span>
+                  <span class="text-slate-500">${esc((pay.paid_at || '').slice(0, 10))}</span>
+                  ${pay.notes ? `<div class="text-slate-500 mt-0.5">${esc(pay.notes)}</div>` : ''}
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="font-mono tabular-nums font-bold text-emerald-700">${formatInr(pay.amount)}</span>
+                  <button onclick='openReceiptModal(${JSON.stringify(pay).replace(/'/g, "&#39;")})' class="text-navy-dark font-semibold hover:underline cursor-pointer">Print</button>
+                </div>
+              </div>`).join('')
+          : `<p class="text-xs text-slate-500">No payments recorded yet.</p>`;
+
+        // Ensure cachedVisits has these visits for direct modal lookups
+        data.visits.forEach((v) => {
+          const idx = cachedVisits.findIndex((x) => x.id === v.id);
+          if (idx >= 0) cachedVisits[idx] = v;
+          else cachedVisits.push(v);
+        });
+
+        body.innerHTML = `
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="p-3 rounded-lg border border-slate-200">
+              <p class="text-xs text-slate-500">Total Visits</p>
+              <p class="font-mono tabular-nums text-lg font-bold text-slate-900 mt-0.5">${s.visit_count}</p>
+            </div>
+            <div class="p-3 rounded-lg border border-slate-200">
+              <p class="text-xs text-slate-500">Total Paid</p>
+              <p class="font-mono tabular-nums text-lg font-bold text-emerald-700 mt-0.5">${formatInr(s.total_paid)}</p>
+            </div>
+            <div class="p-3 rounded-lg border border-slate-200">
+              <p class="text-xs text-slate-500">Balance Due</p>
+              <p class="font-mono tabular-nums text-lg font-bold ${s.pending_due > 0 ? 'text-amber-700' : 'text-slate-900'} mt-0.5">${formatInr(s.pending_due)}</p>
+            </div>
+          </div>
+
+          <form onsubmit="savePatientProfile(event, ${p.id})" class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-display text-xs font-bold text-slate-700">Patient Details &amp; Medical Alerts</h4>
+              <button type="submit" class="h-7 px-3 rounded-md bg-navy-dark text-white text-xs font-semibold cursor-pointer">Save Profile</button>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-xs text-slate-500 mb-1">Age</label>
+                <input id="dp-age" type="number" min="1" max="120" value="${esc(p.age ?? '')}" class="w-full h-9 px-2.5 rounded-md border border-slate-300 bg-white text-xs font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-500 mb-1">Gender</label>
+                <select id="dp-gender" class="w-full h-9 px-2.5 rounded-md border border-slate-300 bg-white text-xs">
+                  <option value="" ${!p.gender ? 'selected' : ''}>—</option>
+                  <option value="Male" ${p.gender === 'Male' ? 'selected' : ''}>Male</option>
+                  <option value="Female" ${p.gender === 'Female' ? 'selected' : ''}>Female</option>
+                  <option value="Other" ${p.gender === 'Other' ? 'selected' : ''}>Other</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-slate-500 mb-1">Address</label>
+                <input id="dp-address" type="text" value="${esc(p.address || '')}" placeholder="Locality" class="w-full h-9 px-2.5 rounded-md border border-slate-300 bg-white text-xs" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-500 mb-1">Medical Alerts / Allergies</label>
+              <input id="dp-alerts" type="text" value="${esc(p.medical_alerts || '')}" placeholder="Diabetes, BP, drug allergies..." class="w-full h-9 px-2.5 rounded-md border border-slate-300 bg-white text-xs" />
+            </div>
+          </form>
+
+          <div>
+            <h4 class="font-display text-sm font-bold text-slate-900 mb-3">Visit &amp; Treatment Timeline</h4>
+            <div class="space-y-3">${visitsHtml}</div>
+          </div>
+
+          <div>
+            <h4 class="font-display text-sm font-bold text-slate-900 mb-2">Payment History</h4>
+            <div class="p-4 rounded-xl border border-slate-200">${paymentsHtml}</div>
+          </div>
+        `;
+      } catch (err) {
+        body.innerHTML = `<p class="text-sm text-red-600 py-8 text-center">${esc(err.message)}</p>`;
+      }
+    }
+
+    function closePatientDrawer() {
+      document.getElementById('patient-drawer').classList.add('hidden');
+    }
+
+    async function savePatientProfile(e, patientId) {
+      e.preventDefault();
+      const ageVal = document.getElementById('dp-age').value;
+      const payload = {
+        age: ageVal ? parseInt(ageVal, 10) : null,
+        gender: document.getElementById('dp-gender').value,
+        address: document.getElementById('dp-address').value,
+        medical_alerts: document.getElementById('dp-alerts').value,
+      };
+      const res = await apiFetch(`/api/admin/patients/${patientId}`, {
+        method: 'PATCH',
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) {
+        showToast('Patient profile updated');
+        loadPatients();
+        loadVisits();
+      }
+    }
+
+    function openWalkInForCurrentPatient() {
+      if (!activeDrawerPatient) return;
+      const p = activeDrawerPatient;
+      openWalkInModal({
+        phone: p.phone,
+        full_name: p.full_name,
+        age: p.age,
+        gender: p.gender,
+        address: p.address,
+        medical_alerts: p.medical_alerts,
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // WALK-IN ENTRY & AUTO PHONE MATCHING
+    // -----------------------------------------------------------------------
+    function openWalkInModal(prefill = null) {
+      document.getElementById('walkin-form').reset();
+      document.getElementById('wi-date').value = getTodayIst();
+      document.getElementById('wi-error').classList.add('hidden');
+      document.getElementById('walkin-match-banner').classList.add('hidden');
+
+      if (prefill) {
+        document.getElementById('wi-phone').value = prefill.phone || '';
+        document.getElementById('wi-name').value = prefill.full_name || '';
+        document.getElementById('wi-age').value = prefill.age || '';
+        document.getElementById('wi-gender').value = prefill.gender || '';
+        document.getElementById('wi-address').value = prefill.address || '';
+        document.getElementById('wi-alerts').value = prefill.medical_alerts || '';
+      }
+
+      document.getElementById('walkin-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById(prefill ? 'wi-treatment' : 'wi-phone').focus(), 50);
+    }
+
+    function handleWalkInPhoneLookup(phone) {
+      clearTimeout(lookupDebounceTimer);
+      const digits = phone.replace(/\D/g, '');
+      const banner = document.getElementById('walkin-match-banner');
+      if (digits.length < 10) {
+        banner.classList.add('hidden');
+        return;
+      }
+      lookupDebounceTimer = setTimeout(async () => {
+        try {
+          const res = await apiFetch(`/api/admin/patients/lookup?phone=${encodeURIComponent(digits)}`);
+          const data = await res.json();
+          if (data.found && data.patient) {
+            const p = data.patient;
+            if (!document.getElementById('wi-name').value.trim()) document.getElementById('wi-name').value = p.full_name || '';
+            if (!document.getElementById('wi-age').value) document.getElementById('wi-age').value = p.age || '';
+            if (!document.getElementById('wi-gender').value && p.gender) document.getElementById('wi-gender').value = p.gender;
+            if (!document.getElementById('wi-address').value && p.address) document.getElementById('wi-address').value = p.address;
+            if (!document.getElementById('wi-alerts').value && p.medical_alerts) document.getElementById('wi-alerts').value = p.medical_alerts;
+            banner.textContent = `Returning patient matched (${p.patient_code}): ${p.full_name} · ${p.visit_count} prior visit(s)${p.pending_due > 0 ? ` · Pending balance ${formatInr(p.pending_due)}` : ''}`;
+            banner.classList.remove('hidden');
+          } else {
+            banner.classList.add('hidden');
+          }
+        } catch (err) {
+          // silent lookup failure
+        }
+      }, 250);
+    }
+
+    async function submitWalkIn(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('wi-error');
+      errEl.classList.add('hidden');
+
+      const payload = {
+        phone: document.getElementById('wi-phone').value.trim(),
+        patient_name: document.getElementById('wi-name').value.trim(),
+        age: document.getElementById('wi-age').value ? parseInt(document.getElementById('wi-age').value, 10) : null,
+        gender: document.getElementById('wi-gender').value || null,
+        address: document.getElementById('wi-address').value.trim() || null,
+        medical_alerts: document.getElementById('wi-alerts').value.trim() || null,
+        doctor: document.getElementById('wi-doctor').value,
+        treatment: document.getElementById('wi-treatment').value,
+        visit_date: document.getElementById('wi-date').value,
+        status: document.getElementById('wi-status').value,
+        chief_complaint: document.getElementById('wi-notes').value.trim(),
+        total_fee: Number(document.getElementById('wi-fee').value || 0),
+        paid_amount: Number(document.getElementById('wi-paid').value || 0),
+        payment_mode: document.getElementById('wi-pay-mode').value,
+        source: 'walk_in',
+      };
+
+      const btn = document.getElementById('wi-submit-btn');
+      btn.disabled = true;
+      try {
+        const res = await apiFetch('/api/admin/visits', {
+          method: 'POST',
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          errEl.textContent = data.detail || 'Could not save visit.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        closeModal('walkin-modal');
+        showToast('Walk-in patient registered');
+        await refreshAllData();
+        if (data.payment) {
+          openReceiptModal(data.payment);
+        } else if (activeDrawerPatient && data.patient && activeDrawerPatient.id === data.patient.id) {
+          openPatientHistory(data.patient.id);
+        }
+      } catch (err) {
+        errEl.textContent = err.message || 'Save failed';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // EDIT VISIT NOTES & COLLECT PAYMENT
+    // -----------------------------------------------------------------------
+    function openEditVisitModal(visitId) {
+      openEditVisitModalDirect(visitId);
+    }
+
+    function openEditVisitModalDirect(visitId) {
+      const v = cachedVisits.find((x) => x.id === visitId);
+      if (!v) return;
+      document.getElementById('ev-id').value = v.id;
+      document.getElementById('ev-subtitle').textContent = `${v.patient_name} (${v.token})`;
+      document.getElementById('ev-status').value = v.status;
+      document.getElementById('ev-fee').value = v.total_fee || 0;
+      document.getElementById('ev-doctor').value = v.doctor;
+      document.getElementById('ev-treatment').value = v.treatment;
+      document.getElementById('ev-complaint').value = v.chief_complaint || '';
+      document.getElementById('ev-notes').value = v.clinical_notes || '';
+      document.getElementById('ev-followup').value = v.follow_up_date || '';
+      document.getElementById('edit-visit-modal').classList.remove('hidden');
+    }
+
+    async function submitEditVisit(e) {
+      e.preventDefault();
+      const visitId = document.getElementById('ev-id').value;
+      const payload = {
+        status: document.getElementById('ev-status').value,
+        total_fee: Number(document.getElementById('ev-fee').value || 0),
+        doctor: document.getElementById('ev-doctor').value,
+        treatment: document.getElementById('ev-treatment').value.trim(),
+        chief_complaint: document.getElementById('ev-complaint').value.trim(),
+        clinical_notes: document.getElementById('ev-notes').value.trim(),
+        follow_up_date: document.getElementById('ev-followup').value || '',
+      };
+
+      const res = await apiFetch(`/api/admin/visits/${visitId}`, {
+        method: 'PATCH',
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) {
+        closeModal('edit-visit-modal');
+        showToast('Visit notes saved');
+        await refreshAllData();
+        if (activeDrawerPatient && !document.getElementById('patient-drawer').classList.contains('hidden')) {
+          openPatientHistory(activeDrawerPatient.id);
+        }
+      }
+    }
+
+    function openPaymentModal(visitId) {
+      openPaymentModalDirect(visitId);
+    }
+
+    function openPaymentModalDirect(visitId) {
+      const v = cachedVisits.find((x) => x.id === visitId);
+      if (!v) return;
+      const due = Math.max(0, Number(v.total_fee || 0) - Number(v.paid_amount || 0));
+      document.getElementById('pm-visit-id').value = v.id;
+      document.getElementById('pm-patient-label').textContent = `${v.patient_name} · ${v.treatment}`;
+      document.getElementById('pm-summary-fee').textContent = formatInr(v.total_fee);
+      document.getElementById('pm-summary-paid').textContent = formatInr(v.paid_amount);
+      document.getElementById('pm-summary-due').textContent = formatInr(due);
+      document.getElementById('pm-total-fee').value = v.total_fee || '';
+      document.getElementById('pm-amount').value = due > 0 ? due : '';
+      document.getElementById('pm-notes').value = '';
+      document.getElementById('pm-error').classList.add('hidden');
+      document.getElementById('payment-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('pm-amount').focus(), 50);
+    }
+
+    async function submitPayment(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('pm-error');
+      errEl.classList.add('hidden');
+      const visitId = parseInt(document.getElementById('pm-visit-id').value, 10);
+      const totalFeeStr = document.getElementById('pm-total-fee').value;
+      const amount = Number(document.getElementById('pm-amount').value || 0);
+      if (amount <= 0) {
+        errEl.textContent = 'Enter a valid payment amount greater than ₹0.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const payload = {
+        visit_id: visitId,
+        amount,
+        payment_mode: document.getElementById('pm-mode').value,
+        notes: document.getElementById('pm-notes').value.trim(),
+      };
+      if (totalFeeStr !== '') payload.total_fee = Number(totalFeeStr);
+
+      const res = await apiFetch('/api/admin/payments', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        errEl.textContent = data.detail || 'Could not record payment.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      closeModal('payment-modal');
+      showToast('Payment recorded');
+      await refreshAllData();
+      if (activeDrawerPatient && !document.getElementById('patient-drawer').classList.contains('hidden')) {
+        openPatientHistory(activeDrawerPatient.id);
+      }
+      if (data.payment) {
+        openReceiptModal(data.payment);
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // BILLING LEDGER & RECEIPTS
+    // -----------------------------------------------------------------------
+    async function loadPayments() {
+      const params = new URLSearchParams();
+      const s = (document.getElementById('payment-search-input')?.value || globalSearchQuery || '').trim();
+      const m = document.getElementById('payment-mode-filter')?.value || '';
+      if (s) params.set('search', s);
+      if (m) params.set('mode', m);
+
+      try {
+        const res = await apiFetch(`/api/admin/payments?${params.toString()}`);
+        cachedPayments = await res.json();
+        renderPaymentsTable();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function renderPaymentsTable() {
+      const tbody = document.getElementById('payments-table-body');
+      document.getElementById('bill-receipt-count').textContent = String(cachedPayments.length);
+      if (!cachedPayments.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-12 text-center text-sm text-slate-400">No payment transactions recorded yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = cachedPayments.map((pay) => `
+        <tr class="hover:bg-slate-50 transition-colors">
+          <td class="py-3 px-4 font-mono text-xs font-semibold text-slate-900">${esc(pay.receipt_no)}</td>
+          <td class="py-3 px-4 font-mono tabular-nums text-xs text-slate-600">${esc((pay.paid_at || '').slice(0, 10))}</td>
+          <td class="py-3 px-4">
+            <div class="font-medium text-slate-900">${esc(pay.patient_name || 'Patient')}</div>
+            <div class="font-mono text-xs text-slate-500">${esc(pay.phone || '')}</div>
+          </td>
+          <td class="py-3 px-4">
+            <div class="text-xs font-medium text-slate-800">${esc(pay.treatment || 'Dental Care')}</div>
+            <div class="text-xs text-slate-500">${esc(pay.doctor || '')}</div>
+          </td>
+          <td class="py-3 px-4 text-xs font-medium text-slate-700">${esc(pay.payment_mode)}</td>
+          <td class="py-3 px-4 text-right font-mono tabular-nums font-bold text-emerald-700">${formatInr(pay.amount)}</td>
+          <td class="py-3 px-4 text-right">
+            <button onclick='openReceiptModal(${JSON.stringify(pay).replace(/'/g, "&#39;")})' class="h-8 px-2.5 rounded-md border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700 cursor-pointer">
+              Print
+            </button>
+          </td>
+        </tr>`).join('');
+    }
+
+    function openReceiptFromVisit(visitId) {
+      const v = cachedVisits.find((x) => x.id === visitId);
+      if (!v) return;
+      openReceiptModal({
+        receipt_no: v.token,
+        paid_at: v.visit_date,
+        patient_name: v.patient_name,
+        phone: v.phone,
+        doctor: v.doctor,
+        treatment: v.treatment,
+        total_fee: v.total_fee,
+        amount: v.paid_amount,
+        paid_amount: v.paid_amount,
+        payment_mode: v.paid_amount > 0 ? 'Recorded' : 'Pending',
+      });
+    }
+
+    function openReceiptModal(pay) {
+      const fee = Number(pay.total_fee ?? pay.amount ?? 0);
+      const totalPaid = Number(pay.paid_amount ?? pay.amount ?? 0);
+      const bal = Math.max(0, fee - totalPaid);
+      document.getElementById('rec-no').textContent = pay.receipt_no || '-';
+      document.getElementById('rec-date').textContent = (pay.paid_at || pay.visit_date || getTodayIst()).slice(0, 10);
+      document.getElementById('rec-patient').textContent = pay.patient_name || '-';
+      document.getElementById('rec-phone').textContent = pay.phone || '-';
+      document.getElementById('rec-doctor').textContent = pay.doctor || '-';
+      document.getElementById('rec-treatment').textContent = pay.treatment || '-';
+      document.getElementById('rec-fee').textContent = formatInr(fee);
+      document.getElementById('rec-mode').textContent = pay.payment_mode || 'Cash';
+      document.getElementById('rec-paid').textContent = formatInr(pay.amount ?? totalPaid);
+      document.getElementById('rec-balance').textContent = formatInr(bal);
+      document.getElementById('receipt-modal').classList.remove('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // ANALYTICS & SVG VISUALIZATIONS
+    // -----------------------------------------------------------------------
+    function setAnalyticsDays(days) {
+      analyticsDays = days;
+      loadAnalytics();
+    }
+
+    async function loadAnalytics() {
+      document.querySelectorAll('.analytics-days-btn').forEach((btn) => {
+        const active = Number(btn.dataset.days) === analyticsDays;
+        btn.className = active
+          ? 'analytics-days-btn px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer bg-white text-slate-900 shadow-sm'
+          : 'analytics-days-btn px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer text-slate-600 hover:text-slate-900';
+      });
+
+      try {
+        const res = await apiFetch(`/api/admin/analytics?days=${analyticsDays}`);
+        cachedAnalytics = await res.json();
+        renderAnalyticsOverview();
+        renderAnalyticsCharts();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function renderAnalyticsOverview() {
+      if (!cachedAnalytics) return;
+      const o = cachedAnalytics.overview;
+      document.getElementById('kpi-today-visits').textContent = String(o.today_visits);
+      document.getElementById('kpi-today-split').textContent = `${o.today_walkins} walk-in · ${o.today_online} website`;
+      document.getElementById('kpi-active-queue').textContent = String(o.active_in_queue);
+      document.getElementById('kpi-completed-today').textContent = `${o.completed_today} completed today`;
+      document.getElementById('kpi-today-collection').textContent = formatInr(o.today_collection);
+      document.getElementById('kpi-total-collected').textContent = `Total collected: ${formatInr(o.total_collected)}`;
+      document.getElementById('kpi-pending-dues').textContent = formatInr(o.total_pending_dues);
+      document.getElementById('kpi-total-patients').textContent = `${o.total_patients} registered patients`;
+
+      document.getElementById('bill-total-billed').textContent = formatInr(o.total_billed);
+      document.getElementById('bill-total-collected').textContent = formatInr(o.total_collected);
+      document.getElementById('bill-total-pending').textContent = formatInr(o.total_pending_dues);
+    }
+
+    function renderAnalyticsCharts() {
+      if (!cachedAnalytics) return;
+      renderDailyTrendChart(cachedAnalytics.daily_series || []);
+      renderSourceDonut(cachedAnalytics.source_breakdown || { walk_in: 0, website: 0 }, cachedAnalytics.status_breakdown || {});
+      renderTreatmentsBars(cachedAnalytics.top_treatments || []);
+      renderDoctorsAndModes(cachedAnalytics.doctor_breakdown || [], cachedAnalytics.payment_modes || []);
+    }
+
+    function renderDailyTrendChart(series) {
+      const container = document.getElementById('chart-daily-container');
+      if (!series.length) {
+        container.innerHTML = `<p class="text-xs text-slate-400 pt-20 text-center">No visit trend data available.</p>`;
+        return;
+      }
+
+      const maxVisits = Math.max(4, ...series.map((d) => d.total_visits));
+      const w = 680;
+      const h = 230;
+      const padL = 32;
+      const padR = 12;
+      const padT = 18;
+      const padB = 28;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const barGroupW = plotW / series.length;
+      const barW = Math.min(24, Math.max(5, barGroupW * 0.62));
+
+      const gridLines = [0, 0.25, 0.5, 0.75, 1].map((frac) => {
+        const y = padT + plotH * (1 - frac);
+        const val = Math.round(maxVisits * frac);
+        return `
+          <line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#E2E8F0" stroke-width="1" />
+          <text x="${padL - 6}" y="${y + 4}" text-anchor="end" fill="#64748B" font-size="10" font-family="JetBrains Mono">${val}</text>
+        `;
+      }).join('');
+
+      const bars = series.map((d, idx) => {
+        const x = padL + idx * barGroupW + (barGroupW - barW) / 2;
+        const walkH = (d.walk_in / maxVisits) * plotH;
+        const webH = (d.website / maxVisits) * plotH;
+        const yWalk = padT + plotH - walkH;
+        const yWeb = yWalk - webH;
+        const showLabel = series.length <= 14 || idx % Math.ceil(series.length / 10) === 0 || idx === series.length - 1;
+
+        return `
+          <g class="group">
+            <title>${esc(d.date)} · Walk-In: ${d.walk_in}, Website: ${d.website}, Collected: ${formatInr(d.revenue)}</title>
+            <rect x="${x}" y="${padT}" width="${barW}" height="${plotH}" fill="transparent" />
+            ${walkH > 0 ? `<rect x="${x}" y="${yWalk}" width="${barW}" height="${walkH}" rx="2" fill="#001D3D" />` : ''}
+            ${webH > 0 ? `<rect x="${x}" y="${yWeb}" width="${barW}" height="${webH}" rx="2" fill="#FE235B" />` : ''}
+            ${showLabel ? `<text x="${x + barW / 2}" y="${h - 8}" text-anchor="middle" fill="#64748B" font-size="10" font-family="JetBrains Mono">${esc(d.date.slice(5))}</text>` : ''}
+          </g>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-full overflow-visible" role="img" aria-label="Daily visits chart">
+          ${gridLines}
+          ${bars}
+        </svg>`;
+    }
+
+    function renderSourceDonut(src, status) {
+      const container = document.getElementById('chart-source-donut');
+      const total = (src.walk_in || 0) + (src.website || 0);
+      const radius = 54;
+      const circumference = 2 * Math.PI * radius;
+      const webPct = total > 0 ? (src.website / total) : 0;
+      const webDash = webPct * circumference;
+
+      container.innerHTML = `
+        <div class="flex items-center gap-6">
+          <svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="Visit source breakdown">
+            <circle cx="70" cy="70" r="${radius}" fill="none" stroke="${total > 0 ? '#001D3D' : '#E2E8F0'}" stroke-width="18" />
+            ${total > 0 && webDash > 0 ? `
+              <circle cx="70" cy="70" r="${radius}" fill="none" stroke="#FE235B" stroke-width="18"
+                      stroke-dasharray="${webDash} ${circumference}" transform="rotate(-90 70 70)" />` : ''}
+            <text x="70" y="66" text-anchor="middle" fill="#0F172A" font-size="20" font-weight="700" font-family="JetBrains Mono">${total}</text>
+            <text x="70" y="84" text-anchor="middle" fill="#64748B" font-size="11">Visits</text>
+          </svg>
+          <div class="space-y-3 text-xs">
+            <div>
+              <div class="flex items-center gap-2 text-slate-600"><span class="w-2.5 h-2.5 rounded-sm bg-navy-dark inline-block"></span>Walk-In Patients</div>
+              <div class="font-mono tabular-nums text-base font-bold text-slate-900 ml-4.5">${src.walk_in || 0}</div>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 text-slate-600"><span class="w-2.5 h-2.5 rounded-sm bg-crimson-coral inline-block"></span>Website Bookings</div>
+              <div class="font-mono tabular-nums text-base font-bold text-slate-900 ml-4.5">${src.website || 0}</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const statusBox = document.getElementById('chart-status-breakdown');
+      statusBox.innerHTML = [
+        ['Confirmed', status.confirmed || 0],
+        ['Waiting', status.waiting || 0],
+        ['In Chair', status.in_chair || 0],
+        ['Completed', status.completed || 0],
+      ].map(([label, val]) => `
+        <div class="flex items-center justify-between">
+          <span class="text-slate-500">${label}</span>
+          <span class="font-mono tabular-nums font-semibold text-slate-900">${val}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderTreatmentsBars(list) {
+      const container = document.getElementById('chart-treatments');
+      if (!list.length) {
+        container.innerHTML = `<p class="text-xs text-slate-400 py-6 text-center">No treatment statistics yet.</p>`;
+        return;
+      }
+      const maxCount = Math.max(1, ...list.map((t) => t.count));
+      container.innerHTML = list.map((t) => {
+        const pct = Math.round((t.count / maxCount) * 100);
+        return `
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="font-medium text-slate-800 truncate pr-3">${esc(t.treatment)}</span>
+              <span class="font-mono tabular-nums text-slate-600 shrink-0">${t.count} visits · ${formatInr(t.revenue)}</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+              <div class="h-full rounded-full bg-navy-dark" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDoctorsAndModes(doctors, modes) {
+      const docEl = document.getElementById('chart-doctors');
+      if (!doctors.length) {
+        docEl.innerHTML = `<p class="text-xs text-slate-400">No doctor visit data yet.</p>`;
+      } else {
+        const maxDoc = Math.max(1, ...doctors.map((d) => d.visits));
+        docEl.innerHTML = doctors.map((d) => {
+          const pct = Math.round((d.visits / maxDoc) * 100);
+          return `
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-medium text-slate-800">${esc(d.doctor)}</span>
+                <span class="font-mono tabular-nums text-slate-600">${d.visits} · ${formatInr(d.revenue)}</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full rounded-full bg-crimson-coral" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const modeEl = document.getElementById('chart-payment-modes');
+      if (!modes.length) {
+        modeEl.innerHTML = `<p class="text-xs text-slate-400 col-span-2">No payments recorded yet.</p>`;
+      } else {
+        modeEl.innerHTML = modes.map((m) => `
+          <div class="p-3 rounded-lg border border-slate-200 bg-slate-50">
+            <p class="text-xs text-slate-500">${esc(m.mode)} · ${m.count} txn</p>
+            <p class="font-mono tabular-nums text-sm font-bold text-slate-900 mt-0.5">${formatInr(m.amount)}</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // CSV EXPORT & PASSCODE MANAGEMENT
+    // -----------------------------------------------------------------------
+    function exportRegisterCsv() {
+      if (!cachedVisits.length) {
+        showToast('No visits loaded to export');
+        return;
+      }
+      const headers = ['Token', 'Patient Code', 'Source', 'Patient Name', 'Age', 'Phone', 'Visit Date', 'Time Slot', 'Doctor', 'Treatment', 'Status', 'Total Fee', 'Paid Amount', 'Balance Due', 'Notes'];
+      const rows = cachedVisits.map((v) => [
+        v.token, v.patient_code || '', v.source, v.patient_name, v.age ?? '', v.phone,
+        v.visit_date, v.time_slot, v.doctor, v.treatment, v.status,
+        v.total_fee, v.paid_amount, v.balance_due, v.clinical_notes || v.chief_complaint || '',
+      ]);
+      const csvText = [headers, ...rows]
+        .map((r) => r.map((cell) => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+
+      const blob = new Blob([csvText], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `sai-dento-care-register-${getTodayIst()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Register CSV exported');
+    }
+
+    function openChangePasscodeModal() {
+      document.getElementById('cp-current').value = '';
+      document.getElementById('cp-new').value = '';
+      document.getElementById('cp-error').classList.add('hidden');
+      document.getElementById('passcode-modal').classList.remove('hidden');
+    }
+
+    async function submitChangePasscode(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('cp-error');
+      errEl.classList.add('hidden');
+      const currentPasscode = document.getElementById('cp-current').value.trim();
+      const newPasscode = document.getElementById('cp-new').value.trim();
+
+      const res = await apiFetch('/api/admin/auth/change-passcode', {
+        method: 'POST',
+        body: JSON.stringify({ currentPasscode, newPasscode }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        errEl.textContent = data.detail || 'Could not update passcode.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      closeModal('passcode-modal');
+      showToast('Staff passcode updated');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    // Boot portal
+    initAuthGate();
+  </script>
+</body>
+</html>

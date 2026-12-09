@@ -12,11 +12,12 @@
 
 [[redirects]]
   from = "/admin"
-  to = "https://sai-dental-chatbot.vercel.app/admin"
-  status = 302
+  to = "/admin.html"
+  status = 200
 
 [[redirects]]
   from = "/admin/*"
-  to = "https://sai-dental-chatbot.vercel.app/admin/:splat"
-  status = 302
+  to = "/admin.html"
+  status = 200
+
 

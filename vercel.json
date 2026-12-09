@@ -4,11 +4,11 @@
   "rewrites": [
     {
       "source": "/admin",
-      "destination": "https://sai-dental-chatbot.vercel.app/admin"
+      "destination": "/admin.html"
     },
     {
       "source": "/admin/(.*)",
-      "destination": "https://sai-dental-chatbot.vercel.app/admin/$1"
+      "destination": "/admin.html"
     },
     {
       "source": "/api",
