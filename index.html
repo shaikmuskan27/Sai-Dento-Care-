@@ -306,24 +306,24 @@ header.sdc-scrolled {
       </a>
   </div>
 </header><main class="w-full pt-[120px] bg-background min-h-screen"><div class="flex flex-col w-full">
-<!-- 1. HERO SECTION (Dark Navy with Background Scrim & Overlaid Doctor Imagery) -->
+<!-- 1. HERO SECTION (Dark Navy with Atmospheric Ambient Glows) -->
 <section id="top" class="relative w-full bg-navy-dark overflow-hidden -mt-[120px] pt-[150px] pb-space-2xl">
 <!-- Atmospheric Ambient Glows -->
 <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-crimson-coral/15 blur-3xl pointer-events-none"></div>
 <div class="absolute bottom-10 right-10 w-80 h-80 rounded-full bg-navy-soft/40 blur-3xl pointer-events-none"></div>
 <div class="max-w-[1240px] mx-auto px-margin-mobile lg:px-margin-desktop relative z-10">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center pt-space-md">
-<!-- Left Hero Copy -->
-<div class="lg:col-span-7 space-y-space-md text-on-primary">
+<div class="pt-space-md">
+<!-- Hero Copy -->
+<div class="max-w-3xl space-y-space-md text-on-primary">
 <div class="inline-flex items-center gap-space-xs px-space-md py-space-2xs rounded-full bg-navy-soft/60 backdrop-blur-md">
 <span class="material-symbols-outlined text-crimson-coral text-[16px]">health_and_safety</span>
 <span class="font-category-eyebrow text-category-eyebrow tracking-widest text-clinical-white uppercase">DOCTOR'S FOR HEALTH</span>
 </div>
-<h1 class="text-3xl sm:text-4xl lg:text-display-hero font-extrabold text-clinical-white tracking-tight leading-[1.15] max-w-xl">
+<h1 class="text-3xl sm:text-4xl lg:text-display-hero font-extrabold text-clinical-white tracking-tight leading-[1.15] max-w-2xl">
             Your Smile, <br/>
 <span class="text-clinical-white">Our Expertise</span>
 </h1>
-<p class="font-body-lg text-body-lg text-border-subtle max-w-lg leading-relaxed">
+<p class="font-body-lg text-body-lg text-border-subtle max-w-2xl leading-relaxed">
             Nandyal's trusted super-speciality dental hospital. Combining 15+ years of clinical excellence, cutting-edge 3D digital implantology, and pain-free gentle treatments for the entire family.
           </p>
 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-space-xs">
@@ -345,25 +345,6 @@ header.sdc-scrolled {
 <div class="flex items-center gap-space-2xs">
 <span class="material-symbols-outlined text-crimson-coral text-[18px]">stars</span>
 <span>4.9 / 5.0 Star Care</span>
-</div>
-</div>
-</div>
-<!-- Right Hero Doctor Collage Card -->
-<div class="lg:col-span-5 relative">
-<div class="relative rounded-2xl overflow-hidden shadow-2xl bg-gradient-to-t from-navy-deep via-navy-soft to-navy-dark">
-<img class="w-full h-[300px] sm:h-[400px] lg:h-[460px] object-cover object-top hover:scale-105 transition-all duration-700" data-alt="Sai Dento Care specialist doctors Dr. M. Sai Kumar and Dr. Ch. Sumanthi in surgical scrubs smiling confidently in an ultra-modern sanitized dental surgical clinic" src="assets/dental_team.jpg"/>
-<div class="absolute inset-0 bg-gradient-to-t from-navy-dark via-navy-dark/30 to-transparent"></div>
-<div class="absolute bottom-6 left-6 right-6 p-space-md rounded-xl bg-navy-dark/85 backdrop-blur-md">
-<div class="flex items-center justify-between">
-<div>
-<p class="font-headline-sm text-headline-sm text-clinical-white leading-tight">Dr. M. Sai Kumar &amp; Dr. Ch. Sumanthi</p>
-<p class="font-body-sm text-body-sm text-crimson-coral font-bold">Chief Implant Surgeon &amp; Endodontist</p>
-</div>
-<div class="w-12 h-12 rounded-full bg-crimson-coral text-clinical-white flex items-center justify-center font-stat-number text-[16px] font-extrabold shadow-md">
-                  15+
-                </div>
-</div>
-<p class="text-body-sm font-body-sm text-border-subtle mt-space-2xs">Leading Nandyal's premier dental surgical team since 2009.</p>
 </div>
 </div>
 </div>
@@ -1745,12 +1726,9 @@ header.sdc-scrolled {
     <!-- Tab Content Body -->
     <div id="about-tab-content" class="p-space-md sm:p-space-lg overflow-y-auto space-y-space-md text-left text-body-sm text-border-subtle flex-1">
       <!-- Default Overview Tab Content -->
-      <div class="aspect-video rounded-2xl overflow-hidden relative shadow-lg">
-        <img src="assets/dental_team.jpg" alt="Sai Dento Care Specialists Team" class="w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-gradient-to-t from-navy-dark via-transparent to-transparent"></div>
-        <div class="absolute bottom-3 left-4">
-          <span class="px-2.5 py-0.5 rounded-full bg-crimson-coral text-white text-[11px] font-bold">Serving Nandyal Since 2009</span>
-        </div>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="px-3 py-1 rounded-full bg-crimson-coral text-white text-[11px] font-bold">Serving Nandyal Since 2009</span>
+        <span class="text-[11px] text-border-subtle font-semibold">15+ Years of Clinical Excellence</span>
       </div>
       <div class="space-y-2">
         <h4 class="font-headline-sm text-clinical-white text-[18px] font-extrabold">Nandyal's Trusted Super-Speciality Dental Center</h4>
@@ -3657,12 +3635,9 @@ function switchAboutTab(tabName) {
 
   if (tabName === 'overview') {
     container.innerHTML = `
-      <div class="aspect-video rounded-2xl overflow-hidden relative shadow-lg">
-        <img src="assets/dental_team.jpg" alt="Sai Dento Care Specialists Team" class="w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-gradient-to-t from-navy-dark via-transparent to-transparent"></div>
-        <div class="absolute bottom-3 left-4">
-          <span class="px-2.5 py-0.5 rounded-full bg-crimson-coral text-white text-[11px] font-bold">Serving Nandyal Since 2009</span>
-        </div>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="px-3 py-1 rounded-full bg-crimson-coral text-white text-[11px] font-bold">Serving Nandyal Since 2009</span>
+        <span class="text-[11px] text-border-subtle font-semibold">15+ Years of Clinical Excellence</span>
       </div>
       <div class="space-y-2">
         <h4 class="font-headline-sm text-clinical-white text-[18px] font-extrabold">Nandyal's Trusted Super-Speciality Dental Center</h4>
