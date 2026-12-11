@@ -36,6 +36,30 @@ _RUNTIME_FALLBACK_SECRET = secrets.token_hex(32)
 _SCHEMA_READY = False
 
 
+from urllib.parse import urlparse, unquote
+
+
+def is_placeholder_db_url(url: Optional[str]) -> bool:
+    if not url:
+        return True
+    try:
+        parsed = urlparse(url)
+        user = unquote(parsed.username or "").lower()
+        pwd = unquote(parsed.password or "").lower()
+        host = (parsed.hostname or "").lower()
+        if parsed.scheme not in ("postgres", "postgresql"):
+            return True
+        if user in ("username", "user", "your_user", "your_username", "db_user"):
+            return True
+        if pwd in ("password", "pass", "your_password", "db_password"):
+            return True
+        if host in ("host", "your-host", "hostname", "ep-xxx.us-east-2.aws.neon.tech"):
+            return True
+        return False
+    except Exception:
+        return True
+
+
 def sanitize_db_url(url: Optional[str]) -> Optional[str]:
     if not url:
         return None
@@ -44,6 +68,8 @@ def sanitize_db_url(url: Optional[str]) -> Optional[str]:
         url = re.sub(r'[&?]channel_binding=[^&]*', '', url)
         if '?' not in url and '&' in url:
             url = url.replace('&', '?', 1)
+    if is_placeholder_db_url(url):
+        return None
     return url
 
 
@@ -69,9 +95,15 @@ async def get_db_connection():
     if not current_url:
         raise HTTPException(
             status_code=500,
-            detail="DATABASE_URL environment variable is not configured. Please set it in Vercel Project Settings."
+            detail="DATABASE_URL environment variable is not configured. Please set a valid Neon PostgreSQL URL."
         )
-    return await asyncpg.connect(current_url)
+    try:
+        return await asyncpg.connect(current_url)
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Unable to connect to clinic database: {str(e)}"
+        )
 
 
 async def ensure_schema(conn):
@@ -188,6 +220,14 @@ app = FastAPI(
     version="2.0.0",
     lifespan=lifespan
 )
+
+
+@app.exception_handler(Exception)
+async def global_json_exception_handler(request: Request, exc: Exception):
+    return JSONResponse(
+        status_code=500,
+        content={"detail": f"Clinic server error: {str(exc)}"}
+    )
 
 
 @app.middleware("http")

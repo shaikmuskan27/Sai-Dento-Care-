@@ -90,8 +90,11 @@
         </div>
       </div>
 
-      <div id="auth-loading" class="py-8 text-center text-sm text-slate-500">
-        Checking desk access status...
+      <div id="auth-loading" class="py-8 text-center text-sm text-slate-500 space-y-3">
+        <p id="auth-loading-text">Checking desk access status...</p>
+        <button id="auth-retry-btn" type="button" onclick="initAuthGate()" class="hidden h-9 px-4 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
+          Retry Connection
+        </button>
       </div>
 
       <!-- First-Run Setup Form -->
@@ -961,17 +964,40 @@
     // -----------------------------------------------------------------------
     // AUTHENTICATION FLOW
     // -----------------------------------------------------------------------
-    async function initAuthGate() {
+    async function initAuthGate(retryCount = 0) {
       const loading = document.getElementById('auth-loading');
+      const loadingText = document.getElementById('auth-loading-text');
+      const retryBtn = document.getElementById('auth-retry-btn');
       const setupForm = document.getElementById('auth-setup-form');
       const loginForm = document.getElementById('auth-login-form');
       loading.classList.remove('hidden');
+      loadingText.textContent = 'Checking desk access status...';
+      retryBtn.classList.add('hidden');
       setupForm.classList.add('hidden');
       loginForm.classList.add('hidden');
 
       try {
-        const res = await fetch('/api/admin/auth/status');
-        const data = await res.json();
+        const res = await fetch('/api/admin/auth/status', { cache: 'no-store' });
+        const rawText = await res.text();
+        let data = null;
+        try {
+          data = rawText ? JSON.parse(rawText) : null;
+        } catch {
+          data = null;
+        }
+
+        if (!res.ok || !data || typeof data.configured !== 'boolean') {
+          if (retryCount < 1 && (res.status >= 500 || !res.status)) {
+            setTimeout(() => initAuthGate(retryCount + 1), 1200);
+            return;
+          }
+          loadingText.textContent = (data && data.detail)
+            ? data.detail
+            : `Clinic server returned HTTP ${res.status}. Please check database configuration or retry.`;
+          retryBtn.classList.remove('hidden');
+          return;
+        }
+
         authSource = data.source || 'none';
         loading.classList.add('hidden');
         if (!data.configured) {
@@ -981,7 +1007,12 @@
           document.getElementById('login-passcode').focus();
         }
       } catch (err) {
-        loading.textContent = 'Unable to connect to clinic server. Please refresh.';
+        if (retryCount < 1) {
+          setTimeout(() => initAuthGate(retryCount + 1), 1200);
+          return;
+        }
+        loadingText.textContent = 'Unable to connect to clinic server. Please retry.';
+        retryBtn.classList.remove('hidden');
       }
     }
 
@@ -1192,7 +1223,9 @@
 
       try {
         const res = await apiFetch(`/api/admin/visits?${params.toString()}`);
-        cachedVisits = await res.json();
+        if (!res.ok) return;
+        const rows = await res.json();
+        cachedVisits = Array.isArray(rows) ? rows : [];
         renderVisitsTable();
       } catch (err) {
         console.error(err);
@@ -1330,7 +1363,9 @@
 
       try {
         const res = await apiFetch(`/api/admin/patients?${params.toString()}`);
-        cachedPatients = await res.json();
+        if (!res.ok) return;
+        const rows = await res.json();
+        cachedPatients = Array.isArray(rows) ? rows : [];
         renderPatientsTable();
       } catch (err) {
         console.error(err);
@@ -1779,7 +1814,9 @@
 
       try {
         const res = await apiFetch(`/api/admin/payments?${params.toString()}`);
-        cachedPayments = await res.json();
+        if (!res.ok) return;
+        const rows = await res.json();
+        cachedPayments = Array.isArray(rows) ? rows : [];
         renderPaymentsTable();
       } catch (err) {
         console.error(err);
@@ -1868,7 +1905,10 @@
 
       try {
         const res = await apiFetch(`/api/admin/analytics?days=${analyticsDays}`);
-        cachedAnalytics = await res.json();
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !data.overview) return;
+        cachedAnalytics = data;
         renderAnalyticsOverview();
         renderAnalyticsCharts();
       } catch (err) {

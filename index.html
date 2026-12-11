@@ -118,35 +118,6 @@ div[class*="netlify-badge"] {
   z-index: -99999 !important;
 }
 
-/* Equalizer animation for AI Voice Agent */
-@keyframes eqBar1 { 0%, 100% { height: 6px; } 50% { height: 22px; } }
-@keyframes eqBar2 { 0%, 100% { height: 18px; } 50% { height: 8px; } }
-@keyframes eqBar3 { 0%, 100% { height: 10px; } 50% { height: 24px; } }
-@keyframes eqBar4 { 0%, 100% { height: 20px; } 50% { height: 12px; } }
-.eq-bar-1 { animation: eqBar1 1.1s ease-in-out infinite; }
-.eq-bar-2 { animation: eqBar2 0.85s ease-in-out infinite; }
-.eq-bar-3 { animation: eqBar3 1.25s ease-in-out infinite; }
-.eq-bar-4 { animation: eqBar4 0.95s ease-in-out infinite; }
-
-/* Voice Agent pulsing orb */
-@keyframes voiceOrbPulse {
-  0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(254, 35, 91, 0.4), 0 0 25px rgba(0, 29, 61, 0.6); }
-  50% { transform: scale(1.06); box-shadow: 0 0 0 22px rgba(254, 35, 91, 0), 0 0 45px rgba(254, 35, 91, 0.5); }
-  100% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(254, 35, 91, 0), 0 0 25px rgba(0, 29, 61, 0.6); }
-}
-.voice-orb-active {
-  animation: voiceOrbPulse 2.2s infinite ease-in-out;
-}
-
-/* Audio wave ripple */
-@keyframes audioRipple {
-  0% { transform: scale(0.8); opacity: 0.9; }
-  100% { transform: scale(2.2); opacity: 0; }
-}
-.audio-ripple {
-  animation: audioRipple 1.8s cubic-bezier(0.1, 0.2, 0.3, 1) infinite;
-}
-
 /* Before / After Slider container styles */
 .ba-slider-container {
   position: relative;
@@ -296,16 +267,8 @@ header.sdc-scrolled {
       <a class="px-space-sm py-space-xs text-body-md font-body-md text-text-muted hover:text-navy-dark transition-colors" href="#contact-section">Contact</a>
     </nav>
 
-    <!-- Header Actions (AI Voice Agent + Book Button + Mobile Hamburger) -->
+    <!-- Header Actions (Book Button + Mobile Hamburger) -->
     <div class="flex items-center gap-1.5 sm:gap-space-sm shrink-0">
-      <button onclick="openVoiceAgent()" class="hidden md:inline-flex items-center gap-space-2xs bg-navy-dark hover:bg-navy-soft text-clinical-white font-cta-label text-cta-label uppercase px-space-md py-space-sm rounded-full shadow-sm transition-all hover:scale-[1.02] border border-navy-soft group">
-        <span class="flex items-center gap-0.5 h-3 px-1">
-          <span class="w-1 bg-crimson-coral rounded-full eq-bar-1 inline-block"></span>
-          <span class="w-1 bg-crimson-coral rounded-full eq-bar-2 inline-block"></span>
-          <span class="w-1 bg-crimson-coral rounded-full eq-bar-3 inline-block"></span>
-        </span>
-        <span class="text-xs">AI Voice Agent</span>
-      </button>
 
       <a class="inline-flex items-center justify-center gap-1 bg-crimson-coral hover:bg-crimson-hover text-on-primary font-cta-label text-[11px] sm:text-cta-label uppercase px-2.5 sm:px-space-lg py-1.5 sm:py-space-sm rounded-full shadow-[0_8px_20px_-4px_rgba(254,35,91,0.3)] transition-all hover:scale-[1.02] shrink-0" href="#appointment-box" title="Make Appointment">
         <span class="material-symbols-outlined text-[16px] sm:text-[18px]">calendar_month</span>
@@ -341,12 +304,6 @@ header.sdc-scrolled {
       <a onclick="closeMobileMenu()" href="#contact-section" class="flex items-center gap-2 p-2.5 rounded-xl bg-clinical-surface text-navy-dark hover:bg-card-blush hover:text-crimson-coral transition-colors">
         <span class="material-symbols-outlined text-[18px]">location_on</span> Contact
       </a>
-    </div>
-    <div class="pt-2 border-t border-border-subtle flex flex-col gap-2">
-      <button onclick="closeMobileMenu(); openVoiceAgent();" class="w-full flex items-center justify-center gap-2 py-2.5 rounded-full bg-navy-dark text-clinical-white text-xs font-bold uppercase tracking-wider shadow">
-        <span class="material-symbols-outlined text-[16px] text-crimson-coral">mic</span> Launch AI Voice Agent
-      </button>
-    </div>
   </div>
 </header><main class="w-full pt-[120px] bg-background min-h-screen"><div class="flex flex-col w-full">
 <!-- 1. HERO SECTION (Dark Navy with Background Scrim & Overlaid Doctor Imagery) -->
@@ -374,12 +331,6 @@ header.sdc-scrolled {
 <span>MAKE APPOINTMENT</span>
 <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
 </a>
-<button class="inline-flex items-center justify-center gap-space-xs bg-navy-soft hover:bg-navy-dark text-clinical-white font-cta-label text-cta-label uppercase px-space-lg py-3 sm:py-space-sm rounded-full border border-navy-soft transition-transform hover:scale-105 shadow-md" onclick="openVoiceAgent()" type="button">
-  <span class="w-6 h-6 rounded-full bg-crimson-coral/20 text-crimson-coral flex items-center justify-center">
-    <span class="material-symbols-outlined text-[16px]">mic</span>
-  </span>
-  <span>TRY AI VOICE AGENT</span>
-</button>
 </div>
 <!-- Mini trust pills -->
 <div class="pt-space-md flex flex-wrap items-center gap-space-lg text-stat-label font-stat-label text-border-subtle">
@@ -569,7 +520,7 @@ header.sdc-scrolled {
 <span class="font-stat-label text-stat-label text-border-subtle uppercase tracking-wider">Years Active Practice</span>
 </div>
 <div class="flex flex-col items-center sm:items-start p-space-sm rounded-xl bg-navy-soft/40 backdrop-blur-sm">
-<span class="font-stat-number text-stat-number text-clinical-white font-extrabold">5,000<span class="text-crimson-coral">+</span></span>
+<span class="font-stat-number text-stat-number text-clinical-white font-extrabold whitespace-nowrap">1 Lakh<span class="text-crimson-coral">+</span></span>
 <span class="font-stat-label text-stat-label text-border-subtle uppercase tracking-wider">Successful Implants</span>
 </div>
 <div class="flex flex-col items-center sm:items-start p-space-sm rounded-xl bg-navy-soft/40 backdrop-blur-sm">
@@ -617,9 +568,6 @@ header.sdc-scrolled {
           <span>Book Consultation</span>
           <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
         </a>
-        <button onclick="triggerVoiceAgentWithQuery('Tell me about Dental Implants and procedure details at Sai Dento Care')" class="text-text-muted hover:text-navy-dark text-[12px] flex items-center gap-1 font-semibold" title="Ask AI Voice Agent">
-          <span class="material-symbols-outlined text-[16px] text-crimson-coral">mic</span> Ask AI
-        </button>
       </div>
     </div>
 
@@ -648,9 +596,6 @@ header.sdc-scrolled {
           <span>Book Consultation</span>
           <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
         </a>
-        <button onclick="triggerVoiceAgentWithQuery('How does Smile Designing work at Sai Dento Care?')" class="text-text-muted hover:text-navy-dark text-[12px] flex items-center gap-1 font-semibold" title="Ask AI Voice Agent">
-          <span class="material-symbols-outlined text-[16px] text-crimson-coral">mic</span> Ask AI
-        </button>
       </div>
     </div>
 
@@ -679,9 +624,6 @@ header.sdc-scrolled {
           <span>Book Consultation</span>
           <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
         </a>
-        <button onclick="triggerVoiceAgentWithQuery('Explain Full Mouth Rehabilitation procedure and recovery time')" class="text-text-muted hover:text-navy-dark text-[12px] flex items-center gap-1 font-semibold" title="Ask AI Voice Agent">
-          <span class="material-symbols-outlined text-[16px] text-crimson-coral">mic</span> Ask AI
-        </button>
       </div>
     </div>
 
@@ -710,9 +652,6 @@ header.sdc-scrolled {
           <span>Book Consultation</span>
           <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
         </a>
-        <button onclick="triggerVoiceAgentWithQuery('Is Laser Route Canal Treatment painful?')" class="text-text-muted hover:text-navy-dark text-[12px] flex items-center gap-1 font-semibold" title="Ask AI Voice Agent">
-          <span class="material-symbols-outlined text-[16px] text-crimson-coral">mic</span> Ask AI
-        </button>
       </div>
     </div>
 
@@ -741,9 +680,6 @@ header.sdc-scrolled {
           <span>Book Consultation</span>
           <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
         </a>
-        <button onclick="triggerVoiceAgentWithQuery('Tell me about kids dental care and Pedodontics at Sai Dento Care')" class="text-text-muted hover:text-navy-dark text-[12px] flex items-center gap-1 font-semibold" title="Ask AI Voice Agent">
-          <span class="material-symbols-outlined text-[16px] text-crimson-coral">mic</span> Ask AI
-        </button>
       </div>
     </div>
 
@@ -772,9 +708,6 @@ header.sdc-scrolled {
           <span>Book Consultation</span>
           <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
         </a>
-        <button onclick="triggerVoiceAgentWithQuery('What types of Orthodontics clips do you offer?')" class="text-text-muted hover:text-navy-dark text-[12px] flex items-center gap-1 font-semibold" title="Ask AI Voice Agent">
-          <span class="material-symbols-outlined text-[16px] text-crimson-coral">mic</span> Ask AI
-        </button>
       </div>
     </div>
   </div>
@@ -900,7 +833,7 @@ header.sdc-scrolled {
 <span class="text-[11px] font-bold text-navy-dark block">Years Experience</span>
 </div>
 <div class="p-space-sm rounded-xl bg-clinical-surface text-center">
-<span class="font-stat-number text-[24px] text-crimson-coral font-extrabold block">5,000+</span>
+<span class="font-stat-number text-[24px] text-crimson-coral font-extrabold block">1 Lakh+</span>
 <span class="text-[11px] font-bold text-navy-dark block">Implants Placed</span>
 </div>
 <div class="p-space-sm rounded-xl bg-clinical-surface text-center">
@@ -1030,7 +963,7 @@ header.sdc-scrolled {
           </div>
           <p class="text-stat-label font-stat-label text-crimson-coral font-bold">Fellow of International Congress of Oral Implantologists (USA)</p>
           <p class="text-[13px] text-text-muted leading-relaxed">
-            Specializing in Full Mouth Rehabilitation, Cortical &amp; Basal Implants, Pterygoid Fixation, and 3D computer-guided flapless surgery with over 5,000+ successful implant placements.
+            Specializing in Full Mouth Rehabilitation, Cortical &amp; Basal Implants, Pterygoid Fixation, and 3D computer-guided flapless surgery with over 1 Lakh+ successful implant placements.
           </p>
           <div class="flex flex-wrap gap-1.5 pt-1">
             <span class="text-[11px] px-2 py-0.5 rounded bg-card-blush text-crimson-coral font-bold">Dental Implants</span>
@@ -1042,9 +975,6 @@ header.sdc-scrolled {
           <a class="flex-1 text-center py-space-sm rounded-full bg-crimson-coral hover:bg-crimson-hover text-clinical-white transition-all text-stat-label font-bold uppercase shadow-md hover:scale-[1.02]" href="#appointment-box" onclick="selectDoctor('Dr. M. Sai Kumar (Implantologist)')">Consult Dr. Sai Kumar</a>
           <button type="button" onclick="openDoctorModal('dr_sai')" class="w-10 h-10 rounded-full bg-clinical-surface hover:bg-card-blush flex items-center justify-center text-navy-dark hover:text-crimson-coral transition-colors" title="View Full Bio & Credentials">
             <span class="material-symbols-outlined text-[20px]">badge</span>
-          </button>
-          <button onclick="triggerVoiceAgentWithQuery('Book an appointment with Dr. M. Sai Kumar for Dental Implants')" class="w-10 h-10 rounded-full bg-clinical-surface hover:bg-card-blush flex items-center justify-center text-crimson-coral transition-colors" title="Voice Assist">
-            <span class="material-symbols-outlined text-[20px]">mic</span>
           </button>
         </div>
       </div>
@@ -1081,9 +1011,6 @@ header.sdc-scrolled {
           <a class="flex-1 text-center py-space-sm rounded-full bg-navy-dark hover:bg-navy-soft text-clinical-white transition-all text-stat-label font-bold uppercase shadow-md hover:scale-[1.02]" href="#appointment-box" onclick="selectDoctor('Dr. Ch. Sumanthi (Endodontist)')">Consult Dr. Sumanthi</a>
           <button type="button" onclick="openDoctorModal('dr_sumanthi')" class="w-10 h-10 rounded-full bg-clinical-surface hover:bg-card-blush flex items-center justify-center text-navy-dark hover:text-crimson-coral transition-colors" title="View Full Bio & Credentials">
             <span class="material-symbols-outlined text-[20px]">badge</span>
-          </button>
-          <button onclick="triggerVoiceAgentWithQuery('Book an appointment with Dr. Ch. Sumanthi for Laser Route Canal')" class="w-10 h-10 rounded-full bg-clinical-surface hover:bg-card-blush flex items-center justify-center text-crimson-coral transition-colors" title="Voice Assist">
-            <span class="material-symbols-outlined text-[20px]">mic</span>
           </button>
         </div>
       </div>
@@ -1152,9 +1079,6 @@ header.sdc-scrolled {
             <span id="gallery-case-cta-text">Book Smile Design</span>
             <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
           </a>
-          <button id="gallery-case-ai-btn" onclick="triggerVoiceAgentWithQuery('How much does Smile Designing cost at Sai Dento Care?')" class="text-border-subtle hover:text-clinical-white text-xs flex items-center gap-1 font-semibold cursor-pointer">
-            <span class="material-symbols-outlined text-crimson-coral text-[18px]">mic</span> Voice Q&amp;A
-          </button>
         </div>
       </div>
 
@@ -1762,32 +1686,9 @@ header.sdc-scrolled {
   </div>
 </div>
 </div>
-<!-- Floating AI Voice Agent & WhatsApp Launcher -->
+<!-- Floating WhatsApp & Appointment Launcher -->
 <div class="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3 pointer-events-auto">
-  <!-- AI Voice Agent Floating Trigger Pill -->
-  <button id="voice-agent-fab" onclick="openVoiceAgent()" class="group flex items-center gap-3 bg-gradient-to-r from-navy-dark via-navy-deep to-navy-dark text-clinical-white pl-3.5 pr-4 py-2.5 rounded-full shadow-[0_12px_30px_rgba(0,29,61,0.35)] hover:shadow-[0_15px_35px_rgba(254,35,91,0.4)] transition-all duration-300 hover:scale-105 border border-crimson-coral/40 relative overflow-hidden" title="Click to talk with Sai AI Dental Assistant">
-    <!-- Ambient glow inside button -->
-    <span class="absolute -right-4 -bottom-4 w-12 h-12 bg-crimson-coral/30 rounded-full blur-md"></span>
-    
-    <!-- Animated soundwave equalizer bars -->
-    <div class="w-8 h-8 rounded-full bg-crimson-coral flex items-center justify-center shrink-0 shadow">
-      <span class="flex items-center gap-0.5 h-3.5">
-        <span class="w-0.5 bg-clinical-white rounded-full eq-bar-1 inline-block"></span>
-        <span class="w-0.5 bg-clinical-white rounded-full eq-bar-2 inline-block"></span>
-        <span class="w-0.5 bg-clinical-white rounded-full eq-bar-3 inline-block"></span>
-        <span class="w-0.5 bg-clinical-white rounded-full eq-bar-4 inline-block"></span>
-      </span>
-    </div>
-    <div class="flex flex-col text-left">
-      <div class="flex items-center gap-1.5 leading-none">
-        <span class="font-extrabold text-[12px] tracking-wide text-clinical-white uppercase">AI Voice Agent</span>
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-      </div>
-      <span class="text-[10px] text-border-subtle font-medium mt-0.5">Tap to talk or listen</span>
-    </div>
-  </button>
-
-  <!-- Secondary WhatsApp & Appointment shortcuts -->
+  <!-- WhatsApp & Appointment shortcuts -->
   <div class="flex items-center gap-2">
     <a class="w-11 h-11 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-lg hover:scale-110 transition-transform" href="https://wa.me/917893841094?text=Hi%20Sai%20Dento%20Care,%20I%20would%20like%20to%20book%20a%20dental%20appointment" rel="noopener" target="_blank" title="Chat on WhatsApp">
       <span class="material-symbols-outlined text-[22px]">chat</span>
@@ -1796,156 +1697,6 @@ header.sdc-scrolled {
       <span class="material-symbols-outlined text-[16px]">calendar_month</span>
       <span class="hidden sm:inline">Book Slot</span>
     </a>
-  </div>
-</div>
-
-<!-- ========================================================================= -->
-<!-- MOCK AI VOICE AGENT INTERACTIVE MODAL INTERFACE                          -->
-<!-- ========================================================================= -->
-<div id="ai-voice-modal" class="fixed inset-0 z-50 bg-navy-deep/85 backdrop-blur-md items-center justify-center p-2.5 sm:p-space-md transition-opacity duration-300" style="display: none;" onclick="if(event.target === this) closeVoiceAgent()">
-  <div class="bg-navy-dark border border-navy-soft/90 rounded-2xl sm:rounded-3xl max-w-xl w-[96%] sm:w-full shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] overflow-hidden flex flex-col relative text-clinical-white max-h-[90vh]">
-    <!-- Ambient background glows -->
-    <div class="absolute -top-24 -left-24 w-60 h-60 bg-crimson-coral/20 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-24 -right-24 w-60 h-60 bg-navy-soft/60 rounded-full blur-3xl pointer-events-none"></div>
-
-    <!-- Modal Header -->
-    <div class="flex items-center justify-between p-space-md border-b border-navy-soft bg-navy-deep/60 backdrop-blur-md relative z-10">
-      <div class="flex items-center gap-space-sm">
-        <div class="w-10 h-10 rounded-xl bg-clinical-white p-1 flex items-center justify-center shadow-md">
-          <img src="assets/logo.png" alt="Sai Dento Care" class="w-full h-full object-contain" />
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h3 class="font-headline-sm text-[16px] text-clinical-white font-extrabold leading-none">Sai AI Voice Concierge</h3>
-            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live
-            </span>
-          </div>
-          <p class="text-[11px] text-border-subtle mt-0.5">Clinical Dental Triage &amp; Instant Appointment Assistant</p>
-        </div>
-      </div>
-      <div class="flex items-center gap-1.5">
-        <button id="voice-sound-toggle" onclick="toggleVoiceAudio()" class="w-8 h-8 rounded-full bg-navy-soft hover:bg-navy-dark flex items-center justify-center text-clinical-white transition-colors" title="Toggle AI Audio Speech">
-          <span class="material-symbols-outlined text-[18px]" id="sound-icon">volume_up</span>
-        </button>
-        <button onclick="closeVoiceAgent()" class="w-8 h-8 rounded-full bg-navy-soft hover:bg-crimson-coral flex items-center justify-center text-clinical-white transition-colors" title="Close Voice Agent">
-          <span class="material-symbols-outlined text-[18px]">close</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Scrollable Body -->
-    <div class="p-space-md sm:p-space-lg overflow-y-auto space-y-space-md flex-1 relative z-10 text-left" id="voice-agent-body">
-      <!-- Voice Visualizer Orb Stage -->
-      <div class="flex flex-col items-center justify-center py-2 text-center space-y-3">
-        <div class="relative flex items-center justify-center w-28 h-28">
-          <!-- Outer ripples -->
-          <div class="absolute inset-0 rounded-full border border-crimson-coral/40 audio-ripple" id="ripple-1"></div>
-          <div class="absolute inset-2 rounded-full border border-crimson-coral/30 audio-ripple" style="animation-delay: 0.6s;" id="ripple-2"></div>
-          
-          <!-- Core glowing orb -->
-          <div id="voice-orb" class="w-20 h-20 rounded-full bg-gradient-to-tr from-navy-soft via-crimson-coral to-pink-500 flex items-center justify-center text-clinical-white shadow-2xl voice-orb-active cursor-pointer" onclick="toggleVoiceRecording()" title="Click to speak">
-            <span class="material-symbols-outlined text-[32px]" id="mic-center-icon">mic</span>
-          </div>
-        </div>
-
-        <!-- Live status subtitle -->
-        <div>
-          <p id="voice-status-text" class="text-sm font-bold text-clinical-white tracking-wide">
-            "Hello! I am Sai AI. How can I assist with your smile today?"
-          </p>
-          <p id="voice-substatus" class="text-[11px] text-border-subtle mt-0.5">
-            Click microphone or tap a topic below to hear recommendations.
-          </p>
-        </div>
-
-        <!-- Equalizer frequency visualizer bars -->
-        <div class="flex items-center gap-1 h-5 pt-1" id="voice-eq-bars">
-          <span class="w-1 bg-crimson-coral/80 rounded-full eq-bar-1 h-2"></span>
-          <span class="w-1 bg-crimson-coral/80 rounded-full eq-bar-2 h-4"></span>
-          <span class="w-1 bg-crimson-coral/80 rounded-full eq-bar-3 h-3"></span>
-          <span class="w-1 bg-crimson-coral/80 rounded-full eq-bar-4 h-5"></span>
-          <span class="w-1 bg-crimson-coral/80 rounded-full eq-bar-2 h-3"></span>
-          <span class="w-1 bg-crimson-coral/80 rounded-full eq-bar-1 h-2"></span>
-        </div>
-      </div>
-
-      <!-- Quick Voice Prompt Chips -->
-      <div class="space-y-1.5">
-        <span class="text-[10px] text-border-subtle uppercase font-extrabold tracking-wider block">Recommended Dental Inquiries:</span>
-        <div class="flex flex-wrap gap-1.5">
-          <button onclick="handleVoiceQuery('Tell me about Dental Implants')" class="px-2.5 py-1 rounded-full bg-navy-soft hover:bg-crimson-coral text-clinical-white text-[11px] font-medium transition-all hover:scale-105 flex items-center gap-1 border border-navy-soft">
-            <span>🦷 1. Dental Implants</span>
-          </button>
-          <button onclick="handleVoiceQuery('How does Smile Designing work?')" class="px-2.5 py-1 rounded-full bg-navy-soft hover:bg-crimson-coral text-clinical-white text-[11px] font-medium transition-all hover:scale-105 flex items-center gap-1 border border-navy-soft">
-            <span>✨ 2. Smile Designing</span>
-          </button>
-          <button onclick="handleVoiceQuery('Explain Full Mouth Rehabilitation')" class="px-2.5 py-1 rounded-full bg-navy-soft hover:bg-crimson-coral text-clinical-white text-[11px] font-medium transition-all hover:scale-105 flex items-center gap-1 border border-navy-soft">
-            <span>🏛️ 3. Full Mouth Rehab</span>
-          </button>
-          <button onclick="handleVoiceQuery('Is Laser Route Canal Treatment painful?')" class="px-2.5 py-1 rounded-full bg-navy-soft hover:bg-crimson-coral text-clinical-white text-[11px] font-medium transition-all hover:scale-105 flex items-center gap-1 border border-navy-soft">
-            <span>⚡ 4. Laser Route Canal</span>
-          </button>
-          <button onclick="handleVoiceQuery('Tell me about Pedodontics for children')" class="px-2.5 py-1 rounded-full bg-navy-soft hover:bg-crimson-coral text-clinical-white text-[11px] font-medium transition-all hover:scale-105 flex items-center gap-1 border border-navy-soft">
-            <span>👶 5. Pedodontics</span>
-          </button>
-          <button onclick="handleVoiceQuery('What Orthodontics clips do you provide?')" class="px-2.5 py-1 rounded-full bg-navy-soft hover:bg-crimson-coral text-clinical-white text-[11px] font-medium transition-all hover:scale-105 flex items-center gap-1 border border-navy-soft">
-            <span>📐 6. Orthodontics (Clips)</span>
-          </button>
-          <button onclick="handleVoiceQuery('Book appointment with Dr. Sai Kumar')" class="px-2.5 py-1 rounded-full bg-card-blush text-crimson-coral hover:bg-crimson-coral hover:text-white text-[11px] font-bold transition-all hover:scale-105 flex items-center gap-1 border border-card-blush-border">
-            <span>📅 Book with Dr. Sai Kumar</span>
-          </button>
-          <button onclick="handleVoiceQuery('What are clinic timings and location?')" class="px-2.5 py-1 rounded-full bg-navy-soft hover:bg-crimson-coral text-clinical-white text-[11px] font-medium transition-all hover:scale-105 flex items-center gap-1 border border-navy-soft">
-            <span>📍 Clinic Hours &amp; Location</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Live Transcript Conversation -->
-      <div class="space-y-3 pt-2" id="voice-transcript">
-        <!-- AI initial greeting message -->
-        <div class="flex items-start gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-card-blush flex items-center justify-center text-crimson-coral shrink-0 mt-0.5 shadow">
-            <span class="material-symbols-outlined text-[18px]">smart_toy</span>
-          </div>
-          <div class="bg-navy-soft/60 rounded-2xl rounded-tl-sm p-3 text-body-sm text-clinical-white flex-1 border border-navy-soft">
-            <p class="leading-relaxed">
-              Welcome to <strong>Sai Dento Care Clinic</strong>! I am your AI voice assistant. Ask me anything about our 6 core treatments: Dental Implants, Smile Designing, Full Mouth Rehabilitation, Laser Route Canal, Pedodontics, or Orthodontics clips.
-            </p>
-            <div class="mt-2 flex items-center gap-2 pt-1 border-t border-navy-soft/60">
-              <button onclick="speakText('Welcome to Sai Dento Care Clinic! I am your AI voice assistant. How can I assist with your dental treatment today?')" class="text-crimson-coral hover:text-white text-[11px] font-bold flex items-center gap-1">
-                <span class="material-symbols-outlined text-[14px]">volume_up</span> Listen Voice
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Modal Footer Controls -->
-    <div class="p-space-md border-t border-navy-soft bg-navy-deep/80 backdrop-blur-md relative z-10 flex flex-col gap-2.5">
-      <!-- Input Bar -->
-      <form onsubmit="handleVoiceFormSubmit(event)" class="flex items-center gap-2">
-        <button type="button" id="record-btn" onclick="toggleVoiceRecording()" class="w-11 h-11 rounded-full bg-crimson-coral hover:bg-crimson-hover text-clinical-white flex items-center justify-center shrink-0 shadow-lg transition-transform hover:scale-105" title="Click to Speak">
-          <span class="material-symbols-outlined text-[22px]" id="mic-bottom-icon">mic</span>
-        </button>
-        <div class="flex-1 flex items-center bg-navy-dark rounded-full px-4 py-2 border border-navy-soft focus-within:border-crimson-coral">
-          <input type="text" id="voice-text-input" placeholder="Ask about implants, root canal, doctors..." class="w-full bg-transparent outline-none text-clinical-white text-xs placeholder-border-subtle/70" />
-        </div>
-        <button type="submit" class="w-10 h-10 rounded-full bg-navy-soft hover:bg-crimson-coral text-clinical-white flex items-center justify-center shrink-0 transition-colors" title="Send Message">
-          <span class="material-symbols-outlined text-[18px]">send</span>
-        </button>
-      </form>
-
-      <!-- Fast Actions row -->
-      <div class="flex items-center justify-between text-[11px] text-border-subtle pt-1">
-        <span>Powered by Sai Dento Care Medical Engine</span>
-        <button onclick="closeVoiceAgent(); scrollToAppointment();" class="text-crimson-coral font-bold hover:underline flex items-center gap-1">
-          <span>Book Appointment Slot</span>
-          <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
-        </button>
-      </div>
-    </div>
   </div>
 </div>
 
@@ -2113,10 +1864,7 @@ header.sdc-scrolled {
         </div>
       </div>
     </div>
-    <div class="p-space-md border-t border-navy-soft bg-navy-deep/80 flex items-center justify-between">
-      <button onclick="closeImplantsModal(); triggerVoiceAgentWithQuery('Explain Full Mouth Rehabilitation procedure and recovery time')" class="text-xs text-border-subtle hover:text-white flex items-center gap-1 font-bold">
-        <span class="material-symbols-outlined text-crimson-coral text-[16px]">mic</span> Ask AI
-      </button>
+    <div class="p-space-md border-t border-navy-soft bg-navy-deep/80 flex items-center justify-end">
       <button onclick="closeImplantsModal(); selectServiceOption('rehab'); scrollToAppointment();" class="px-space-lg py-2 rounded-full bg-crimson-coral hover:bg-crimson-hover text-clinical-white font-cta-label text-xs uppercase font-bold shadow-md transition-all hover:scale-105 cursor-pointer flex items-center gap-1">
         <span>Book Implant Consultation</span>
         <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
@@ -2179,10 +1927,7 @@ header.sdc-scrolled {
     <div id="service-modal-body" class="p-space-md sm:p-space-lg overflow-y-auto space-y-space-md text-left text-body-sm text-border-subtle flex-1">
       <!-- Dynamic Service Content -->
     </div>
-    <div class="p-space-md border-t border-navy-soft bg-navy-deep/80 flex items-center justify-between">
-      <button id="service-modal-ai-btn" onclick="serviceModalAskAi()" class="text-xs text-border-subtle hover:text-white flex items-center gap-1 font-bold">
-        <span class="material-symbols-outlined text-crimson-coral text-[16px]">mic</span> Ask AI Concierge
-      </button>
+    <div class="p-space-md border-t border-navy-soft bg-navy-deep/80 flex items-center justify-end">
       <button id="service-modal-book-btn" onclick="serviceModalBook()" class="px-space-lg py-2 rounded-full bg-crimson-coral hover:bg-crimson-hover text-clinical-white font-cta-label text-xs uppercase font-bold shadow-md transition-all hover:scale-105 cursor-pointer flex items-center gap-1">
         <span>Book This Treatment</span>
         <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
@@ -2557,10 +2302,6 @@ let tourPlaying = true;
 let activeReviewIndex = 0;
 let reviewInterval = null;
 let userReviewRating = 5;
-let voiceAudioEnabled = true;
-let isRecording = false;
-let speechSynth = window.speechSynthesis;
-let recognition = null;
 
 // -----------------------------------------------------------------------------
 // RECAPTCHA V2 REAL WORKABLE LOGIC (MATCHING REFERENCE IMAGE)
@@ -2647,7 +2388,6 @@ const GALLERY_CASES = [
     duration: "3 Visits (Painless)",
     serviceKey: "smile",
     ctaText: "Book Smile Design",
-    aiQuery: "How much does Smile Designing cost at Sai Dento Care?",
     desc: "Patient presented with a prominent midline gap (diastema) and uneven anterior proportions. Using <strong>Digital Smile Design (DSD)</strong> and precision aesthetic restorations, we achieved balanced, natural smile symmetry and complete gap closure.",
     beforeImg: "assets/real_smile_before.jpg",
     afterImg: "assets/real_smile_after.jpg"
@@ -2659,7 +2399,6 @@ const GALLERY_CASES = [
     duration: "Orthodontic Care",
     serviceKey: "orthodontics",
     ctaText: "Consult Orthodontist",
-    aiQuery: "What types of Orthodontics clips do you offer?",
     desc: "Orthodontic correction of spacing and anterior tooth alignment using aesthetic ceramic brackets. Gently guided teeth into natural, harmonious alignment and balanced smile posture.",
     beforeImg: "assets/real_ceramic_before.jpg",
     afterImg: "assets/real_ceramic_after.jpg"
@@ -2671,7 +2410,6 @@ const GALLERY_CASES = [
     duration: "Invisible Alignment",
     serviceKey: "orthodontics",
     ctaText: "Book Aligners Consult",
-    aiQuery: "Tell me about Clear Aligners treatment at Sai Dento Care",
     desc: "Complete closure of central spacing and upper arch alignment using custom removable transparent aligners, delivering a clean, confident bite without visible metal brackets.",
     beforeImg: "assets/real_aligners_before.jpg",
     afterImg: "assets/real_aligners_after.jpg"
@@ -2683,7 +2421,6 @@ const GALLERY_CASES = [
     duration: "72 Hours to Fixed Teeth",
     serviceKey: "implants",
     ctaText: "Book Dental Implants",
-    aiQuery: "Tell me about Dental Implants and procedure details at Sai Dento Care",
     desc: "Complete full-arch rehabilitation for severely decayed and missing teeth. Utilizing computer-guided dental implants and fixed zirconia prosthetics, natural aesthetics and full chewing strength were restored.",
     beforeImg: "assets/real_implants_before.jpg",
     afterImg: "assets/real_implants_after.jpg"
@@ -2695,7 +2432,6 @@ const GALLERY_CASES = [
     duration: "3 Visits (Painless)",
     serviceKey: "smile",
     ctaText: "Book Veneers Consult",
-    aiQuery: "How do Porcelain Veneers work at Sai Dento Care?",
     desc: "Handcrafted ultra-thin porcelain veneers custom-shaded and contoured to transform worn, discolored enamel into a bright, symmetrical, natural smile.",
     beforeImg: "assets/real_veneers_before.jpg",
     afterImg: "assets/real_veneers_after.jpg"
@@ -2859,7 +2595,7 @@ const DOCTORS_DATA = {
     exp: "15+ Years Clinical Experience",
     fellowship: "Fellow of International Congress of Oral Implantologists (ICOI, USA)",
     timing: "Mon - Sat: 10:00 AM - 08:00 PM",
-    cases: "5,000+ Implants Placed | 99.2% Integration",
+    cases: "1 Lakh+ Implants Placed | 99.2% Integration",
     specialities: ["Dental Implants", "Full Mouth Rehabilitation", "Oral & Maxillofacial Surgery", "Basal & Cortical Implants"],
     bio: "Dr. M. Sai Kumar is one of Andhra Pradesh's most respected oral surgeons and implantologists with over 15 years of dedicated practice in Nandyal. Holding prestigious fellowships from the International Congress of Oral Implantologists (USA), he specializes in flapless 3D computer-guided implants, pterygoid and cortical implantology, and fixed full mouth rehabilitation in 72 hours."
   },
@@ -3515,12 +3251,6 @@ function serviceModalBook() {
   selectServiceOption(currentServiceKey);
 }
 
-function serviceModalAskAi() {
-  closeServiceModal();
-  const data = SERVICES_DATA[currentServiceKey];
-  triggerVoiceAgentWithQuery(`Tell me about ${data.title} and procedure steps at Sai Dento Care`);
-}
-
 // -----------------------------------------------------------------------------
 // 10. INTERACTIVE BEFORE / AFTER SLIDER & CASE SWITCHER (0% TO 100% FULL MOVEMENT)
 // -----------------------------------------------------------------------------
@@ -3643,7 +3373,6 @@ function switchGalleryCase(index) {
   const dur = document.getElementById('gallery-case-duration');
   const cta = document.getElementById('gallery-case-cta');
   const ctaText = document.getElementById('gallery-case-cta-text');
-  const aiBtn = document.getElementById('gallery-case-ai-btn');
 
   if (badge) badge.textContent = c.badge;
   if (title) title.textContent = c.title;
@@ -3652,7 +3381,6 @@ function switchGalleryCase(index) {
   if (dur) dur.textContent = c.duration;
   if (ctaText) ctaText.textContent = c.ctaText;
   if (cta) cta.onclick = () => selectServiceOption(c.serviceKey);
-  if (aiBtn) aiBtn.onclick = () => triggerVoiceAgentWithQuery(c.aiQuery);
 
   // Show interactive Before / After slider for all real cases
   const imageCard = document.getElementById('gallery-case-image-card');
@@ -3974,7 +3702,7 @@ function switchAboutTab(tabName) {
             <div>
               <h5 class="text-white font-bold text-sm">Dr. M. Sai Kumar</h5>
               <p class="text-xs text-crimson-coral font-bold">BDS, ICCOI Fellow (USA) • 15+ Years</p>
-              <p class="text-[11px] text-border-subtle mt-0.5">Chief Implantologist &amp; Oral Surgeon. Over 5,000+ successful implant placements.</p>
+              <p class="text-[11px] text-border-subtle mt-0.5">Chief Implantologist &amp; Oral Surgeon. Over 1 Lakh+ successful implant placements.</p>
             </div>
           </div>
           <button onclick="closeAboutModal(); openDoctorModal('dr_sai');" class="px-2.5 py-1 rounded-full bg-crimson-coral text-white text-[11px] font-bold shrink-0 hover:bg-crimson-hover transition-colors">
@@ -4140,7 +3868,6 @@ function closeEmergencyModal() {
 function setupEscapeKeyHandler() {
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
-      closeVoiceAgent();
       closeVideoModal();
       closeDoctorModal();
       closeServiceModal();
@@ -4181,283 +3908,47 @@ function animateNumbers() {
     const text = c.textContent.trim();
     if (text.includes('15+')) runCount(c, 0, 15, '+');
     else if (text.includes('10,000+')) runCount(c, 0, 10000, '+', 1500);
-    else if (text.includes('5,000+')) runCount(c, 0, 5000, '+', 1500);
+    else if (text.includes('15,000+')) runCount(c, 0, 15000, '+', 1500);
+    else if (text.includes('1 Lakh+')) runLakhCount(c, 1500);
     else if (text.includes('99.2%')) runCount(c, 0, 99.2, '%', 1200, 1);
   });
 }
 
+function runLakhCount(el, duration = 1500) {
+  const hasCoralPlus = !!el.querySelector('.text-crimson-coral');
+  const startTime = performance.now();
+  function update(now) {
+    const elapsed = now - startTime;
+    const progress = Math.min(1, elapsed / duration);
+    if (progress < 1) {
+      const current = Math.floor(100000 * (1 - Math.pow(1 - progress, 3)));
+      el.textContent = current.toLocaleString('en-IN') + '+';
+      requestAnimationFrame(update);
+    } else if (hasCoralPlus) {
+      el.innerHTML = '1 Lakh<span class="text-crimson-coral">+</span>';
+    } else {
+      el.textContent = '1 Lakh+';
+    }
+  }
+  requestAnimationFrame(update);
+}
+
 function runCount(el, start, end, suffix, duration = 1200, decimals = 0) {
+  const hasCoralPlus = suffix === '+' && !!el.querySelector('.text-crimson-coral');
   const startTime = performance.now();
   function update(now) {
     const elapsed = now - startTime;
     const progress = Math.min(1, elapsed / duration);
     const current = start + (end - start) * (1 - Math.pow(1 - progress, 3));
-    el.textContent = (decimals ? current.toFixed(decimals) : Math.floor(current).toLocaleString()) + suffix;
+    const valStr = decimals ? current.toFixed(decimals) : Math.floor(current).toLocaleString();
+    if (hasCoralPlus) {
+      el.innerHTML = `${valStr}<span class="text-crimson-coral">+</span>`;
+    } else {
+      el.textContent = valStr + suffix;
+    }
     if (progress < 1) requestAnimationFrame(update);
   }
   requestAnimationFrame(update);
-}
-
-// -----------------------------------------------------------------------------
-// 16. AI VOICE AGENT INTELLIGENT CONCIERGE
-// -----------------------------------------------------------------------------
-const DENTAL_KNOWLEDGE = [
-  {
-    keywords: ['implant', 'missing tooth', 'titanium', 'artificial teeth'],
-    serviceKey: 'implants',
-    response: "At Sai Dento Care, Chief Implantologist Dr. M. Sai Kumar has over 15 years experience in 3D-guided flapless dental implants. We provide lifelong bone stability, zero-pain computerized placement, and natural biting strength. Would you like me to book your implant consultation?"
-  },
-  {
-    keywords: ['smile', 'designing', 'veneer', 'aesthetic', 'cosmetic', 'whitening', 'gap'],
-    serviceKey: 'smile',
-    response: "Our Smile Designing service uses Digital Smile Design (DSD) and ultra-thin handcrafted porcelain veneers. We customize tooth shape, shade, and symmetry to complement your facial contours in just 3 visits. Would you like to consult Dr. Sumanthi?"
-  },
-  {
-    keywords: ['full mouth', 'rehabilitation', 'all-on-4', 'all-on-6', 'denture', 'loose teeth'],
-    serviceKey: 'rehab',
-    response: "Full Mouth Rehabilitation restores patients suffering from severe bite collapse, worn dentition, or multiple missing teeth. Utilizing All-on-4 and All-on-6 fixed bridge technology, you receive fixed non-removable teeth within 72 hours with full chewing strength."
-  },
-  {
-    keywords: ['root canal', 'rct', 'pain', 'toothache', 'infection', 'laser'],
-    serviceKey: 'rct',
-    response: "Our Laser Route Canal Treatment is virtually painless and usually completed in a single 45-minute sitting! We utilize medical diode lasers to achieve 99.9% canal sterilization, eradicating deep bacteria while saving your natural tooth with zero discomfort."
-  },
-  {
-    keywords: ['pedodontic', 'child', 'kid', 'children', 'cavity', 'fluoride'],
-    serviceKey: 'pedodontics',
-    response: "Our Pedodontics department offers gentle, fear-free dental care tailored exclusively for children. We specialize in painless fillings, fluoride therapy, preventive sealants, and early orthodontic guidance in a friendly environment."
-  },
-  {
-    keywords: ['orthodontic', 'clip', 'brace', 'crooked', 'alignment', 'spacing'],
-    serviceKey: 'orthodontics',
-    response: "Our Orthodontics clips service features advanced self-ligating metal and tooth-colored aesthetic ceramic brackets. We guide crowded, irregular, or spaced teeth into healthy, symmetrical alignment for teens and adults."
-  },
-  {
-    keywords: ['doctor', 'sai kumar', 'sumanthi', 'specialist', 'surgeon', 'team'],
-    serviceKey: 'checkup',
-    response: "Sai Dento Care is led by Dr. M. Sai Kumar (BDS, ICCOI Fellow with 15+ years experience in Implantology & Oral Surgery) and Dr. Ch. Sumanthi (MDS in Conservative Dentistry & Endodontics with 12+ years expertise in Laser RCT & Smile Designing)."
-  },
-  {
-    keywords: ['timing', 'hours', 'address', 'location', 'where', 'open', 'contact'],
-    serviceKey: 'checkup',
-    response: "We are located at 25/178, Opposite Hotel Dwaraka in Sanjeevanagar, Nandyal. Our clinic hours are Monday through Saturday 9:00 AM to 9:00 PM, and Sunday from 9:00 AM to 2:00 PM. Call us directly at 078938 41094."
-  },
-  {
-    keywords: ['emergency', 'swelling', 'bleed', 'urgent', 'broken'],
-    serviceKey: 'emergency',
-    response: "For dental emergencies, acute pain, or trauma, our priority surgical care provides prompt relief. Please call our direct emergency helpline right away at 078938 41094 for immediate assistance."
-  }
-];
-
-if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
-  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  recognition = new SpeechRec();
-  recognition.continuous = false;
-  recognition.interimResults = false;
-  recognition.lang = 'en-US';
-
-  recognition.onresult = function(event) {
-    const transcript = event.results[0][0].transcript;
-    stopVoiceRecording();
-    handleVoiceQuery(transcript);
-  };
-  recognition.onerror = function(err) {
-    console.warn('Speech recognition error:', err);
-    stopVoiceRecording();
-  };
-  recognition.onend = function() {
-    stopVoiceRecording();
-  };
-}
-
-function openVoiceAgent() {
-  const modal = document.getElementById('ai-voice-modal');
-  if (modal) {
-    modal.style.display = 'flex';
-    modal.classList.remove('hidden');
-    document.body.classList.add('modal-open');
-  }
-}
-
-function closeVoiceAgent() {
-  const modal = document.getElementById('ai-voice-modal');
-  if (modal) {
-    modal.style.display = 'none';
-    modal.classList.add('hidden');
-    document.body.classList.remove('modal-open');
-    if (speechSynth) speechSynth.cancel();
-    stopVoiceRecording();
-  }
-}
-
-function toggleVoiceAudio() {
-  voiceAudioEnabled = !voiceAudioEnabled;
-  const icon = document.getElementById('sound-icon');
-  if (icon) {
-    icon.textContent = voiceAudioEnabled ? 'volume_up' : 'volume_off';
-  }
-  if (!voiceAudioEnabled && speechSynth) {
-    speechSynth.cancel();
-  }
-}
-
-function speakText(text) {
-  if (!voiceAudioEnabled || !('speechSynthesis' in window)) return;
-  speechSynth.cancel();
-
-  const clean = text.replace(/[*_#🦷✨🏛️⚡👶📐📅📍▶◀]/g, '').trim();
-  const utterance = new SpeechSynthesisUtterance(clean);
-  utterance.rate = 1.0;
-  utterance.pitch = 1.05;
-
-  const voices = speechSynth.getVoices();
-  const femaleVoice = voices.find(v => v.lang.startsWith('en') && (v.name.includes('Female') || v.name.includes('Samantha') || v.name.includes('Zira') || v.name.includes('Google UK English Female') || v.name.includes('Natural')));
-  if (femaleVoice) utterance.voice = femaleVoice;
-
-  const orb = document.getElementById('voice-orb');
-  const eqBars = document.getElementById('voice-eq-bars');
-  const statusText = document.getElementById('voice-status-text');
-
-  utterance.onstart = function() {
-    if (orb) orb.classList.add('voice-orb-active');
-    if (eqBars) eqBars.classList.remove('opacity-30');
-    if (statusText) statusText.textContent = "🔊 Sai AI is speaking...";
-  };
-  utterance.onend = function() {
-    if (statusText) statusText.textContent = "Ready for your next question!";
-  };
-  utterance.onerror = function() {
-    if (statusText) statusText.textContent = "Ready for your next question!";
-  };
-
-  speechSynth.speak(utterance);
-}
-
-function toggleVoiceRecording() {
-  if (isRecording) stopVoiceRecording();
-  else startVoiceRecording();
-}
-
-function startVoiceRecording() {
-  isRecording = true;
-  const statusText = document.getElementById('voice-status-text');
-  const substatus = document.getElementById('voice-substatus');
-  const micCenter = document.getElementById('mic-center-icon');
-  const micBottom = document.getElementById('mic-bottom-icon');
-  const recordBtn = document.getElementById('record-btn');
-
-  if (statusText) statusText.textContent = "🎙️ Listening to you now...";
-  if (substatus) substatus.textContent = "Speak clearly into your microphone...";
-  if (micCenter) micCenter.textContent = "graphic_eq";
-  if (micBottom) micBottom.textContent = "stop";
-  if (recordBtn) recordBtn.classList.add('animate-pulse', 'bg-red-600');
-
-  if (recognition) {
-    try { recognition.start(); } catch (e) { console.warn(e); }
-  } else {
-    setTimeout(() => {
-      if (isRecording) {
-        stopVoiceRecording();
-        handleVoiceQuery("Tell me about Dental Implants and Full Mouth Rehabilitation");
-      }
-    }, 3000);
-  }
-}
-
-function stopVoiceRecording() {
-  isRecording = false;
-  const statusText = document.getElementById('voice-status-text');
-  const substatus = document.getElementById('voice-substatus');
-  const micCenter = document.getElementById('mic-center-icon');
-  const micBottom = document.getElementById('mic-bottom-icon');
-  const recordBtn = document.getElementById('record-btn');
-
-  if (statusText) statusText.textContent = "Processing your query...";
-  if (substatus) substatus.textContent = "Sai AI is generating dental clinical advice...";
-  if (micCenter) micCenter.textContent = "mic";
-  if (micBottom) micBottom.textContent = "mic";
-  if (recordBtn) recordBtn.classList.remove('animate-pulse', 'bg-red-600');
-
-  if (recognition) {
-    try { recognition.stop(); } catch(e) {}
-  }
-}
-
-function handleVoiceFormSubmit(e) {
-  e.preventDefault();
-  const input = document.getElementById('voice-text-input');
-  if (input && input.value.trim()) {
-    const q = input.value.trim();
-    input.value = '';
-    handleVoiceQuery(q);
-  }
-}
-
-function triggerVoiceAgentWithQuery(query) {
-  openVoiceAgent();
-  setTimeout(() => {
-    handleVoiceQuery(query);
-  }, 400);
-}
-
-function getAiResponse(userQuery) {
-  const q = userQuery.toLowerCase();
-  for (const item of DENTAL_KNOWLEDGE) {
-    if (item.keywords.some(k => q.includes(k))) {
-      return item;
-    }
-  }
-  return {
-    serviceKey: 'checkup',
-    response: "At Sai Dento Care, our hospital specializes exclusively in Dental Implants, Smile Designing, Full Mouth Rehabilitation, Laser Route Canal Treatment, Pedodontics, and Orthodontics clips. Would you like me to book your comprehensive consultation with Dr. Sai Kumar or Dr. Sumanthi?"
-  };
-}
-
-function handleVoiceQuery(queryText) {
-  const transcriptBox = document.getElementById('voice-transcript');
-  if (!transcriptBox) return;
-
-  // Append User message
-  const userMsg = document.createElement('div');
-  userMsg.className = "flex items-start justify-end gap-2.5";
-  userMsg.innerHTML = `
-    <div class="bg-crimson-coral text-clinical-white rounded-2xl rounded-tr-sm p-3 text-body-sm max-w-[85%] shadow">
-      <p class="leading-relaxed">${queryText}</p>
-    </div>
-    <div class="w-8 h-8 rounded-lg bg-navy-soft flex items-center justify-center text-clinical-white shrink-0 mt-0.5">
-      <span class="material-symbols-outlined text-[18px]">person</span>
-    </div>
-  `;
-  transcriptBox.appendChild(userMsg);
-
-  const body = document.getElementById('voice-agent-body');
-  if (body) body.scrollTop = body.scrollHeight;
-
-  const data = getAiResponse(queryText);
-
-  setTimeout(() => {
-    const aiMsg = document.createElement('div');
-    aiMsg.className = "flex items-start gap-2.5 animate-fadeIn";
-    aiMsg.innerHTML = `
-      <div class="w-8 h-8 rounded-lg bg-card-blush flex items-center justify-center text-crimson-coral shrink-0 mt-0.5 shadow">
-        <span class="material-symbols-outlined text-[18px]">smart_toy</span>
-      </div>
-      <div class="bg-navy-soft/60 rounded-2xl rounded-tl-sm p-3 text-body-sm text-clinical-white flex-1 border border-navy-soft shadow">
-        <p class="leading-relaxed">${data.response}</p>
-        <div class="mt-2.5 pt-2 border-t border-navy-soft/60 flex flex-wrap items-center justify-between gap-2">
-          <button onclick="speakText('${data.response.replace(/'/g, "\\'")}')" class="text-crimson-coral hover:text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer">
-            <span class="material-symbols-outlined text-[14px]">volume_up</span> Play Voice
-          </button>
-          <button onclick="closeVoiceAgent(); selectServiceOption('${data.serviceKey}'); scrollToAppointment();" class="px-2.5 py-1 rounded-full bg-crimson-coral text-clinical-white text-[10px] font-bold uppercase tracking-wider hover:bg-crimson-hover transition-colors flex items-center gap-1 cursor-pointer">
-            <span class="material-symbols-outlined text-[12px]">calendar_month</span> Book Treatment
-          </button>
-        </div>
-      </div>
-    `;
-    transcriptBox.appendChild(aiMsg);
-    if (body) body.scrollTop = body.scrollHeight;
-    speakText(data.response);
-  }, 400);
 }
 
 // -----------------------------------------------------------------------------
@@ -4619,7 +4110,6 @@ function initSubtleEffects() {
 <li class="flex items-center gap-space-2xs hover:text-crimson-coral transition-colors"><span class="material-symbols-outlined text-crimson-coral text-[14px]">chevron_right</span><a href="#doctors-section">Our Doctors</a></li>
 <li class="flex items-center gap-space-2xs hover:text-crimson-coral transition-colors"><span class="material-symbols-outlined text-crimson-coral text-[14px]">chevron_right</span><a href="#gallery-section">Smile Transformations</a></li>
 <li class="flex items-center gap-space-2xs hover:text-crimson-coral transition-colors"><span class="material-symbols-outlined text-crimson-coral text-[14px]">chevron_right</span><a href="#appointment-box">Make Appointment</a></li>
-<li class="flex items-center gap-space-2xs hover:text-crimson-coral transition-colors"><span class="material-symbols-outlined text-crimson-coral text-[14px]">chevron_right</span><button onclick="openVoiceAgent()" class="text-left hover:underline">AI Voice Agent</button></li>
 </ul></div><div class="space-y-space-md"><h3 class="font-headline-sm text-headline-sm text-clinical-white border-b border-navy-soft pb-space-2xs">Our 6 Specialities</h3><ul class="space-y-space-xs text-body-sm font-body-sm text-border-subtle">
 <li class="flex items-center gap-space-2xs hover:text-crimson-coral transition-colors"><span class="material-symbols-outlined text-crimson-coral text-[14px]">check_circle</span><a href="#services-section" onclick="selectServiceOption('implants')">1. Dental Implants</a></li>
 <li class="flex items-center gap-space-2xs hover:text-crimson-coral transition-colors"><span class="material-symbols-outlined text-crimson-coral text-[14px]">check_circle</span><a href="#services-section" onclick="selectServiceOption('smile')">2. Smile Designing</a></li>
