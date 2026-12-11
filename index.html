@@ -493,7 +493,7 @@ header.sdc-scrolled {
 <p class="font-headline-md text-headline-md text-clinical-white font-extrabold leading-tight">Learn More About Our Success Stories</p>
 </div>
 <div class="flex flex-col items-center sm:items-start p-space-sm rounded-xl bg-navy-soft/40 backdrop-blur-sm">
-<span class="font-stat-number text-stat-number text-clinical-white font-extrabold">15,000<span class="text-crimson-coral">+</span></span>
+<span class="font-stat-number text-stat-number text-clinical-white font-extrabold whitespace-nowrap">1 Lakh<span class="text-crimson-coral">+</span></span>
 <span class="font-stat-label text-stat-label text-border-subtle uppercase tracking-wider">Happy Treated Patients</span>
 </div>
 <div class="flex flex-col items-center sm:items-start p-space-sm rounded-xl bg-navy-soft/40 backdrop-blur-sm">
@@ -3883,7 +3883,6 @@ function animateNumbers() {
     const text = c.textContent.trim();
     if (text.includes('15+')) runCount(c, 0, 15, '+');
     else if (text.includes('10,000+')) runCount(c, 0, 10000, '+', 1500);
-    else if (text.includes('15,000+')) runCount(c, 0, 15000, '+', 1500);
     else if (text.includes('1 Lakh+')) runLakhCount(c, 1500);
     else if (text.includes('99.2%')) runCount(c, 0, 99.2, '%', 1200, 1);
   });
