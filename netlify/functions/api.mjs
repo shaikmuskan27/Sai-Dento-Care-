@@ -1,6 +1,49 @@
 import crypto from 'crypto';
 import { neon } from '@neondatabase/serverless';
 
+const BOOKING_NOTIFY_EMAIL = (process.env.BOOKING_NOTIFY_EMAIL || 'wdym4787@gmail.com').trim();
+
+function stripHeaderCrlf(value) {
+  return String(value ?? '').replace(/[\r\n]+/g, ' ').trim();
+}
+
+async function notifyAppointmentEmail(appt) {
+  const resendKey = (
+    process.env.RESEND_API_KEY ||
+    process.env.RESEND_API ||
+    process.env.RESEND_KEY ||
+    ''
+  ).trim();
+  if (!resendKey) return;
+  try {
+    const fromAddr = (process.env.RESEND_FROM || 'Sai Dento Care <onboarding@resend.dev>').trim();
+    const subject = `New Appointment [${stripHeaderCrlf(appt.token)}] - ${stripHeaderCrlf(appt.patient_name)} (${stripHeaderCrlf(appt.appointment_date)})`;
+    const text = [
+      'NEW APPOINTMENT BOOKING - SAI DENTO CARE',
+      `Token: ${appt.token}`,
+      `Patient Name: ${appt.patient_name}`,
+      `Age: ${appt.age ?? 'Not provided'}`,
+      `Phone: ${appt.phone}`,
+      `Preferred Date: ${appt.appointment_date}`,
+      `Time Slot: ${appt.time_slot}`,
+      `Doctor: ${appt.doctor}`,
+      `Treatment: ${appt.treatment}`,
+      `Clinic Branch: ${appt.location || 'Nandyal - Sanjeevanagar'}`,
+      appt.notes ? `Notes: ${appt.notes}` : null,
+    ].filter(Boolean).join('\n');
+    await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${resendKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ from: fromAddr, to: [BOOKING_NOTIFY_EMAIL], subject, text }),
+    });
+  } catch (err) {
+    console.warn('[Email Notice]', err.message);
+  }
+}
+
 function isPlaceholderDbUrl(url) {
   if (!url) return true;
   try {
@@ -47,23 +90,66 @@ function todayIsoDate() {
   return istDate.toISOString().slice(0, 10);
 }
 
-const publicHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+function isAllowedCorsOrigin(origin) {
+  if (!origin) return false;
+  const extra = (process.env.ALLOWED_ORIGIN || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (extra.includes(origin)) return true;
+  return (
+    origin === 'https://saidentocare.in' ||
+    origin === 'https://www.saidentocare.in' ||
+    /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin)
+  );
+}
+
+const baseSecurityHeaders = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
   'Content-Type': 'application/json',
 };
 
-const adminHeaders = {
-  'Cache-Control': 'no-store',
-  'Content-Type': 'application/json',
-};
+function buildHeaders(req, isAdmin = false) {
+  if (isAdmin) {
+    return {
+      ...baseSecurityHeaders,
+      'Cache-Control': 'no-store',
+    };
+  }
+  const origin = req?.headers?.get?.('origin') || '';
+  if (origin && isAllowedCorsOrigin(origin)) {
+    return {
+      ...baseSecurityHeaders,
+      'Access-Control-Allow-Origin': origin,
+      Vary: 'Origin',
+      'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    };
+  }
+  return baseSecurityHeaders;
+}
 
-function jsonRes(body, status = 200, isAdmin = false) {
+function jsonRes(body, status = 200, isAdmin = false, req = null) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: isAdmin ? adminHeaders : publicHeaders,
+    headers: buildHeaders(req, isAdmin),
   });
+}
+
+function constantTimeTextMatch(a, b) {
+  const s1 = String(a || '');
+  const s2 = String(b || '');
+  if (!s1 || s1.length !== s2.length) return false;
+  return crypto.timingSafeEqual(Buffer.from(s1, 'utf8'), Buffer.from(s2, 'utf8'));
+}
+
+function constantTimePhoneMatch(a, b) {
+  const p1 = normalizePhone(a);
+  const p2 = normalizePhone(b);
+  if (p1.length !== 10 || p2.length !== 10) return false;
+  return crypto.timingSafeEqual(Buffer.from(p1, 'utf8'), Buffer.from(p2, 'utf8'));
 }
 
 async function ensureTables(sql) {
@@ -350,9 +436,10 @@ export default async (req) => {
   const pathname = url.pathname.replace(/\/+$/, '') || '/';
   const method = req.method.toUpperCase();
   const isAdminRoute = pathname.startsWith('/api/admin');
+  const reply = (body, status = 200, adminFlag = isAdminRoute) => jsonRes(body, status, adminFlag, req);
 
   if (!isAdminRoute && method === 'OPTIONS') {
-    return new Response(null, { status: 204, headers: publicHeaders });
+    return new Response(null, { status: 204, headers: buildHeaders(req, false) });
   }
 
   const dbUrl = sanitizeDbUrl(getDatabaseUrl());
@@ -365,63 +452,128 @@ export default async (req) => {
         const [row] = await sql`SELECT 1 as connected;`;
         if (row && (row.connected === 1 || row.connected === '1')) dbStatus = 'connected';
       } catch (e) {
-        dbStatus = `error: ${e.message}`;
+        console.warn('[Health Notice] DB check failed:', e.message);
+        dbStatus = 'unavailable';
       }
     }
-    return jsonRes({
+    const emailConfigured = Boolean(
+      (process.env.RESEND_API_KEY || process.env.RESEND_API || process.env.RESEND_KEY || '').trim()
+    );
+    return reply({
       status: dbStatus === 'connected' ? 'healthy' : 'degraded',
-      service: 'Sai Dento Care Clinic Netlify Serverless API',
+      service: 'Sai Dento Care Clinic Serverless API',
       database: dbStatus,
+      email_configured: emailConfigured,
       timestamp: new Date().toISOString(),
-    });
+    }, 200, false);
   }
 
   if (!dbUrl) {
-    return jsonRes({ detail: 'DATABASE_URL environment variable is not configured.' }, 500, isAdminRoute);
+    return reply({ detail: 'Clinic database is not configured.' }, 500);
   }
 
   const sql = neon(dbUrl);
   try {
     await ensureTables(sql);
   } catch (err) {
-    return jsonRes({ detail: `Database initialization error: ${err.message}` }, 500, isAdminRoute);
+    console.error('[DB Init Error]', err.message);
+    return reply({ detail: 'Database initialization failed.' }, 500);
   }
 
-  // Public Appointment Cancel
+  // Appointment Cancel (admin auth or token + matching phone verification)
   const cancelMatch = pathname.match(/^\/api\/appointments\/([^/]+)\/cancel$/) ||
     (method === 'DELETE' && pathname.match(/^\/api\/appointments\/([^/]+)$/));
   if (cancelMatch) {
     const idOrToken = decodeURIComponent(cancelMatch[1]).trim();
+    if (!idOrToken || idOrToken.length > 64) {
+      return reply({ detail: 'Valid appointment token is required.' }, 400, false);
+    }
+
+    const state = await getAdminAuthState(sql);
+    const bearer = extractBearerToken(req);
+    const isAdmin = Boolean(bearer && verifyBearerToken(bearer, state.sessionSecret));
+
     if (/^\d+$/.test(idOrToken)) {
+      if (!isAdmin) {
+        return reply({ detail: 'Admin authentication required to cancel by numeric ID.' }, 403, false);
+      }
       const apptId = parseInt(idOrToken, 10);
+      const existing = await sql`SELECT id FROM appointments WHERE id = ${apptId} LIMIT 1;`;
+      if (!existing.length) return reply({ detail: 'Appointment not found.' }, 404, false);
       await sql`UPDATE appointments SET status = 'cancelled' WHERE id = ${apptId};`;
       await sql`UPDATE visits SET status = 'cancelled', updated_at = CURRENT_TIMESTAMP WHERE appointment_id = ${apptId};`;
-    } else {
-      await sql`UPDATE appointments SET status = 'cancelled' WHERE token = ${idOrToken};`;
-      await sql`UPDATE visits SET status = 'cancelled', updated_at = CURRENT_TIMESTAMP WHERE token = ${idOrToken};`;
+      return reply({ status: 'success', message: 'Appointment cancelled successfully' }, 200, false);
     }
-    return jsonRes({ status: 'success', message: 'Appointment cancelled successfully' });
+
+    let providedPhone = url.searchParams.get('phone') || '';
+    if (!providedPhone && method === 'POST') {
+      try {
+        const body = await req.json();
+        providedPhone = String(body?.phone || '').trim();
+      } catch {}
+    }
+
+    if (!isAdmin && normalizePhone(providedPhone).length !== 10) {
+      return reply({ detail: 'Phone number verification is required to cancel an appointment.' }, 401, false);
+    }
+
+    const rows = await sql`SELECT id, phone FROM appointments WHERE token = ${idOrToken} LIMIT 1;`;
+    if (!rows.length) {
+      return reply({ detail: 'Appointment not found.' }, 404, false);
+    }
+    if (!isAdmin && !constantTimePhoneMatch(rows[0].phone, providedPhone)) {
+      return reply({ detail: 'Phone number does not match this booking.' }, 403, false);
+    }
+
+    await sql`UPDATE appointments SET status = 'cancelled' WHERE token = ${idOrToken};`;
+    await sql`UPDATE visits SET status = 'cancelled', updated_at = CURRENT_TIMESTAMP WHERE token = ${idOrToken};`;
+    return reply({ status: 'success', message: 'Appointment cancelled successfully' }, 200, false);
   }
 
   // Public Appointment Create / Auth-guarded List
   if (pathname === '/api/appointments' || pathname === '/appointments') {
     if (method === 'POST') {
       const body = await req.json();
-      const token = (body.token && String(body.token).trim()) || `SDC-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+      const token = `SDC-${new Date().getFullYear()}-${crypto.randomBytes(6).toString('hex').toUpperCase()}`;
       const patientName = String(body.patient_name || '').trim();
       const phone = String(body.phone || '').trim();
+      const normPhone = normalizePhone(phone);
       const dateVal = String(body.appointment_date || '').trim();
       const timeVal = String(body.time_slot || '').trim();
-      if (!patientName || !phone || !dateVal || !timeVal) {
-        return jsonRes({ detail: 'patient_name, phone, appointment_date, and time_slot are required.' }, 422);
+
+      if (patientName.length < 2 || patientName.length > 150) {
+        return reply({ detail: 'Patient name must be between 2 and 150 characters.' }, 422, false);
       }
-      const age = body.age ? parseInt(body.age, 10) : null;
-      const email = body.email ? String(body.email).trim() : null;
-      const doctorVal = String(body.doctor || 'Assigned Senior Dental Specialist').trim();
-      const treatmentVal = String(body.treatment || 'Comprehensive Consultation & Checkup').trim();
-      const locationVal = String(body.location || 'Nandyal - Sanjeevanagar (Opp Hotel Dwaraka)').trim();
-      const notesVal = String(body.notes || '').trim();
-      const sourceVal = String(body.source || 'website').trim();
+      if (!phone || phone.length > 25 || normPhone.length !== 10) {
+        return reply({ detail: 'Please provide a valid 10-digit mobile number.' }, 422, false);
+      }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateVal)) {
+        return reply({ detail: 'Preferred appointment_date must be in YYYY-MM-DD format.' }, 422, false);
+      }
+      if (timeVal.length < 3 || timeVal.length > 100) {
+        return reply({ detail: 'Please select a valid appointment time slot.' }, 422, false);
+      }
+
+      let age = null;
+      if (body.age !== undefined && body.age !== null && String(body.age).trim() !== '') {
+        const parsedAge = Number(body.age);
+        if (!Number.isInteger(parsedAge) || parsedAge < 1 || parsedAge > 120) {
+          return reply({ detail: 'Patient age must be a whole number between 1 and 120.' }, 422, false);
+        }
+        age = parsedAge;
+      }
+
+      const rawEmail = body.email ? String(body.email).trim() : '';
+      if (rawEmail && (rawEmail.length > 150 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawEmail))) {
+        return reply({ detail: 'Please provide a valid email address.' }, 422, false);
+      }
+      const email = rawEmail || null;
+
+      const doctorVal = String(body.doctor || 'Assigned Senior Dental Specialist').trim().slice(0, 150);
+      const treatmentVal = String(body.treatment || 'Comprehensive Consultation & Checkup').trim().slice(0, 150);
+      const locationVal = String(body.location || 'Nandyal - Sanjeevanagar (Opp Hotel Dwaraka)').trim().slice(0, 200);
+      const notesVal = String(body.notes || '').trim().slice(0, 1000);
+      const sourceVal = 'website';
 
       const [created] = await sql`
         INSERT INTO appointments (
@@ -438,22 +590,34 @@ export default async (req) => {
           ${created.token}, ${patient.id}, ${created.id}, ${sourceVal}, ${patientName}, ${age}, ${phone}, ${dateVal}, ${timeVal}, ${doctorVal}, ${treatmentVal}, ${notesVal}, 'confirmed'
         ) ON CONFLICT (token) DO NOTHING;
       `;
-      return jsonRes({ ...created, created_at: created.created_at ? new Date(created.created_at).toISOString() : null }, 201);
+      const out = { ...created, created_at: created.created_at ? new Date(created.created_at).toISOString() : null };
+      await notifyAppointmentEmail(out);
+      return reply(out, 201, false);
     }
 
     if (method === 'GET') {
-      const tokenParam = url.searchParams.get('token');
-      if (!tokenParam) {
-        const state = await getAdminAuthState(sql);
-        const bearer = extractBearerToken(req);
-        if (!bearer || !verifyBearerToken(bearer, state.sessionSecret)) {
-          return jsonRes({ detail: 'Admin authentication required.' }, 401);
+      const tokenParam = (url.searchParams.get('token') || '').trim();
+      const phoneParam = (url.searchParams.get('phone') || '').trim();
+      const state = await getAdminAuthState(sql);
+      const bearer = extractBearerToken(req);
+      const isAdmin = Boolean(bearer && verifyBearerToken(bearer, state.sessionSecret));
+
+      if (!isAdmin) {
+        if (!tokenParam || normalizePhone(phoneParam).length !== 10) {
+          return reply({ detail: 'Admin authentication or booking token + 10-digit phone verification is required.' }, 401, false);
         }
+        let rows = await sql`SELECT * FROM appointments WHERE token = ${tokenParam} ORDER BY id DESC LIMIT 50;`;
+        if (rows.length > 0 && !rows.some((r) => constantTimePhoneMatch(r.phone, phoneParam))) {
+          return reply({ detail: 'Phone number does not match this booking.' }, 403, false);
+        }
+        rows = rows.filter((r) => constantTimePhoneMatch(r.phone, phoneParam));
+        return reply(rows.map((r) => ({ ...r, created_at: r.created_at ? new Date(r.created_at).toISOString() : null })), 200, false);
       }
+
       const rows = tokenParam
-        ? await sql`SELECT * FROM appointments WHERE token = ${tokenParam.trim()} ORDER BY id DESC LIMIT 50;`
+        ? await sql`SELECT * FROM appointments WHERE token = ${tokenParam} ORDER BY id DESC LIMIT 50;`
         : await sql`SELECT * FROM appointments ORDER BY id DESC LIMIT 50;`;
-      return jsonRes(rows.map((r) => ({ ...r, created_at: r.created_at ? new Date(r.created_at).toISOString() : null })));
+      return reply(rows.map((r) => ({ ...r, created_at: r.created_at ? new Date(r.created_at).toISOString() : null })), 200, false);
     }
   }
 
@@ -465,18 +629,26 @@ export default async (req) => {
       configured: state.configured,
       source: state.source,
       authenticated: Boolean(token && verifyBearerToken(token, state.sessionSecret)),
-    }, 200, true);
+    }, 200, true, req);
   }
 
   if (pathname === '/api/admin/auth/setup' && method === 'POST') {
     const body = await req.json();
+    const requiredSetupSecret = (process.env.ADMIN_SETUP_SECRET || '').trim();
+    if (requiredSetupSecret) {
+      const suppliedSecret = String(req.headers.get('x-setup-secret') || body?.setup_secret || '').trim();
+      if (!constantTimeTextMatch(suppliedSecret, requiredSetupSecret)) {
+        return jsonRes({ detail: 'Valid setup authorization secret is required.' }, 403, true, req);
+      }
+    }
+
     const passcode = String(body?.passcode || '').trim();
     if (passcode.length < 6 || passcode.length > 128) {
-      return jsonRes({ detail: 'Passcode must be between 6 and 128 characters.' }, 422, true);
+      return jsonRes({ detail: 'Passcode must be between 6 and 128 characters.' }, 422, true, req);
     }
     const state = await getAdminAuthState(sql);
     if (state.configured) {
-      return jsonRes({ detail: 'Staff passcode is already configured. Please sign in.' }, 409, true);
+      return jsonRes({ detail: 'Staff passcode is already configured. Please sign in.' }, 409, true, req);
     }
     const passwordHash = hashPasscodeScrypt(passcode);
     await sql`
@@ -484,19 +656,23 @@ export default async (req) => {
       VALUES (1, ${passwordHash}, ${state.sessionSecret})
       ON CONFLICT (id) DO UPDATE SET password_hash = CASE WHEN admin_config.password_hash IS NULL THEN EXCLUDED.password_hash ELSE admin_config.password_hash END;
     `;
-    return jsonRes({ token: signBearerToken(state.sessionSecret), expiresIn: 43200, source: 'claimed' }, 201, true);
+    const check = await sql`SELECT password_hash FROM admin_config WHERE id = 1;`;
+    if (!check[0] || check[0].password_hash !== passwordHash) {
+      return jsonRes({ detail: 'Staff passcode was already claimed.' }, 409, true, req);
+    }
+    return jsonRes({ token: signBearerToken(state.sessionSecret), expiresIn: 43200, source: 'claimed' }, 201, true, req);
   }
 
   if (pathname === '/api/admin/auth/login' && method === 'POST') {
     const body = await req.json();
     const passcode = String(body?.passcode || '').trim();
     const state = await getAdminAuthState(sql);
-    if (!state.configured) return jsonRes({ detail: 'Staff passcode is not set up yet.' }, 400, true);
+    if (!state.configured) return jsonRes({ detail: 'Staff passcode is not set up yet.' }, 400, true, req);
     const valid = state.source === 'env'
       ? verifyEnvPasscode(passcode, getEnvAdminPasscode())
       : verifyPasscodeScrypt(passcode, state.passwordHash);
-    if (!valid) return jsonRes({ detail: 'Incorrect passcode. Please try again.' }, 401, true);
-    return jsonRes({ token: signBearerToken(state.sessionSecret), expiresIn: 43200, source: state.source }, 200, true);
+    if (!valid) return jsonRes({ detail: 'Incorrect passcode. Please try again.' }, 401, true, req);
+    return jsonRes({ token: signBearerToken(state.sessionSecret), expiresIn: 43200, source: state.source }, 200, true, req);
   }
 
   // Protected Admin Routes

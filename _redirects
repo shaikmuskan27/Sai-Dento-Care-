@@ -1,6 +1,18 @@
 # Block Netlify HUD & badge injection script
 /.netlify/scripts/hud*  /404  404!
 
+# Block internal project files & legacy prototype
+/code.html                 /404  404!
+/*.md                      /404  404!
+/package.json              /404  404!
+/bun.lock                  /404  404!
+/requirements.txt          /404  404!
+/Dockerfile                /404  404!
+/server.js                 /404  404!
+/vercel.json               /404  404!
+/netlify.toml              /404  404!
+/.env*                     /404  404!
+
 # Netlify native serverless function routing for API
 /api/*  /.netlify/functions/api  200
 

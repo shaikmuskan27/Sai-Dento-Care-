@@ -1,18 +1,23 @@
 import os
 import re
+import html
 import json
 import hmac
+import ssl
 import time
 import base64
 import random
 import hashlib
 import secrets
+import smtplib
+import urllib.request
+from email.message import EmailMessage
 from contextlib import asynccontextmanager
 from typing import Optional, List
 from datetime import datetime, timedelta, timezone
 
 import asyncpg
-from fastapi import FastAPI, APIRouter, Depends, HTTPException, Query, Request, status
+from fastapi import FastAPI, APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request, status
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -84,6 +89,142 @@ def today_ist_iso() -> str:
     return datetime.now(IST_TZ).strftime("%Y-%m-%d")
 
 
+BOOKING_NOTIFY_EMAIL = (os.getenv("BOOKING_NOTIFY_EMAIL") or "wdym4787@gmail.com").strip()
+
+
+def _strip_header_crlf(val: Optional[str]) -> str:
+    return re.sub(r"[\r\n]+", " ", str(val or "")).strip()
+
+
+def send_appointment_notification_email(appt: dict) -> None:
+    try:
+        notify_to = (os.getenv("BOOKING_NOTIFY_EMAIL") or BOOKING_NOTIFY_EMAIL or "wdym4787@gmail.com").strip()
+        ist_time = datetime.now(IST_TZ).strftime("%d %b %Y, %I:%M %p IST")
+        token = str(appt.get("token") or "")
+        patient_name = str(appt.get("patient_name") or "")
+        age = appt.get("age")
+        age_str = str(age) if age is not None else "Not provided"
+        phone = str(appt.get("phone") or "")
+        appt_date = str(appt.get("appointment_date") or "")
+        time_slot = str(appt.get("time_slot") or "")
+        doctor = str(appt.get("doctor") or "Assigned Senior Dental Specialist")
+        treatment = str(appt.get("treatment") or "Comprehensive Consultation & Checkup")
+        location = str(appt.get("location") or "Nandyal - Sanjeevanagar (Opp Hotel Dwaraka)")
+        notes = str(appt.get("notes") or "").strip()
+
+        subject = f"New Appointment [{_strip_header_crlf(token)}] - {_strip_header_crlf(patient_name)} ({_strip_header_crlf(appt_date)})"
+        text_lines = [
+            "NEW APPOINTMENT BOOKING - SAI DENTO CARE",
+            f"Token: {token}",
+            f"Patient Name: {patient_name}",
+            f"Age: {age_str}",
+            f"Phone: {phone}",
+            f"Preferred Date: {appt_date}",
+            f"Time Slot: {time_slot}",
+            f"Doctor: {doctor}",
+            f"Treatment: {treatment}",
+            f"Clinic Branch: {location}",
+            f"Notes: {notes}" if notes else None,
+            f"Received: {ist_time}",
+        ]
+        text_body = "\n".join(line for line in text_lines if line)
+
+        notes_row = (
+            f'<tr><td style="padding:8px 0;color:#64748B;">Notes</td><td style="padding:8px 0;">{html.escape(notes)}</td></tr>'
+            if notes else ""
+        )
+        html_body = f"""
+        <div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;margin:0 auto;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
+          <div style="background:#0B1C38;color:#ffffff;padding:20px 24px;">
+            <p style="margin:0;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#FF3366;font-weight:700;">Sai Dento Care Clinic</p>
+            <h2 style="margin:6px 0 0;font-size:20px;">New Appointment Booked</h2>
+          </div>
+          <div style="padding:24px;background:#ffffff;color:#0F172A;">
+            <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:12px 16px;margin-bottom:18px;">
+              <span style="font-size:11px;text-transform:uppercase;color:#64748B;font-weight:700;">Booking Token</span><br/>
+              <strong style="font-size:18px;color:#0B1C38;">{html.escape(token)}</strong>
+            </div>
+            <table style="width:100%;border-collapse:collapse;font-size:14px;">
+              <tr><td style="padding:8px 0;color:#64748B;width:140px;">Patient Name</td><td style="padding:8px 0;font-weight:700;">{html.escape(patient_name)}</td></tr>
+              <tr><td style="padding:8px 0;color:#64748B;">Age</td><td style="padding:8px 0;font-weight:600;">{html.escape(age_str)}</td></tr>
+              <tr><td style="padding:8px 0;color:#64748B;">Phone Number</td><td style="padding:8px 0;font-weight:700;"><a href="tel:{html.escape(phone)}" style="color:#FF3366;text-decoration:none;">{html.escape(phone)}</a></td></tr>
+              <tr><td style="padding:8px 0;color:#64748B;">Preferred Date</td><td style="padding:8px 0;font-weight:700;">{html.escape(appt_date)}</td></tr>
+              <tr><td style="padding:8px 0;color:#64748B;">Time Slot</td><td style="padding:8px 0;font-weight:600;">{html.escape(time_slot)}</td></tr>
+              <tr><td style="padding:8px 0;color:#64748B;">Doctor</td><td style="padding:8px 0;">{html.escape(doctor)}</td></tr>
+              <tr><td style="padding:8px 0;color:#64748B;">Treatment</td><td style="padding:8px 0;">{html.escape(treatment)}</td></tr>
+              <tr><td style="padding:8px 0;color:#64748B;">Clinic Branch</td><td style="padding:8px 0;">{html.escape(location)}</td></tr>
+              {notes_row}
+              <tr><td style="padding:8px 0;color:#64748B;">Received (IST)</td><td style="padding:8px 0;color:#475569;">{html.escape(ist_time)}</td></tr>
+            </table>
+          </div>
+        </div>
+        """
+
+        resend_key = (os.getenv("RESEND_API_KEY") or os.getenv("RESEND_API") or os.getenv("RESEND_KEY") or "").strip()
+        if resend_key:
+            from_addr = (os.getenv("RESEND_FROM") or "Sai Dento Care <onboarding@resend.dev>").strip()
+            req_data = json.dumps({
+                "from": from_addr,
+                "to": [notify_to],
+                "subject": subject,
+                "text": text_body,
+                "html": html_body,
+            }).encode("utf-8")
+            req = urllib.request.Request(
+                "https://api.resend.com/emails",
+                data=req_data,
+                headers={
+                    "Authorization": f"Bearer {resend_key}",
+                    "Content-Type": "application/json",
+                },
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                resp.read()
+            return
+
+        smtp_pass = re.sub(r"\s+", "", (os.getenv("GMAIL_APP_PASSWORD") or os.getenv("SMTP_PASS") or "").strip())
+        if smtp_pass:
+            smtp_user = (os.getenv("SMTP_USER") or os.getenv("GMAIL_USER") or notify_to).strip()
+            smtp_host = (os.getenv("SMTP_HOST") or "smtp.gmail.com").strip()
+            smtp_port = int((os.getenv("SMTP_PORT") or "465").strip())
+            msg = EmailMessage()
+            msg["Subject"] = subject
+            msg["From"] = f"Sai Dento Care Appointments <{smtp_user}>"
+            msg["To"] = notify_to
+            msg.set_content(text_body)
+            msg.add_alternative(html_body, subtype="html")
+            if smtp_port == 465:
+                with smtplib.SMTP_SSL(smtp_host, smtp_port, timeout=6, context=ssl.create_default_context()) as server:
+                    server.login(smtp_user, smtp_pass)
+                    server.send_message(msg)
+            else:
+                with smtplib.SMTP(smtp_host, smtp_port, timeout=6) as server:
+                    server.starttls(context=ssl.create_default_context())
+                    server.login(smtp_user, smtp_pass)
+                    server.send_message(msg)
+            return
+
+        webhook_url = (os.getenv("BOOKING_WEBHOOK_URL") or "").strip()
+        if webhook_url:
+            req_data = json.dumps({
+                "notifyEmail": notify_to,
+                "subject": subject,
+                "text": text_body,
+                "appointment": appt,
+            }).encode("utf-8")
+            req = urllib.request.Request(
+                webhook_url,
+                data=req_data,
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=4) as resp:
+                resp.read()
+    except Exception as mail_err:
+        print(f"[Email Notice] Appointment email failed: {mail_err}")
+
+
 async def get_db_connection():
     current_url = sanitize_db_url(
         os.getenv("DATABASE_URL") or
@@ -94,15 +235,16 @@ async def get_db_connection():
     )
     if not current_url:
         raise HTTPException(
-            status_code=500,
-            detail="DATABASE_URL environment variable is not configured. Please set a valid Neon PostgreSQL URL."
+            status_code=503,
+            detail="Clinic database is not configured."
         )
     try:
         return await asyncpg.connect(current_url)
     except Exception as e:
+        print(f"[DB Connection Error] {e}")
         raise HTTPException(
-            status_code=500,
-            detail=f"Unable to connect to clinic database: {str(e)}"
+            status_code=503,
+            detail="Unable to connect to clinic database. Please try again."
         )
 
 
@@ -214,37 +356,101 @@ async def lifespan(app: FastAPI):
     yield
 
 
+_enable_api_docs = os.getenv("ENABLE_API_DOCS", "").strip().lower() == "true"
+
 app = FastAPI(
     title="Sai Dento Care Clinic API",
     description="Backend API for Sai Dento Care Clinic Website, Reception Register, Billing & Analytics",
     version="2.0.0",
-    lifespan=lifespan
+    lifespan=lifespan,
+    docs_url="/docs" if _enable_api_docs else None,
+    redoc_url="/redoc" if _enable_api_docs else None,
+    openapi_url="/openapi.json" if _enable_api_docs else None,
 )
+
+
+_RATE_LIMIT_STORE: dict[str, tuple[int, float]] = {}
+
+
+def _is_allowed_cors_origin(origin: Optional[str]) -> bool:
+    if not origin:
+        return False
+    extra = [s.strip() for s in (os.getenv("ALLOWED_ORIGIN") or "").split(",") if s.strip()]
+    if origin in extra:
+        return True
+    if origin in ("https://saidentocare.in", "https://www.saidentocare.in"):
+        return True
+    return bool(re.match(r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$", origin, re.IGNORECASE))
+
+
+def _get_client_ip(request: Request) -> str:
+    xff = (request.headers.get("x-forwarded-for") or "").split(",")[0].strip()
+    if xff:
+        return xff
+    return request.client.host if request.client else "unknown"
+
+
+def _enforce_rate_limit(request: Request, prefix: str, max_requests: int, window_sec: int, message: str) -> None:
+    now = time.time()
+    if len(_RATE_LIMIT_STORE) > 2000:
+        expired = [k for k, (_, reset_at) in _RATE_LIMIT_STORE.items() if reset_at <= now]
+        for k in expired:
+            _RATE_LIMIT_STORE.pop(k, None)
+    key = f"{prefix}:{_get_client_ip(request)}"
+    count, reset_at = _RATE_LIMIT_STORE.get(key, (0, now + window_sec))
+    if reset_at <= now:
+        _RATE_LIMIT_STORE[key] = (1, now + window_sec)
+        return
+    count += 1
+    _RATE_LIMIT_STORE[key] = (count, reset_at)
+    if count > max_requests:
+        raise HTTPException(status_code=429, detail=message)
+
+
+def _constant_time_phone_match(a: Optional[str], b: Optional[str]) -> bool:
+    p1 = normalize_phone(a)
+    p2 = normalize_phone(b)
+    if len(p1) != 10 or len(p2) != 10:
+        return False
+    return hmac.compare_digest(p1.encode("utf-8"), p2.encode("utf-8"))
 
 
 @app.exception_handler(Exception)
 async def global_json_exception_handler(request: Request, exc: Exception):
+    print(f"[Unhandled Error] {request.method} {request.url.path}: {exc}")
     return JSONResponse(
         status_code=500,
-        content={"detail": f"Clinic server error: {str(exc)}"}
+        content={"detail": "Clinic server error. Please try again."}
     )
 
 
 @app.middleware("http")
 async def scoped_cors_and_cache(request: Request, call_next):
     is_admin = request.url.path.startswith("/api/admin") or request.url.path.startswith("/admin/auth")
+    origin = request.headers.get("origin")
+    origin_allowed = _is_allowed_cors_origin(origin)
+
     if not is_admin and request.method == "OPTIONS":
         resp = Response(status_code=204)
-        resp.headers["Access-Control-Allow-Origin"] = "*"
-        resp.headers["Access-Control-Allow-Methods"] = "GET, POST, DELETE, OPTIONS"
-        resp.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
+        if origin_allowed and origin:
+            resp.headers["Access-Control-Allow-Origin"] = origin
+            resp.headers["Vary"] = "Origin"
+            resp.headers["Access-Control-Allow-Methods"] = "GET, POST, DELETE, OPTIONS"
+            resp.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
+        resp.headers["X-Content-Type-Options"] = "nosniff"
+        resp.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        resp.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
         return resp
 
     response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
     if is_admin:
         response.headers["Cache-Control"] = "no-store"
-    else:
-        response.headers["Access-Control-Allow-Origin"] = "*"
+    elif origin_allowed and origin:
+        response.headers["Access-Control-Allow-Origin"] = origin
+        response.headers["Vary"] = "Origin"
         response.headers["Access-Control-Allow-Methods"] = "GET, POST, DELETE, OPTIONS"
         response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
     return response
@@ -490,14 +696,14 @@ class AppointmentCreate(BaseModel):
     patient_name: str = Field(..., min_length=2, max_length=150)
     age: Optional[int] = Field(None, ge=1, le=120)
     phone: str = Field(..., min_length=10, max_length=25)
-    email: Optional[str] = None
-    appointment_date: str = Field(..., min_length=4)
-    time_slot: str = Field(..., min_length=3)
-    doctor: Optional[str] = "Assigned Senior Dental Specialist"
-    treatment: Optional[str] = "Comprehensive Consultation & Checkup"
-    location: Optional[str] = "Nandyal - Sanjeevanagar (Opp Hotel Dwaraka)"
-    notes: Optional[str] = ""
-    source: Optional[str] = "website"
+    email: Optional[str] = Field(None, max_length=150)
+    appointment_date: str = Field(..., min_length=10, max_length=20)
+    time_slot: str = Field(..., min_length=3, max_length=100)
+    doctor: Optional[str] = Field("Assigned Senior Dental Specialist", max_length=150)
+    treatment: Optional[str] = Field("Comprehensive Consultation & Checkup", max_length=150)
+    location: Optional[str] = Field("Nandyal - Sanjeevanagar (Opp Hotel Dwaraka)", max_length=200)
+    notes: Optional[str] = Field("", max_length=1000)
+    source: Optional[str] = Field("website", max_length=50)
 
 
 class AppointmentResponse(BaseModel):
@@ -587,7 +793,13 @@ router = APIRouter()
 @router.get("/health")
 async def health_check():
     db_status = "not configured"
-    active_url = os.getenv("DATABASE_URL") or os.getenv("POSTGRES_URL") or RAW_DATABASE_URL
+    active_url = sanitize_db_url(
+        os.getenv("DATABASE_URL") or
+        os.getenv("POSTGRES_URL") or
+        os.getenv("POSTGRES_PRISMA_URL") or
+        os.getenv("POSTGRES_URL_NON_POOLING") or
+        RAW_DATABASE_URL
+    )
     if active_url:
         try:
             conn = await get_db_connection()
@@ -596,33 +808,88 @@ async def health_check():
             if row == 1:
                 db_status = "connected"
         except Exception as e:
-            db_status = f"error: {str(e)}"
+            print(f"[Health Notice] Database unreachable: {e}")
+            db_status = "unavailable"
+
+    resend_key = (os.getenv("RESEND_API_KEY") or os.getenv("RESEND_API") or os.getenv("RESEND_KEY") or "").strip()
+    smtp_pass = re.sub(r"\s+", "", (os.getenv("GMAIL_APP_PASSWORD") or os.getenv("SMTP_PASS") or "").strip())
+    webhook_url = (os.getenv("BOOKING_WEBHOOK_URL") or "").strip()
+    email_configured = bool(resend_key or smtp_pass or webhook_url)
 
     return {
         "status": "healthy" if db_status == "connected" else "degraded",
         "service": "Sai Dento Care Clinic API",
         "database": db_status,
-        "timestamp": datetime.utcnow().isoformat() + "Z"
+        "email_configured": email_configured,
+        "timestamp": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
     }
 
 
 @router.post("/appointments", response_model=AppointmentResponse, status_code=status.HTTP_201_CREATED)
-async def create_appointment(payload: AppointmentCreate):
-    token = payload.token
-    if not token or not token.strip():
-        token = f"SDC-2026-{random.randint(1000, 9999)}"
-    else:
-        token = token.strip()
+async def create_appointment(request: Request, payload: AppointmentCreate, background_tasks: BackgroundTasks):
+    _enforce_rate_limit(
+        request,
+        "booking",
+        10,
+        900,
+        "Too many appointment requests from this address. Please wait 15 minutes or call the clinic.",
+    )
+    token = f"SDC-{datetime.now(IST_TZ).year}-{secrets.token_hex(6).upper()}"
 
     phone = payload.phone.strip()
+    if len(normalize_phone(phone)) != 10:
+        raise HTTPException(status_code=422, detail="Please provide a valid 10-digit mobile number.")
+
     patient_name = payload.patient_name.strip()
+    if len(patient_name) < 2:
+        raise HTTPException(status_code=422, detail="Patient name must be at least 2 characters.")
+
     date_val = payload.appointment_date.strip()
+    if not re.match(r"^\d{4}-\d{2}-\d{2}$", date_val):
+        raise HTTPException(status_code=422, detail="Preferred appointment_date must be in YYYY-MM-DD format.")
+
     time_val = payload.time_slot.strip()
-    doctor_val = (payload.doctor or "Assigned Senior Dental Specialist").strip()
-    treatment_val = (payload.treatment or "Comprehensive Consultation & Checkup").strip()
-    location_val = (payload.location or "Nandyal - Sanjeevanagar (Opp Hotel Dwaraka)").strip()
-    source_val = (payload.source or "website").strip()
-    notes_val = (payload.notes or "").strip()
+    if len(time_val) < 3:
+        raise HTTPException(status_code=422, detail="Please select a valid appointment time slot.")
+
+    raw_email = (payload.email or "").strip()
+    if raw_email and not re.match(r"^[^\s@]+@[^\s@]+\.[^\s@]+$", raw_email):
+        raise HTTPException(status_code=422, detail="Please provide a valid email address.")
+    email_val = raw_email or None
+
+    doctor_val = (payload.doctor or "Assigned Senior Dental Specialist").strip()[:150]
+    treatment_val = (payload.treatment or "Comprehensive Consultation & Checkup").strip()[:150]
+    location_val = (payload.location or "Nandyal - Sanjeevanagar (Opp Hotel Dwaraka)").strip()[:200]
+    source_val = "website"
+    notes_val = (payload.notes or "").strip()[:1000]
+
+    current_url = sanitize_db_url(
+        os.getenv("DATABASE_URL") or
+        os.getenv("POSTGRES_URL") or
+        os.getenv("POSTGRES_PRISMA_URL") or
+        os.getenv("POSTGRES_URL_NON_POOLING") or
+        RAW_DATABASE_URL
+    )
+    if not current_url:
+        fallback_result = {
+            "id": int(time.time() * 1000) % 1000000000,
+            "token": token,
+            "patient_name": patient_name,
+            "age": payload.age,
+            "phone": phone,
+            "email": email_val,
+            "appointment_date": date_val,
+            "time_slot": time_val,
+            "doctor": doctor_val,
+            "treatment": treatment_val,
+            "location": location_val,
+            "notes": notes_val,
+            "status": "confirmed",
+            "source": source_val,
+            "created_at": datetime.now(timezone.utc).isoformat(),
+        }
+        background_tasks.add_task(send_appointment_notification_email, fallback_result)
+        return fallback_result
 
     conn = None
     try:
@@ -640,7 +907,7 @@ async def create_appointment(payload: AppointmentCreate):
                       appointment_date, time_slot, doctor, treatment,
                       location, notes, status, source, created_at;
         """,
-            token, patient_name, payload.age, phone, payload.email,
+            token, patient_name, payload.age, phone, email_val,
             date_val, time_val, doctor_val, treatment_val,
             location_val, notes_val, source_val
         )
@@ -660,7 +927,7 @@ async def create_appointment(payload: AppointmentCreate):
         except Exception as sync_err:
             print(f"[Visit Sync Notice] {sync_err}")
 
-        return {
+        result = {
             "id": row["id"],
             "token": row["token"],
             "patient_name": row["patient_name"],
@@ -677,10 +944,13 @@ async def create_appointment(payload: AppointmentCreate):
             "source": row["source"],
             "created_at": row["created_at"].isoformat() if row["created_at"] else None
         }
+        background_tasks.add_task(send_appointment_notification_email, result)
+        return result
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Database error saving appointment: {str(e)}")
+        print(f"[Appointment Create Error] {e}")
+        raise HTTPException(status_code=500, detail="Unable to save appointment right now. Please try again.")
     finally:
         if conn:
             await conn.close()
@@ -693,17 +963,39 @@ async def list_appointments(
     token: Optional[str] = Query(None, description="Filter by token"),
     limit: int = Query(50, ge=1, le=200)
 ):
+    _enforce_rate_limit(
+        request,
+        "public-appt",
+        20,
+        900,
+        "Too many appointment lookup requests. Please wait and try again.",
+    )
     conn = None
     try:
         conn = await get_db_connection()
         await ensure_schema(conn)
-        if not token:
-            bearer = extract_bearer_token(request)
-            state = await get_admin_auth_state(conn)
-            if not bearer or not verify_bearer_token(bearer, state["session_secret"]):
-                raise HTTPException(status_code=401, detail="Admin authentication required to list appointments.")
+        bearer = extract_bearer_token(request)
+        state = await get_admin_auth_state(conn)
+        is_admin = bool(bearer and verify_bearer_token(bearer, state["session_secret"]))
 
-        if token:
+        if not is_admin:
+            if not token or not phone or len(normalize_phone(phone)) != 10:
+                raise HTTPException(
+                    status_code=401,
+                    detail="Admin authentication or booking token + 10-digit phone verification is required."
+                )
+            rows = await conn.fetch("""
+                SELECT id, token, patient_name, age, phone, email,
+                       appointment_date, time_slot, doctor, treatment,
+                       location, notes, status, source, created_at
+                FROM appointments
+                WHERE token = $1
+                ORDER BY id DESC LIMIT $2;
+            """, token.strip(), limit)
+            if rows and not any(_constant_time_phone_match(r["phone"], phone) for r in rows):
+                raise HTTPException(status_code=403, detail="Phone number does not match this booking.")
+            rows = [r for r in rows if _constant_time_phone_match(r["phone"], phone)]
+        elif token:
             rows = await conn.fetch("""
                 SELECT id, token, patient_name, age, phone, email,
                        appointment_date, time_slot, doctor, treatment,
@@ -754,7 +1046,8 @@ async def list_appointments(
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Database query error: {str(e)}")
+        print(f"[Appointment Query Error] {e}")
+        raise HTTPException(status_code=500, detail="Unable to query appointments right now.")
     finally:
         if conn:
             await conn.close()
@@ -762,23 +1055,63 @@ async def list_appointments(
 
 @router.post("/appointments/{id_or_token}/cancel")
 @router.delete("/appointments/{id_or_token}")
-async def cancel_appointment(id_or_token: str):
+async def cancel_appointment(id_or_token: str, request: Request):
+    _enforce_rate_limit(
+        request,
+        "public-appt",
+        20,
+        900,
+        "Too many appointment cancellation requests. Please wait and try again.",
+    )
+    tok = id_or_token.strip()
+    if not tok or len(tok) > 64:
+        raise HTTPException(status_code=400, detail="Valid appointment token is required.")
+
+    provided_phone = (request.query_params.get("phone") or "").strip()
+    if not provided_phone:
+        try:
+            body_bytes = await request.body()
+            if body_bytes:
+                body_json = json.loads(body_bytes)
+                if isinstance(body_json, dict):
+                    provided_phone = str(body_json.get("phone") or "").strip()
+        except Exception:
+            pass
+
     conn = None
     try:
         conn = await get_db_connection()
         await ensure_schema(conn)
-        if id_or_token.isdigit():
-            appt_id = int(id_or_token)
+        bearer = extract_bearer_token(request)
+        state = await get_admin_auth_state(conn)
+        is_admin = bool(bearer and verify_bearer_token(bearer, state["session_secret"]))
+
+        if tok.isdigit():
+            if not is_admin:
+                raise HTTPException(status_code=403, detail="Admin authentication required to cancel by numeric ID.")
+            appt_id = int(tok)
+            existing = await conn.fetchrow("SELECT id FROM appointments WHERE id = $1 LIMIT 1;", appt_id)
+            if not existing:
+                raise HTTPException(status_code=404, detail="Appointment not found.")
             await conn.execute("UPDATE appointments SET status = 'cancelled' WHERE id = $1;", appt_id)
             await conn.execute("UPDATE visits SET status = 'cancelled', updated_at = CURRENT_TIMESTAMP WHERE appointment_id = $1;", appt_id)
         else:
-            tok = id_or_token.strip()
+            if not is_admin and len(normalize_phone(provided_phone)) != 10:
+                raise HTTPException(status_code=401, detail="Phone number verification is required to cancel an appointment.")
+            existing = await conn.fetchrow("SELECT id, phone FROM appointments WHERE token = $1 LIMIT 1;", tok)
+            if not existing:
+                raise HTTPException(status_code=404, detail="Appointment not found.")
+            if not is_admin and not _constant_time_phone_match(existing["phone"], provided_phone):
+                raise HTTPException(status_code=403, detail="Phone number does not match this booking.")
             await conn.execute("UPDATE appointments SET status = 'cancelled' WHERE token = $1;", tok)
             await conn.execute("UPDATE visits SET status = 'cancelled', updated_at = CURRENT_TIMESTAMP WHERE token = $1;", tok)
 
         return {"status": "success", "message": "Appointment cancelled successfully"}
+    except HTTPException:
+        raise
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Database error during cancellation: {str(e)}")
+        print(f"[Appointment Cancel Error] {e}")
+        raise HTTPException(status_code=500, detail="Unable to cancel appointment right now.")
     finally:
         if conn:
             await conn.close()
@@ -805,7 +1138,20 @@ async def admin_auth_status(request: Request):
 
 
 @router.post("/admin/auth/setup", status_code=status.HTTP_201_CREATED)
-async def admin_auth_setup(payload: PasscodePayload):
+async def admin_auth_setup(request: Request, payload: PasscodePayload):
+    _enforce_rate_limit(
+        request,
+        "admin-auth",
+        8,
+        900,
+        "Too many authentication attempts. Please wait 15 minutes before retrying.",
+    )
+    required_setup_secret = (os.getenv("ADMIN_SETUP_SECRET") or "").strip()
+    if required_setup_secret:
+        supplied_secret = (request.headers.get("x-setup-secret") or "").strip()
+        if not supplied_secret or not hmac.compare_digest(supplied_secret, required_setup_secret):
+            raise HTTPException(status_code=403, detail="Valid setup authorization secret is required.")
+
     passcode = payload.passcode.strip()
     if len(passcode) < 6 or len(passcode) > 128:
         raise HTTPException(status_code=422, detail="Passcode must be between 6 and 128 characters.")
@@ -839,7 +1185,14 @@ async def admin_auth_setup(payload: PasscodePayload):
 
 
 @router.post("/admin/auth/login")
-async def admin_auth_login(payload: PasscodePayload):
+async def admin_auth_login(request: Request, payload: PasscodePayload):
+    _enforce_rate_limit(
+        request,
+        "admin-auth",
+        8,
+        900,
+        "Too many authentication attempts. Please wait 15 minutes before retrying.",
+    )
     passcode = payload.passcode.strip()
     if not passcode:
         raise HTTPException(status_code=422, detail="Please enter the clinic staff passcode.")
@@ -854,7 +1207,7 @@ async def admin_auth_login(payload: PasscodePayload):
         if state["source"] == "env":
             valid = verify_env_passcode(passcode, get_env_admin_passcode())
         else:
-            valid = verify_passcode_scrypt(passcode, state["password_hash"])
+            valid = verify_passcode_scrypt(passcode, state["passwordHash"] if "passwordHash" in state else state["password_hash"])
 
         if not valid:
             raise HTTPException(status_code=401, detail="Incorrect passcode. Please try again.")
@@ -1451,6 +1804,11 @@ if os.path.exists(screen_path):
     @app.get("/screen.png", include_in_schema=False)
     async def serve_screen():
         return FileResponse(screen_path)
+
+
+@app.api_route("/{blocked_path:path}", methods=["GET", "HEAD", "POST", "PUT", "DELETE", "OPTIONS"], include_in_schema=False)
+async def block_internal_paths(blocked_path: str):
+    raise HTTPException(status_code=404, detail="Not found")
 
 
 if __name__ == "__main__":

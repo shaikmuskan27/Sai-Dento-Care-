@@ -3,6 +3,62 @@
   "outputDirectory": ".",
   "rewrites": [
     {
+      "source": "/code.html",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/CLINIC_HANDOVER_GUIDE.md",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/README.md",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/DESIGN.md",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/package.json",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/bun.lock",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/requirements.txt",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/Dockerfile",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/server.js",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/vercel.json",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/netlify.toml",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/_redirects",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/.env",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/.env.(.*)",
+      "destination": "/api/index.py"
+    },
+    {
       "source": "/admin",
       "destination": "/admin.html"
     },
@@ -17,14 +73,37 @@
     {
       "source": "/api/(.*)",
       "destination": "/api/index.py"
-    },
+    }
+  ],
+  "headers": [
     {
-      "source": "/docs",
-      "destination": "/api/index.py"
-    },
-    {
-      "source": "/openapi.json",
-      "destination": "/api/index.py"
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
+        }
+      ]
     }
   ]
 }

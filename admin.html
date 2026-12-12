@@ -911,6 +911,7 @@
     let cachedVisits = [];
     let cachedPatients = [];
     let cachedPayments = [];
+    let activeDrawerPayments = [];
     let cachedAnalytics = null;
     let activeDrawerPatient = null;
     let lookupDebounceTimer = null;
@@ -1463,8 +1464,9 @@
             }).join('')
           : `<p class="text-xs text-slate-500">No visits recorded yet.</p>`;
 
-        const paymentsHtml = data.payments.length
-          ? data.payments.map((pay) => `
+        activeDrawerPayments = Array.isArray(data.payments) ? data.payments : [];
+        const paymentsHtml = activeDrawerPayments.length
+          ? activeDrawerPayments.map((pay) => `
               <div class="flex items-center justify-between py-2.5 border-b border-slate-100 last:border-0 text-xs">
                 <div>
                   <span class="font-mono font-semibold text-slate-900">${esc(pay.receipt_no)}</span>
@@ -1476,7 +1478,7 @@
                 </div>
                 <div class="flex items-center gap-3">
                   <span class="font-mono tabular-nums font-bold text-emerald-700">${formatInr(pay.amount)}</span>
-                  <button onclick='openReceiptModal(${JSON.stringify(pay).replace(/'/g, "&#39;")})' class="text-navy-dark font-semibold hover:underline cursor-pointer">Print</button>
+                  <button onclick="openReceiptById(${Number(pay.id)})" class="text-navy-dark font-semibold hover:underline cursor-pointer">Print</button>
                 </div>
               </div>`).join('')
           : `<p class="text-xs text-slate-500">No payments recorded yet.</p>`;
@@ -1846,11 +1848,18 @@
           <td class="py-3 px-4 text-xs font-medium text-slate-700">${esc(pay.payment_mode)}</td>
           <td class="py-3 px-4 text-right font-mono tabular-nums font-bold text-emerald-700">${formatInr(pay.amount)}</td>
           <td class="py-3 px-4 text-right">
-            <button onclick='openReceiptModal(${JSON.stringify(pay).replace(/'/g, "&#39;")})' class="h-8 px-2.5 rounded-md border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700 cursor-pointer">
+            <button onclick="openReceiptById(${Number(pay.id)})" class="h-8 px-2.5 rounded-md border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700 cursor-pointer">
               Print
             </button>
           </td>
         </tr>`).join('');
+    }
+
+    function openReceiptById(paymentId) {
+      const id = Number(paymentId);
+      const pay = cachedPayments.find((p) => Number(p.id) === id)
+        || activeDrawerPayments.find((p) => Number(p.id) === id);
+      if (pay) openReceiptModal(pay);
     }
 
     function openReceiptFromVisit(visitId) {
@@ -2101,6 +2110,12 @@
     // -----------------------------------------------------------------------
     // CSV EXPORT & PASSCODE MANAGEMENT
     // -----------------------------------------------------------------------
+    function csvSafeCell(cell) {
+      const str = String(cell ?? '');
+      const safe = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+      return `"${safe.replace(/"/g, '""')}"`;
+    }
+
     function exportRegisterCsv() {
       if (!cachedVisits.length) {
         showToast('No visits loaded to export');
@@ -2113,7 +2128,7 @@
         v.total_fee, v.paid_amount, v.balance_due, v.clinical_notes || v.chief_complaint || '',
       ]);
       const csvText = [headers, ...rows]
-        .map((r) => r.map((cell) => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(','))
+        .map((r) => r.map(csvSafeCell).join(','))
         .join('\n');
 
       const blob = new Blob([csvText], { type: 'text/csv;charset=utf-8;' });
