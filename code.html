@@ -161,11 +161,6 @@ div[class*="netlify-badge"] {
           <span class="material-symbols-outlined text-crimson-coral text-[14px] sm:text-[16px]">call</span>
           <span>078938 41094</span>
         </a>
-        <span class="hidden sm:inline text-border-subtle">|</span>
-        <div class="hidden sm:flex items-center gap-space-2xs">
-          <span class="material-symbols-outlined text-crimson-coral text-[16px]">verified</span>
-          <span>NABH &amp; ISO</span>
-        </div>
       </div>
     </div>
   </div>
@@ -257,12 +252,6 @@ div[class*="netlify-badge"] {
 <span>MAKE APPOINTMENT</span>
 <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
 </a>
-<button class="inline-flex items-center justify-center gap-space-xs text-clinical-white hover:text-crimson-coral transition-colors font-cta-label text-cta-label uppercase group py-2" onclick="openVideoModal()" type="button">
-<span class="w-8 h-8 rounded-full bg-navy-soft flex items-center justify-center text-crimson-coral group-hover:scale-110 transition-transform">
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
-</span>
-<span>WATCH VIDEO TOUR</span>
-</button>
 </div>
 <!-- Mini trust pills -->
 <div class="pt-space-md flex flex-wrap items-center gap-space-lg text-stat-label font-stat-label text-border-subtle">
@@ -435,14 +424,6 @@ div[class*="netlify-badge"] {
 <span>READ MORE ABOUT US</span>
 <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
 </button>
-<button type="button" onclick="openVideoModal()" class="inline-flex items-center gap-space-xs bg-navy-soft hover:bg-navy-dark text-clinical-white font-cta-label text-cta-label uppercase px-space-lg py-space-sm rounded-full shadow-sm transition-all hover:scale-105 active:scale-95 cursor-pointer" title="Take Virtual Clinic Tour">
-<span class="material-symbols-outlined text-[18px] text-crimson-coral">play_circle</span>
-<span>VIRTUAL CLINIC TOUR</span>
-</button>
-<button type="button" onclick="openAccreditationModal()" class="inline-flex items-center gap-space-xs bg-clinical-surface hover:bg-card-blush text-navy-dark hover:text-crimson-coral font-cta-label text-cta-label uppercase px-space-md py-space-sm rounded-full border border-border-subtle transition-all cursor-pointer" title="NABH & ISO Accreditation">
-<span class="material-symbols-outlined text-[18px] text-crimson-coral">verified</span>
-<span>NABH ACCREDITATION</span>
-</button>
 </div>
 </div>
 </div>
@@ -472,6 +453,311 @@ div[class*="netlify-badge"] {
 <span class="font-stat-label text-stat-label text-border-subtle uppercase tracking-wider">Satisfaction Rating</span>
 </div>
 </div>
+</div>
+</section>
+<!-- SMILE TRANSFORMATIONS (Even High-Definition Split Cases + Interactive Comparison Slider) -->
+<section class="w-full bg-clinical-white py-space-2xl" id="gallery-section">
+<div class="max-w-[1240px] mx-auto px-margin-mobile lg:px-margin-desktop space-y-space-xl">
+  <div class="text-center max-w-2xl mx-auto space-y-space-2xs">
+    <span class="font-category-eyebrow text-category-eyebrow text-crimson-coral uppercase tracking-widest font-extrabold">AUTHENTIC CLINICAL RESULTS</span>
+    <h2 class="font-headline-lg text-headline-lg text-text-dark font-extrabold">Our Smile Transformations</h2>
+    <p class="font-body-md text-body-md text-text-muted">
+      Witness authentic patient results achieved at Sai Dento Care. Every case represents tailored digital diagnostics, pain-free treatment, and balanced smile symmetry.
+    </p>
+  </div>
+
+  <!-- Featured Interactive Before / After Comparison Showcase -->
+  <div class="bg-gradient-to-br from-navy-dark via-navy-deep to-navy-dark rounded-3xl p-space-lg lg:p-space-xl text-on-primary shadow-2xl relative overflow-hidden">
+    <!-- Interactive Case Tabs -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 border-b border-navy-soft/60 scrollbar-none">
+      <button type="button" onclick="switchGalleryCase(0)" id="case-tab-0" class="px-3.5 py-1.5 rounded-full bg-crimson-coral text-white text-xs font-bold whitespace-nowrap transition-all shadow-md flex items-center gap-1.5 cursor-pointer">
+        <span class="w-2 h-2 rounded-full bg-white"></span>
+        <span>Case 1: Smile Designing</span>
+      </button>
+      <button type="button" onclick="switchGalleryCase(1)" id="case-tab-1" class="px-3.5 py-1.5 rounded-full bg-navy-soft/60 hover:bg-navy-soft text-border-subtle hover:text-white text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer">
+        <span>Case 2: 3D Dental Implants</span>
+      </button>
+      <button type="button" onclick="switchGalleryCase(2)" id="case-tab-2" class="px-3.5 py-1.5 rounded-full bg-navy-soft/60 hover:bg-navy-soft text-border-subtle hover:text-white text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer">
+        <span>Case 3: Orthodontics Clips</span>
+      </button>
+      <button type="button" onclick="switchGalleryCase(3)" id="case-tab-3" class="px-3.5 py-1.5 rounded-full bg-navy-soft/60 hover:bg-navy-soft text-border-subtle hover:text-white text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer">
+        <span>Case 4: Full Mouth Rehab</span>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
+      <!-- Left side info -->
+      <div class="lg:col-span-5 space-y-space-md">
+        <div class="inline-flex items-center gap-space-2xs px-space-sm py-1 rounded-full bg-navy-soft/80 text-crimson-coral font-stat-label text-stat-label uppercase font-extrabold tracking-wider">
+          <span class="material-symbols-outlined text-[16px]">auto_awesome</span>
+          <span id="gallery-case-badge">Featured Case 01</span>
+        </div>
+        <h3 id="gallery-case-title" class="font-headline-lg text-[26px] sm:text-[30px] text-clinical-white font-extrabold leading-tight">
+          Complete Aesthetic Smile Makeover
+        </h3>
+        <p id="gallery-case-desc" class="font-body-md text-border-subtle leading-relaxed">
+          This patient presented with severe enamel attrition, discoloration, and uneven dental margins. Utilizing <strong>Digital Smile Design (DSD)</strong> and ultra-thin hand-layered porcelain veneers, we restored radiant aesthetics, full functional biting strength, and youthfulness.
+        </p>
+        <div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+          <div class="p-space-sm rounded-xl bg-navy-soft/50 border border-navy-soft">
+            <span class="text-[11px] text-border-subtle uppercase block font-bold">Treatment</span>
+            <span id="gallery-case-treatment" class="text-sm font-extrabold text-clinical-white">Smile Designing</span>
+          </div>
+          <div class="p-space-sm rounded-xl bg-navy-soft/50 border border-navy-soft">
+            <span class="text-[11px] text-border-subtle uppercase block font-bold">Duration</span>
+            <span id="gallery-case-duration" class="text-sm font-extrabold text-crimson-coral">3 Visits (Painless)</span>
+          </div>
+        </div>
+        <div class="pt-space-2xs flex flex-wrap items-center gap-space-sm">
+          <a id="gallery-case-cta" class="inline-flex items-center gap-space-xs bg-crimson-coral hover:bg-crimson-hover text-on-primary font-cta-label text-cta-label uppercase px-space-lg py-space-sm rounded-full shadow-lg transition-transform hover:scale-105" href="#appointment-box" onclick="selectServiceOption('smile')">
+            <span id="gallery-case-cta-text">Book Smile Design</span>
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right side Interactive Before / After Dual-Image Reveal Slider -->
+      <div class="lg:col-span-7 flex justify-center">
+        <div id="gallery-case-image-card" class="w-full max-w-[420px] rounded-2xl overflow-hidden shadow-2xl bg-navy-deep border-2 border-navy-soft/80 relative">
+          <!-- Image container -->
+          <div class="relative w-full aspect-[9/16] ba-slider-container group" id="featured-slider" onmousemove="handleSliderMove(event, this)" ontouchmove="handleSliderTouch(event, this)">
+            
+            <!-- Layer 1: AFTER image (Underneath / Full width) -->
+            <img id="slider-after-img" src="assets/case1_after.jpg?v=3" alt="After Transformation by Sai Dento Care" class="absolute inset-0 w-full h-full object-cover select-none pointer-events-none" />
+
+            <!-- Layer 2: BEFORE image (Top Layer, dynamically clipped from 0 to pct%) -->
+            <div id="slider-before-wrapper" class="absolute inset-0 w-full h-full overflow-hidden select-none pointer-events-none" style="clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);">
+              <img id="slider-before-img" src="assets/case1_before.jpg?v=3" alt="Before Transformation by Sai Dento Care" class="w-full h-full object-cover select-none pointer-events-none" />
+            </div>
+
+            <!-- Interactive overlay badges -->
+            <div id="slider-badges" class="absolute inset-x-0 bottom-4 px-4 flex items-center justify-between pointer-events-none z-20">
+              <span class="px-3 py-1 bg-black/85 backdrop-blur-sm text-clinical-white text-[11px] font-extrabold uppercase rounded-full tracking-wider border border-white/20 shadow">
+                ◀ BEFORE
+              </span>
+              <span class="px-3 py-1 bg-crimson-coral/95 backdrop-blur-sm text-clinical-white text-[11px] font-extrabold uppercase rounded-full tracking-wider border border-white/20 shadow">
+                AFTER ▶
+              </span>
+            </div>
+
+            <!-- Central Split Divider Handle -->
+            <div class="absolute inset-y-0 -translate-x-1/2 w-0.5 bg-clinical-white shadow-2xl flex items-center justify-center pointer-events-none z-10" id="slider-divider" style="left: 100%;">
+              <div class="w-9 h-9 rounded-full bg-clinical-white text-crimson-coral flex items-center justify-center shadow-2xl border-2 border-crimson-coral">
+                <span class="material-symbols-outlined text-[18px]">compare_arrows</span>
+              </div>
+            </div>
+          </div>
+          <div id="slider-controls-footer" class="p-3 bg-navy-dark/95 text-center border-t border-navy-soft flex items-center justify-between px-4">
+            <p class="text-[11px] text-border-subtle font-medium flex items-center gap-1">
+              <span class="material-symbols-outlined text-crimson-coral text-[14px]">touch_app</span>
+              <span>Slide / Drag to reveal Before &amp; After</span>
+            </p>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="preset-btn-before" onclick="setSliderPercent(100)" class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-crimson-coral text-white transition-colors cursor-pointer shadow-sm">100% Before</button>
+              <button type="button" id="preset-btn-after" onclick="setSliderPercent(0)" class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-navy-soft hover:bg-crimson-coral text-border-subtle hover:text-white transition-colors cursor-pointer">100% After</button>
+            </div>
+          </div>
+          <div id="case-single-footer" class="p-3 bg-navy-dark/95 text-center border-t border-navy-soft hidden items-center justify-between px-4">
+            <p class="text-[11px] text-border-subtle font-medium flex items-center gap-1">
+              <span class="material-symbols-outlined text-crimson-coral text-[14px]">verified</span>
+              <span>Clinical Treatment Outcome • Sai Dento Care Nandyal</span>
+            </p>
+            <span class="px-2.5 py-0.5 rounded-full bg-navy-soft text-border-subtle text-[10px] font-bold">Case Study</span>
+          </div>
+        </div>
+
+          <!-- Clinical Specifications Card (Shown for Case 2, 3, 4 where NO image is displayed) -->
+          <div id="gallery-case-clinical-card" class="w-full max-w-[420px] rounded-2xl overflow-hidden shadow-2xl bg-navy-deep border-2 border-navy-soft/80 p-5 space-y-4 hidden">
+            <div class="flex items-center justify-between border-b border-navy-soft pb-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-crimson-coral/20 flex items-center justify-center text-crimson-coral shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" id="clinical-card-icon">clinical_notes</span>
+                </div>
+                <div>
+                  <h5 class="text-clinical-white font-extrabold text-sm" id="clinical-card-heading">Clinical Treatment Protocol</h5>
+                  <span class="text-[10px] text-border-subtle" id="clinical-card-subheading">Super-Speciality Dental Procedure</span>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-bold border border-emerald-500/30">Verified Case</span>
+            </div>
+
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-navy-soft/40 border border-navy-soft space-y-0.5">
+                <span class="text-border-subtle text-[10px] uppercase font-bold block">Diagnostic Technology</span>
+                <p class="text-clinical-white font-semibold flex items-center gap-1.5" id="clinical-card-tech">
+                  <span class="material-symbols-outlined text-crimson-coral text-[16px]">biotech</span>
+                  <span>German 3D CBCT Volumetric Scan &amp; Digital Planning</span>
+                </p>
+              </div>
+
+              <div class="p-3 rounded-xl bg-navy-soft/40 border border-navy-soft space-y-0.5">
+                <span class="text-border-subtle text-[10px] uppercase font-bold block">Surgical / Clinical Method</span>
+                <p class="text-clinical-white font-semibold flex items-center gap-1.5" id="clinical-card-method">
+                  <span class="material-symbols-outlined text-crimson-coral text-[16px]">precision_manufacturing</span>
+                  <span>Computer-Guided Flapless Sub-Millimeter Precision</span>
+                </p>
+              </div>
+
+              <div class="p-3 rounded-xl bg-navy-soft/40 border border-navy-soft space-y-0.5">
+                <span class="text-border-subtle text-[10px] uppercase font-bold block">Specialist Surgeon</span>
+                <p class="text-clinical-white font-semibold flex items-center gap-1.5" id="clinical-card-doctor">
+                  <span class="material-symbols-outlined text-crimson-coral text-[16px]">stethoscope</span>
+                  <span>Dr. M. Sai Kumar, BDS, ICOI</span>
+                </p>
+              </div>
+
+              <div class="p-3 rounded-xl bg-navy-soft/40 border border-navy-soft space-y-0.5">
+                <span class="text-border-subtle text-[10px] uppercase font-bold block">Hospital Safety &amp; Warranty</span>
+                <p class="text-clinical-white font-semibold flex items-center gap-1.5" id="clinical-card-safety">
+                  <span class="material-symbols-outlined text-emerald-400 text-[16px]">verified_user</span>
+                  <span>Class-B Sterilization &amp; 10-Year Clinical Warranty</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-navy-soft flex items-center justify-between text-[11px] text-border-subtle">
+              <span class="flex items-center gap-1"><span class="material-symbols-outlined text-crimson-coral text-[14px]">local_hospital</span> Class-B Sterilization Guidelines</span>
+              <button type="button" class="text-crimson-coral font-bold cursor-pointer hover:underline" onclick="openAboutModal()">View Story &rarr;</button>
+            </div>
+          </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 Even Clinical Case Cards Grid -->
+  <div class="pt-space-md">
+    <div class="flex items-center justify-between mb-space-md">
+      <div>
+        <h3 class="font-headline-sm text-headline-sm text-navy-dark font-extrabold">Verified Patient Case Studies</h3>
+        <p class="text-body-sm text-text-muted">Standardized medical-grade documentation photographed in clinical studio lighting.</p>
+      </div>
+      <span class="hidden sm:inline-flex items-center gap-1 text-xs text-crimson-coral font-bold bg-card-blush px-3 py-1 rounded-full">
+        <span class="material-symbols-outlined text-[14px]">verified</span> 100% Real Results
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-lg">
+      <!-- Case 1: Smile Designing -->
+      <div class="bg-clinical-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between border border-border-subtle/80 group">
+        <div class="relative w-full aspect-[9/16] overflow-hidden bg-slate-100">
+          <img src="assets/case1_smile_design.jpg?v=3" alt="Before and After Smile Designing by Sai Dento Care" onclick="switchGalleryCase(0); document.getElementById('featured-slider').scrollIntoView({behavior:'smooth', block:'center'});" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute bottom-3 left-3 px-2.5 py-0.5 bg-black/75 backdrop-blur-sm text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">Before</div>
+          <div class="absolute bottom-3 right-3 px-2.5 py-0.5 bg-crimson-coral text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">After</div>
+          <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-white/60 pointer-events-none"></div>
+        </div>
+        <div class="p-space-md bg-clinical-white text-left flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-[11px] text-crimson-coral font-bold uppercase mb-1">
+              <span>Case 01</span>
+              <span>3 Visits</span>
+            </div>
+            <h4 class="font-headline-sm text-[15px] text-navy-dark font-extrabold leading-snug group-hover:text-crimson-coral transition-colors">
+              Smile Designing &amp; Veneers
+            </h4>
+            <p class="text-[12px] text-text-muted mt-1 leading-relaxed">
+              Complete cosmetic transformation for severe attrition, discoloration, and irregular bite lines.
+            </p>
+          </div>
+          <div class="pt-space-sm border-t border-border-subtle/50 mt-space-sm flex items-center justify-between">
+            <span class="text-[11px] font-bold text-navy-dark">Porcelain Laminates</span>
+            <a href="#appointment-box" onclick="selectServiceOption('smile')" class="text-crimson-coral font-bold text-xs hover:underline flex items-center gap-0.5">
+              <span>Consult</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Case 2: Dental Implants -->
+      <div class="bg-clinical-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between border border-border-subtle/80 group">
+        <div class="relative w-full aspect-[9/16] overflow-hidden bg-slate-100">
+          <img src="assets/case2_implants.jpg" alt="Before and After Full Arch Dental Implants at Sai Dento Care" onclick="switchGalleryCase(1); document.getElementById('featured-slider').scrollIntoView({behavior:'smooth', block:'center'});" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute bottom-3 left-3 px-2.5 py-0.5 bg-black/75 backdrop-blur-sm text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">Before</div>
+          <div class="absolute bottom-3 right-3 px-2.5 py-0.5 bg-crimson-coral text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">After</div>
+          <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-white/60 pointer-events-none"></div>
+        </div>
+        <div class="p-space-md bg-clinical-white text-left flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-[11px] text-crimson-coral font-bold uppercase mb-1">
+              <span>Case 02</span>
+              <span>72 Hours</span>
+            </div>
+            <h4 class="font-headline-sm text-[15px] text-navy-dark font-extrabold leading-snug group-hover:text-crimson-coral transition-colors">
+              Full Arch Dental Implants
+            </h4>
+            <p class="text-[12px] text-text-muted mt-1 leading-relaxed">
+              Permanent tooth replacement for decayed loose dentition with immediate load titanium implants.
+            </p>
+          </div>
+          <div class="pt-space-sm border-t border-border-subtle/50 mt-space-sm flex items-center justify-between">
+            <span class="text-[11px] font-bold text-navy-dark">All-on-4 / All-on-6</span>
+            <a href="#appointment-box" onclick="selectServiceOption('implants')" class="text-crimson-coral font-bold text-xs hover:underline flex items-center gap-0.5">
+              <span>Consult</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Case 3: Orthodontics (Clips) -->
+      <div class="bg-clinical-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between border border-border-subtle/80 group">
+        <div class="relative w-full aspect-[9/16] overflow-hidden bg-slate-100">
+          <img src="assets/case3_ortho.jpg" alt="Before and After Orthodontics Clips at Sai Dento Care" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute bottom-3 left-3 px-2.5 py-0.5 bg-black/75 backdrop-blur-sm text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">Before</div>
+          <div class="absolute bottom-3 right-3 px-2.5 py-0.5 bg-crimson-coral text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">After</div>
+          <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-white/60 pointer-events-none"></div>
+        </div>
+        <div class="p-space-md bg-clinical-white text-left flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-[11px] text-crimson-coral font-bold uppercase mb-1">
+              <span>Case 03</span>
+              <span>10 Months</span>
+            </div>
+            <h4 class="font-headline-sm text-[15px] text-navy-dark font-extrabold leading-snug group-hover:text-crimson-coral transition-colors">
+              Orthodontics (Clips)
+            </h4>
+            <p class="text-[12px] text-text-muted mt-1 leading-relaxed">
+              Non-extraction correction of crowded overlapping teeth and anterior bite misalignment.
+            </p>
+          </div>
+          <div class="pt-space-sm border-t border-border-subtle/50 mt-space-sm flex items-center justify-between">
+            <span class="text-[11px] font-bold text-navy-dark">Ceramic Clips</span>
+            <a href="#appointment-box" onclick="selectServiceOption('orthodontics')" class="text-crimson-coral font-bold text-xs hover:underline flex items-center gap-0.5">
+              <span>Consult</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Case 4: Full Mouth Rehabilitation -->
+      <div class="bg-clinical-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between border border-border-subtle/80 group">
+        <div class="relative w-full aspect-[9/16] overflow-hidden bg-slate-100">
+          <img src="assets/case4_rehab.jpg" alt="Before and After Full Mouth Rehabilitation at Sai Dento Care" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute bottom-3 left-3 px-2.5 py-0.5 bg-black/75 backdrop-blur-sm text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">Before</div>
+          <div class="absolute bottom-3 right-3 px-2.5 py-0.5 bg-crimson-coral text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">After</div>
+          <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-white/60 pointer-events-none"></div>
+        </div>
+        <div class="p-space-md bg-clinical-white text-left flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-[11px] text-crimson-coral font-bold uppercase mb-1">
+              <span>Case 04</span>
+              <span>4 Visits</span>
+            </div>
+            <h4 class="font-headline-sm text-[15px] text-navy-dark font-extrabold leading-snug group-hover:text-crimson-coral transition-colors">
+              Full Mouth Rehabilitation
+            </h4>
+            <p class="text-[12px] text-text-muted mt-1 leading-relaxed">
+              Reconstruction of deep bite collapse, chipped enamel, and multiple missing posterior teeth.
+            </p>
+          </div>
+          <div class="pt-space-sm border-t border-border-subtle/50 mt-space-sm flex items-center justify-between">
+            <span class="text-[11px] font-bold text-navy-dark">Zirconia Crowns</span>
+            <a href="#appointment-box" onclick="selectServiceOption('rehab')" class="text-crimson-coral font-bold text-xs hover:underline flex items-center gap-0.5">
+              <span>Consult</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 </section>
 <!-- 4. SERVICES GRID (Exclusive 6 Core Specialities) -->
@@ -740,70 +1026,6 @@ div[class*="netlify-badge"] {
 </div>
 </div>
 </section>
-<!-- 6. LEAD IMPLANT SURGEON PROFILE (Matching Reference Card) -->
-<section class="w-full bg-surface-bright py-space-2xl">
-<div class="max-w-[1240px] mx-auto px-margin-mobile lg:px-margin-desktop">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center bg-clinical-white rounded-3xl p-space-lg lg:p-space-xl shadow-xl">
-<!-- Left Doctor Portrait -->
-<div class="lg:col-span-5 relative">
-<div class="rounded-2xl overflow-hidden bg-navy-dark relative shadow-lg">
-<img class="w-full h-[450px] object-cover" data-alt="Professional studio portrait of Dr. M. Sai Kumar, certified senior implantologist and dental surgeon wearing sterile blue scrubs with stethoscope, smiling warmly in modern clinic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlZBI0-ZHOVkpapDccsu9nH8V3JLnsxym0RlM0tkFF83Pe_bxos5MjSWzE5WJca-appjb6DAGc450ZiNzoq9PvFXXcCZxpAoBVgeKwznIdjhPvkLZV9QyFze13TFnwt4a68aX0b6jPyxS2Y30RFByFIY2HddmA6B0d7-FzeTJkFIFkQTv20SgCijxc9uzJQua_8fU08Qia_cFjNsCpnR06aTzzkRSyL86BV_y4j-nsFI6urGY7HyFa4Q"/>
-<div class="absolute bottom-0 inset-x-0 p-space-md bg-gradient-to-t from-navy-dark via-navy-dark/80 to-transparent text-clinical-white">
-<h3 class="font-headline-sm text-headline-sm font-bold">Dr. M. Sai Kumar</h3>
-<p class="font-body-sm text-body-sm text-crimson-coral font-bold">BDS, Chief Dental Surgeon &amp; Specialist Implantologist</p>
-</div>
-</div>
-</div>
-<!-- Right Credentials & Bio -->
-<div class="lg:col-span-7 space-y-space-md">
-<div class="space-y-space-2xs">
-<h2 class="font-headline-lg text-headline-lg text-navy-dark font-extrabold tracking-tight">
-              Specialist Dental Implant Surgeon in Nandyal
-            </h2>
-<p class="font-category-eyebrow text-category-eyebrow text-crimson-coral uppercase font-bold tracking-wide">
-              Specialist Surgical Implant Care Led by Dr. M. Sai Kumar
-            </p>
-</div>
-<p class="font-body-md text-body-md text-text-muted leading-relaxed">
-            Choosing an experienced implant surgeon is paramount for permanent success and lifelong oral rehabilitation. <strong>Dr. M. Sai Kumar</strong> brings more than 15 years of dedicated surgical expertise, having performed thousands of complex full-mouth reconstructions and immediate basal implant cases across Rayalaseema.
-          </p>
-<p class="font-body-md text-body-md text-text-muted leading-relaxed">
-            Trained under renowned international implantologists, Dr. Sai Kumar specializes in cortical and pterygoid implants that circumvent the need for extensive bone harvesting. Alongside Endodontic specialist <strong>Dr. Ch. Sumanthi</strong>, the clinic guarantees zero-compromise clinical protocol.
-          </p>
-<!-- 4 Metric Cards -->
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm pt-space-xs">
-<div class="p-space-sm rounded-xl bg-clinical-surface text-center">
-<span class="font-stat-number text-[24px] text-crimson-coral font-extrabold block">15+</span>
-<span class="text-[11px] font-bold text-navy-dark block">Years Experience</span>
-</div>
-<div class="p-space-sm rounded-xl bg-clinical-surface text-center">
-<span class="font-stat-number text-[24px] text-crimson-coral font-extrabold block">1 Lakh+</span>
-<span class="text-[11px] font-bold text-navy-dark block">Implants Placed</span>
-</div>
-<div class="p-space-sm rounded-xl bg-clinical-surface text-center">
-<span class="font-stat-number text-[24px] text-crimson-coral font-extrabold block">ICOI</span>
-<span class="text-[11px] font-bold text-navy-dark block">Fellowship Status</span>
-</div>
-<div class="p-space-sm rounded-xl bg-clinical-surface text-center">
-<span class="font-stat-number text-[24px] text-crimson-coral font-extrabold block">99.2%</span>
-<span class="text-[11px] font-bold text-navy-dark block">Bone Integration</span>
-</div>
-</div>
-<!-- Profile Buttons -->
-<div class="flex flex-wrap items-center gap-space-sm pt-space-xs">
-<button type="button" onclick="openDoctorModal('dr_sai')" class="inline-flex items-center gap-space-xs bg-navy-dark hover:bg-navy-soft text-clinical-white font-cta-label text-cta-label uppercase px-space-lg py-space-sm rounded-full transition-transform hover:scale-105 shadow-md cursor-pointer">
-<span>View Doctor Profile</span>
-<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
-</button>
-<a class="inline-flex items-center gap-space-xs bg-clinical-surface hover:bg-surface-container text-navy-dark font-cta-label text-cta-label uppercase px-space-lg py-space-sm rounded-full transition-colors" href="#appointment-box">
-<span>Book an Implant Consultation</span>
-<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
-</a>
-</div>
-</div>
-</div>
-</div>
-</section>
 <!-- 7. WHY YOU CHOOSE US SECTION (Deep Navy Split Panel) -->
 <section class="w-full bg-navy-dark text-on-primary py-space-2xl overflow-hidden relative">
 <div class="max-w-[1240px] mx-auto px-margin-mobile lg:px-margin-desktop">
@@ -869,7 +1091,7 @@ div[class*="netlify-badge"] {
 <div class="absolute inset-0 bg-gradient-to-t from-navy-dark/70 via-transparent to-transparent"></div>
 <div class="absolute bottom-6 left-6 right-6 p-space-md rounded-xl bg-navy-dark/90 backdrop-blur-md">
 <p class="text-stat-label font-stat-label text-crimson-coral uppercase font-bold tracking-wider">Hospital Standards</p>
-<p class="text-headline-sm font-headline-sm text-clinical-white">NABH Compliant Surgical Theatre in Nandyal</p>
+<p class="text-headline-sm font-headline-sm text-clinical-white">Class-B Sterile Surgical Theatre in Nandyal</p>
 </div>
 </div>
 </div>
@@ -896,14 +1118,14 @@ div[class*="netlify-badge"] {
           <span class="px-3 py-1 rounded-full bg-crimson-coral text-clinical-white text-[11px] font-extrabold uppercase tracking-wider shadow">15+ Years Exp</span>
         </div>
         <div class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-navy-dark via-navy-dark/70 to-transparent">
-          <span class="text-xs text-border-subtle font-medium">Chief Dental Surgeon &amp; Specialist Implantologist</span>
+          <span class="text-xs text-border-subtle font-medium">Chief Dental Surgeon</span>
         </div>
       </div>
       <div class="p-space-lg text-left bg-clinical-white flex-1 flex flex-col justify-between space-y-space-sm">
         <div class="space-y-2">
           <div class="flex items-center justify-between">
             <h3 class="font-headline-sm text-[20px] text-navy-dark font-extrabold">Dr. M. Sai Kumar</h3>
-            <span class="text-xs font-bold text-navy-dark bg-clinical-surface px-2.5 py-1 rounded-md">BDS, ICCOI Fellow</span>
+            <span class="text-xs font-bold text-navy-dark bg-clinical-surface px-2.5 py-1 rounded-md">BDS, ICOI</span>
           </div>
           <p class="text-stat-label font-stat-label text-crimson-coral font-bold">Fellow of International Congress of Oral Implantologists (USA)</p>
           <p class="text-[13px] text-text-muted leading-relaxed">
@@ -956,311 +1178,6 @@ div[class*="netlify-badge"] {
           <button type="button" onclick="openDoctorModal('dr_sumanthi')" class="w-10 h-10 rounded-full bg-clinical-surface hover:bg-card-blush flex items-center justify-center text-navy-dark hover:text-crimson-coral transition-colors" title="View Full Bio & Credentials">
             <span class="material-symbols-outlined text-[20px]">badge</span>
           </button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-</section>
-<!-- 10. SMILE TRANSFORMATIONS (Even High-Definition Split Cases + Interactive Comparison Slider) -->
-<section class="w-full bg-clinical-white py-space-2xl" id="gallery-section">
-<div class="max-w-[1240px] mx-auto px-margin-mobile lg:px-margin-desktop space-y-space-xl">
-  <div class="text-center max-w-2xl mx-auto space-y-space-2xs">
-    <span class="font-category-eyebrow text-category-eyebrow text-crimson-coral uppercase tracking-widest font-extrabold">AUTHENTIC CLINICAL RESULTS</span>
-    <h2 class="font-headline-lg text-headline-lg text-text-dark font-extrabold">Our Smile Transformations</h2>
-    <p class="font-body-md text-body-md text-text-muted">
-      Witness authentic patient results achieved at Sai Dento Care. Every case represents tailored digital diagnostics, pain-free treatment, and balanced smile symmetry.
-    </p>
-  </div>
-
-  <!-- Featured Interactive Before / After Comparison Showcase -->
-  <div class="bg-gradient-to-br from-navy-dark via-navy-deep to-navy-dark rounded-3xl p-space-lg lg:p-space-xl text-on-primary shadow-2xl relative overflow-hidden">
-    <!-- Interactive Case Tabs -->
-    <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 border-b border-navy-soft/60 scrollbar-none">
-      <button type="button" onclick="switchGalleryCase(0)" id="case-tab-0" class="px-3.5 py-1.5 rounded-full bg-crimson-coral text-white text-xs font-bold whitespace-nowrap transition-all shadow-md flex items-center gap-1.5 cursor-pointer">
-        <span class="w-2 h-2 rounded-full bg-white"></span>
-        <span>Case 1: Smile Designing</span>
-      </button>
-      <button type="button" onclick="switchGalleryCase(1)" id="case-tab-1" class="px-3.5 py-1.5 rounded-full bg-navy-soft/60 hover:bg-navy-soft text-border-subtle hover:text-white text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer">
-        <span>Case 2: 3D Dental Implants</span>
-      </button>
-      <button type="button" onclick="switchGalleryCase(2)" id="case-tab-2" class="px-3.5 py-1.5 rounded-full bg-navy-soft/60 hover:bg-navy-soft text-border-subtle hover:text-white text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer">
-        <span>Case 3: Orthodontics Clips</span>
-      </button>
-      <button type="button" onclick="switchGalleryCase(3)" id="case-tab-3" class="px-3.5 py-1.5 rounded-full bg-navy-soft/60 hover:bg-navy-soft text-border-subtle hover:text-white text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer">
-        <span>Case 4: Full Mouth Rehab</span>
-      </button>
-    </div>
-
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
-      <!-- Left side info -->
-      <div class="lg:col-span-5 space-y-space-md">
-        <div class="inline-flex items-center gap-space-2xs px-space-sm py-1 rounded-full bg-navy-soft/80 text-crimson-coral font-stat-label text-stat-label uppercase font-extrabold tracking-wider">
-          <span class="material-symbols-outlined text-[16px]">auto_awesome</span>
-          <span id="gallery-case-badge">Featured Case 01</span>
-        </div>
-        <h3 id="gallery-case-title" class="font-headline-lg text-[26px] sm:text-[30px] text-clinical-white font-extrabold leading-tight">
-          Complete Aesthetic Smile Makeover
-        </h3>
-        <p id="gallery-case-desc" class="font-body-md text-border-subtle leading-relaxed">
-          This patient presented with severe enamel attrition, discoloration, and uneven dental margins. Utilizing <strong>Digital Smile Design (DSD)</strong> and ultra-thin hand-layered porcelain veneers, we restored radiant aesthetics, full functional biting strength, and youthfulness.
-        </p>
-        <div class="grid grid-cols-2 gap-space-sm pt-space-xs">
-          <div class="p-space-sm rounded-xl bg-navy-soft/50 border border-navy-soft">
-            <span class="text-[11px] text-border-subtle uppercase block font-bold">Treatment</span>
-            <span id="gallery-case-treatment" class="text-sm font-extrabold text-clinical-white">Smile Designing</span>
-          </div>
-          <div class="p-space-sm rounded-xl bg-navy-soft/50 border border-navy-soft">
-            <span class="text-[11px] text-border-subtle uppercase block font-bold">Duration</span>
-            <span id="gallery-case-duration" class="text-sm font-extrabold text-crimson-coral">3 Visits (Painless)</span>
-          </div>
-        </div>
-        <div class="pt-space-2xs flex flex-wrap items-center gap-space-sm">
-          <a id="gallery-case-cta" class="inline-flex items-center gap-space-xs bg-crimson-coral hover:bg-crimson-hover text-on-primary font-cta-label text-cta-label uppercase px-space-lg py-space-sm rounded-full shadow-lg transition-transform hover:scale-105" href="#appointment-box" onclick="selectServiceOption('smile')">
-            <span id="gallery-case-cta-text">Book Smile Design</span>
-            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Right side Interactive Before / After Dual-Image Reveal Slider -->
-      <div class="lg:col-span-7 flex justify-center">
-        <div id="gallery-case-image-card" class="w-full max-w-[420px] rounded-2xl overflow-hidden shadow-2xl bg-navy-deep border-2 border-navy-soft/80 relative">
-          <!-- Image container -->
-          <div class="relative w-full aspect-[9/16] ba-slider-container group" id="featured-slider" onmousemove="handleSliderMove(event, this)" ontouchmove="handleSliderTouch(event, this)">
-            
-            <!-- Layer 1: AFTER image (Underneath / Full width) -->
-            <img id="slider-after-img" src="assets/case1_after.jpg?v=3" alt="After Transformation by Sai Dento Care" class="absolute inset-0 w-full h-full object-cover select-none pointer-events-none" />
-
-            <!-- Layer 2: BEFORE image (Top Layer, dynamically clipped from 0 to pct%) -->
-            <div id="slider-before-wrapper" class="absolute inset-0 w-full h-full overflow-hidden select-none pointer-events-none" style="clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);">
-              <img id="slider-before-img" src="assets/case1_before.jpg?v=3" alt="Before Transformation by Sai Dento Care" class="w-full h-full object-cover select-none pointer-events-none" />
-            </div>
-
-            <!-- Interactive overlay badges -->
-            <div id="slider-badges" class="absolute inset-x-0 bottom-4 px-4 flex items-center justify-between pointer-events-none z-20">
-              <span class="px-3 py-1 bg-black/85 backdrop-blur-sm text-clinical-white text-[11px] font-extrabold uppercase rounded-full tracking-wider border border-white/20 shadow">
-                ◀ BEFORE
-              </span>
-              <span class="px-3 py-1 bg-crimson-coral/95 backdrop-blur-sm text-clinical-white text-[11px] font-extrabold uppercase rounded-full tracking-wider border border-white/20 shadow">
-                AFTER ▶
-              </span>
-            </div>
-
-            <!-- Central Split Divider Handle -->
-            <div class="absolute inset-y-0 -translate-x-1/2 w-0.5 bg-clinical-white shadow-2xl flex items-center justify-center pointer-events-none z-10" id="slider-divider" style="left: 100%;">
-              <div class="w-9 h-9 rounded-full bg-clinical-white text-crimson-coral flex items-center justify-center shadow-2xl border-2 border-crimson-coral">
-                <span class="material-symbols-outlined text-[18px]">compare_arrows</span>
-              </div>
-            </div>
-          </div>
-          <div id="slider-controls-footer" class="p-3 bg-navy-dark/95 text-center border-t border-navy-soft flex items-center justify-between px-4">
-            <p class="text-[11px] text-border-subtle font-medium flex items-center gap-1">
-              <span class="material-symbols-outlined text-crimson-coral text-[14px]">touch_app</span>
-              <span>Slide / Drag to reveal Before &amp; After</span>
-            </p>
-            <div class="flex items-center gap-1.5">
-              <button type="button" id="preset-btn-before" onclick="setSliderPercent(100)" class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-crimson-coral text-white transition-colors cursor-pointer shadow-sm">100% Before</button>
-              <button type="button" id="preset-btn-after" onclick="setSliderPercent(0)" class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-navy-soft hover:bg-crimson-coral text-border-subtle hover:text-white transition-colors cursor-pointer">100% After</button>
-            </div>
-          </div>
-          <div id="case-single-footer" class="p-3 bg-navy-dark/95 text-center border-t border-navy-soft hidden items-center justify-between px-4">
-            <p class="text-[11px] text-border-subtle font-medium flex items-center gap-1">
-              <span class="material-symbols-outlined text-crimson-coral text-[14px]">verified</span>
-              <span>Clinical Treatment Outcome • Sai Dento Care Nandyal</span>
-            </p>
-            <span class="px-2.5 py-0.5 rounded-full bg-navy-soft text-border-subtle text-[10px] font-bold">Case Study</span>
-          </div>
-        </div>
-
-          <!-- Clinical Specifications Card (Shown for Case 2, 3, 4 where NO image is displayed) -->
-          <div id="gallery-case-clinical-card" class="w-full max-w-[420px] rounded-2xl overflow-hidden shadow-2xl bg-navy-deep border-2 border-navy-soft/80 p-5 space-y-4 hidden">
-            <div class="flex items-center justify-between border-b border-navy-soft pb-3">
-              <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-crimson-coral/20 flex items-center justify-center text-crimson-coral shrink-0">
-                  <span class="material-symbols-outlined text-[20px]" id="clinical-card-icon">clinical_notes</span>
-                </div>
-                <div>
-                  <h5 class="text-clinical-white font-extrabold text-sm" id="clinical-card-heading">Clinical Treatment Protocol</h5>
-                  <span class="text-[10px] text-border-subtle" id="clinical-card-subheading">Super-Speciality Dental Procedure</span>
-                </div>
-              </div>
-              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-bold border border-emerald-500/30">Verified Case</span>
-            </div>
-
-            <div class="space-y-2.5 text-xs">
-              <div class="p-3 rounded-xl bg-navy-soft/40 border border-navy-soft space-y-0.5">
-                <span class="text-border-subtle text-[10px] uppercase font-bold block">Diagnostic Technology</span>
-                <p class="text-clinical-white font-semibold flex items-center gap-1.5" id="clinical-card-tech">
-                  <span class="material-symbols-outlined text-crimson-coral text-[16px]">biotech</span>
-                  <span>German 3D CBCT Volumetric Scan &amp; Digital Planning</span>
-                </p>
-              </div>
-
-              <div class="p-3 rounded-xl bg-navy-soft/40 border border-navy-soft space-y-0.5">
-                <span class="text-border-subtle text-[10px] uppercase font-bold block">Surgical / Clinical Method</span>
-                <p class="text-clinical-white font-semibold flex items-center gap-1.5" id="clinical-card-method">
-                  <span class="material-symbols-outlined text-crimson-coral text-[16px]">precision_manufacturing</span>
-                  <span>Computer-Guided Flapless Sub-Millimeter Precision</span>
-                </p>
-              </div>
-
-              <div class="p-3 rounded-xl bg-navy-soft/40 border border-navy-soft space-y-0.5">
-                <span class="text-border-subtle text-[10px] uppercase font-bold block">Specialist Surgeon</span>
-                <p class="text-clinical-white font-semibold flex items-center gap-1.5" id="clinical-card-doctor">
-                  <span class="material-symbols-outlined text-crimson-coral text-[16px]">stethoscope</span>
-                  <span>Dr. M. Sai Kumar, BDS (ICCOI Fellow, USA)</span>
-                </p>
-              </div>
-
-              <div class="p-3 rounded-xl bg-navy-soft/40 border border-navy-soft space-y-0.5">
-                <span class="text-border-subtle text-[10px] uppercase font-bold block">Hospital Safety &amp; Warranty</span>
-                <p class="text-clinical-white font-semibold flex items-center gap-1.5" id="clinical-card-safety">
-                  <span class="material-symbols-outlined text-emerald-400 text-[16px]">verified_user</span>
-                  <span>Class-B Sterilization &amp; 10-Year Clinical Warranty</span>
-                </p>
-              </div>
-            </div>
-
-            <div class="pt-2 border-t border-navy-soft flex items-center justify-between text-[11px] text-border-subtle">
-              <span class="flex items-center gap-1"><span class="material-symbols-outlined text-crimson-coral text-[14px]">local_hospital</span> NABH Hospital Guidelines</span>
-              <button type="button" class="text-crimson-coral font-bold cursor-pointer hover:underline" onclick="openAboutModal()">View Story &rarr;</button>
-            </div>
-          </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 4 Even Clinical Case Cards Grid -->
-  <div class="pt-space-md">
-    <div class="flex items-center justify-between mb-space-md">
-      <div>
-        <h3 class="font-headline-sm text-headline-sm text-navy-dark font-extrabold">Verified Patient Case Studies</h3>
-        <p class="text-body-sm text-text-muted">Standardized medical-grade documentation photographed in clinical studio lighting.</p>
-      </div>
-      <span class="hidden sm:inline-flex items-center gap-1 text-xs text-crimson-coral font-bold bg-card-blush px-3 py-1 rounded-full">
-        <span class="material-symbols-outlined text-[14px]">verified</span> 100% Real Results
-      </span>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-lg">
-      <!-- Case 1: Smile Designing -->
-      <div class="bg-clinical-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between border border-border-subtle/80 group">
-        <div class="relative w-full aspect-[9/16] overflow-hidden bg-slate-100">
-          <img src="assets/case1_smile_design.jpg?v=3" alt="Before and After Smile Designing by Sai Dento Care" onclick="switchGalleryCase(0); document.getElementById('featured-slider').scrollIntoView({behavior:'smooth', block:'center'});" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-          <div class="absolute bottom-3 left-3 px-2.5 py-0.5 bg-black/75 backdrop-blur-sm text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">Before</div>
-          <div class="absolute bottom-3 right-3 px-2.5 py-0.5 bg-crimson-coral text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">After</div>
-          <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-white/60 pointer-events-none"></div>
-        </div>
-        <div class="p-space-md bg-clinical-white text-left flex-1 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-[11px] text-crimson-coral font-bold uppercase mb-1">
-              <span>Case 01</span>
-              <span>3 Visits</span>
-            </div>
-            <h4 class="font-headline-sm text-[15px] text-navy-dark font-extrabold leading-snug group-hover:text-crimson-coral transition-colors">
-              Smile Designing &amp; Veneers
-            </h4>
-            <p class="text-[12px] text-text-muted mt-1 leading-relaxed">
-              Complete cosmetic transformation for severe attrition, discoloration, and irregular bite lines.
-            </p>
-          </div>
-          <div class="pt-space-sm border-t border-border-subtle/50 mt-space-sm flex items-center justify-between">
-            <span class="text-[11px] font-bold text-navy-dark">Porcelain Laminates</span>
-            <a href="#appointment-box" onclick="selectServiceOption('smile')" class="text-crimson-coral font-bold text-xs hover:underline flex items-center gap-0.5">
-              <span>Consult</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Case 2: Dental Implants -->
-      <div class="bg-clinical-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between border border-border-subtle/80 group">
-        <div class="relative w-full aspect-[9/16] overflow-hidden bg-slate-100">
-          <img src="assets/case2_implants.jpg" alt="Before and After Full Arch Dental Implants at Sai Dento Care" onclick="switchGalleryCase(1); document.getElementById('featured-slider').scrollIntoView({behavior:'smooth', block:'center'});" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-          <div class="absolute bottom-3 left-3 px-2.5 py-0.5 bg-black/75 backdrop-blur-sm text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">Before</div>
-          <div class="absolute bottom-3 right-3 px-2.5 py-0.5 bg-crimson-coral text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">After</div>
-          <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-white/60 pointer-events-none"></div>
-        </div>
-        <div class="p-space-md bg-clinical-white text-left flex-1 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-[11px] text-crimson-coral font-bold uppercase mb-1">
-              <span>Case 02</span>
-              <span>72 Hours</span>
-            </div>
-            <h4 class="font-headline-sm text-[15px] text-navy-dark font-extrabold leading-snug group-hover:text-crimson-coral transition-colors">
-              Full Arch Dental Implants
-            </h4>
-            <p class="text-[12px] text-text-muted mt-1 leading-relaxed">
-              Permanent tooth replacement for decayed loose dentition with immediate load titanium implants.
-            </p>
-          </div>
-          <div class="pt-space-sm border-t border-border-subtle/50 mt-space-sm flex items-center justify-between">
-            <span class="text-[11px] font-bold text-navy-dark">All-on-4 / All-on-6</span>
-            <a href="#appointment-box" onclick="selectServiceOption('implants')" class="text-crimson-coral font-bold text-xs hover:underline flex items-center gap-0.5">
-              <span>Consult</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Case 3: Orthodontics (Clips) -->
-      <div class="bg-clinical-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between border border-border-subtle/80 group">
-        <div class="relative w-full aspect-[9/16] overflow-hidden bg-slate-100">
-          <img src="assets/case3_ortho.jpg" alt="Before and After Orthodontics Clips at Sai Dento Care" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-          <div class="absolute bottom-3 left-3 px-2.5 py-0.5 bg-black/75 backdrop-blur-sm text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">Before</div>
-          <div class="absolute bottom-3 right-3 px-2.5 py-0.5 bg-crimson-coral text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">After</div>
-          <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-white/60 pointer-events-none"></div>
-        </div>
-        <div class="p-space-md bg-clinical-white text-left flex-1 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-[11px] text-crimson-coral font-bold uppercase mb-1">
-              <span>Case 03</span>
-              <span>10 Months</span>
-            </div>
-            <h4 class="font-headline-sm text-[15px] text-navy-dark font-extrabold leading-snug group-hover:text-crimson-coral transition-colors">
-              Orthodontics (Clips)
-            </h4>
-            <p class="text-[12px] text-text-muted mt-1 leading-relaxed">
-              Non-extraction correction of crowded overlapping teeth and anterior bite misalignment.
-            </p>
-          </div>
-          <div class="pt-space-sm border-t border-border-subtle/50 mt-space-sm flex items-center justify-between">
-            <span class="text-[11px] font-bold text-navy-dark">Ceramic Clips</span>
-            <a href="#appointment-box" onclick="selectServiceOption('orthodontics')" class="text-crimson-coral font-bold text-xs hover:underline flex items-center gap-0.5">
-              <span>Consult</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Case 4: Full Mouth Rehabilitation -->
-      <div class="bg-clinical-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between border border-border-subtle/80 group">
-        <div class="relative w-full aspect-[9/16] overflow-hidden bg-slate-100">
-          <img src="assets/case4_rehab.jpg" alt="Before and After Full Mouth Rehabilitation at Sai Dento Care" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-          <div class="absolute bottom-3 left-3 px-2.5 py-0.5 bg-black/75 backdrop-blur-sm text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">Before</div>
-          <div class="absolute bottom-3 right-3 px-2.5 py-0.5 bg-crimson-coral text-clinical-white text-[10px] font-extrabold uppercase rounded shadow">After</div>
-          <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-white/60 pointer-events-none"></div>
-        </div>
-        <div class="p-space-md bg-clinical-white text-left flex-1 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-[11px] text-crimson-coral font-bold uppercase mb-1">
-              <span>Case 04</span>
-              <span>4 Visits</span>
-            </div>
-            <h4 class="font-headline-sm text-[15px] text-navy-dark font-extrabold leading-snug group-hover:text-crimson-coral transition-colors">
-              Full Mouth Rehabilitation
-            </h4>
-            <p class="text-[12px] text-text-muted mt-1 leading-relaxed">
-              Reconstruction of deep bite collapse, chipped enamel, and multiple missing posterior teeth.
-            </p>
-          </div>
-          <div class="pt-space-sm border-t border-border-subtle/50 mt-space-sm flex items-center justify-between">
-            <span class="text-[11px] font-bold text-navy-dark">Zirconia Crowns</span>
-            <a href="#appointment-box" onclick="selectServiceOption('rehab')" class="text-crimson-coral font-bold text-xs hover:underline flex items-center gap-0.5">
-              <span>Consult</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
-            </a>
-          </div>
         </div>
       </div>
     </div>
@@ -1509,94 +1426,6 @@ div[class*="netlify-badge"] {
 </div>
 </div>
 </section>
-<!-- Video Modal / Virtual Clinic Tour Modal (Interactive Multi-Room Tour) -->
-<div class="fixed inset-0 z-50 bg-navy-deep/85 backdrop-blur-md items-center justify-center p-2.5 sm:p-space-md transition-all" id="video-modal" style="display: none;" onclick="if(event.target === this) closeVideoModal()">
-<div class="bg-navy-dark rounded-2xl sm:rounded-3xl overflow-hidden max-w-3xl w-[96%] sm:w-full shadow-2xl relative border border-navy-soft flex flex-col max-h-[92vh]">
-  <!-- Header -->
-  <div class="flex items-center justify-between p-space-md border-b border-navy-soft bg-navy-deep/80">
-    <div class="flex items-center gap-space-sm">
-      <div class="w-10 h-10 rounded-xl bg-clinical-white flex items-center justify-center p-1 shadow">
-        <img src="assets/logo.png" alt="Sai Dento Care" class="w-full h-full object-contain" />
-      </div>
-      <div>
-        <h3 class="font-headline-sm text-clinical-white font-extrabold text-[17px] leading-tight">Sai Dento Care Virtual Clinic Tour</h3>
-        <p class="text-[11px] text-border-subtle">Explore our hospital infrastructure in Sanjeevanagar, Nandyal</p>
-      </div>
-    </div>
-    <button class="w-8 h-8 rounded-full bg-navy-soft flex items-center justify-center text-clinical-white hover:bg-crimson-coral transition-colors cursor-pointer" onclick="closeVideoModal()" type="button" title="Close Tour">
-      <span class="material-symbols-outlined text-[18px]">close</span>
-    </button>
-  </div>
-
-  <!-- Room Navigation Tabs -->
-  <div class="flex items-center gap-1.5 p-2.5 bg-navy-deep/90 border-b border-navy-soft overflow-x-auto scrollbar-none">
-    <button type="button" onclick="setTourRoom(0)" id="tour-tab-0" class="px-3 py-1 rounded-full bg-crimson-coral text-white text-[11px] font-bold whitespace-nowrap transition-colors flex items-center gap-1 cursor-pointer">
-      <span class="material-symbols-outlined text-[14px]">biotech</span> 3D CBCT Lab
-    </button>
-    <button type="button" onclick="setTourRoom(1)" id="tour-tab-1" class="px-3 py-1 rounded-full bg-navy-soft text-border-subtle hover:text-white text-[11px] font-bold whitespace-nowrap transition-colors flex items-center gap-1 cursor-pointer">
-      <span class="material-symbols-outlined text-[14px]">medical_services</span> Surgical Operatory
-    </button>
-    <button type="button" onclick="setTourRoom(2)" id="tour-tab-2" class="px-3 py-1 rounded-full bg-navy-soft text-border-subtle hover:text-white text-[11px] font-bold whitespace-nowrap transition-colors flex items-center gap-1 cursor-pointer">
-      <span class="material-symbols-outlined text-[14px]">sentiment_satisfied_alt</span> Smile Studio
-    </button>
-    <button type="button" onclick="setTourRoom(3)" id="tour-tab-3" class="px-3 py-1 rounded-full bg-navy-soft text-border-subtle hover:text-white text-[11px] font-bold whitespace-nowrap transition-colors flex items-center gap-1 cursor-pointer">
-      <span class="material-symbols-outlined text-[14px]">sanitizer</span> Sterilization Unit
-    </button>
-  </div>
-
-  <!-- Main Tour Media Stage -->
-  <div class="p-space-md sm:p-space-lg space-y-space-md overflow-y-auto flex-1">
-    <div class="aspect-video bg-navy-soft rounded-2xl flex items-center justify-center relative overflow-hidden shadow-2xl border border-navy-soft">
-      <img id="tour-image" class="w-full h-full object-cover transition-all duration-500" alt="Sai Dento Care Virtual Tour" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNd-F4mclZTbqNjxiqWDSUSszchWTfm1V88tYpQHSroGWQFPDzefVYgtbDtThvHYLY56natES1KYIcpNeg1RuqO5b-rbWu9X6XtfC3PUCnuP6adeozM94Q0nOjWsE-OUK_v3h3isvwyrWPu_HqhKf7ctz_Z6t4gtUG51-jiCEnOvCYiMJQIB0SAdflBwh4BmzWjIFtd_D-q6jfe1EjYIniGtgyUAIWX9-1oU0mvkUtv3m7H2iKqIO0EA"/>
-      
-      <!-- Video controls overlay bar -->
-      <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-navy-dark via-navy-dark/70 to-transparent flex items-center justify-between z-10">
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="toggleTourPlay()" id="tour-play-btn" class="w-8 h-8 rounded-full bg-crimson-coral text-white flex items-center justify-center hover:scale-105 transition-transform cursor-pointer" title="Play/Pause Tour">
-            <span class="material-symbols-outlined text-[18px]" id="tour-play-icon">pause</span>
-          </button>
-          <span id="tour-room-badge" class="px-2.5 py-0.5 rounded-full bg-navy-dark/90 text-clinical-white text-[11px] font-bold border border-white/20">
-            Station 1 of 4 • 3D CBCT Imaging
-          </span>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <button type="button" onclick="prevTourRoom()" class="w-7 h-7 rounded-full bg-navy-soft text-white flex items-center justify-center hover:bg-crimson-coral transition-colors cursor-pointer" title="Previous Station">
-            <span class="material-symbols-outlined text-[16px]">chevron_left</span>
-          </button>
-          <button type="button" onclick="nextTourRoom()" class="w-7 h-7 rounded-full bg-navy-soft text-white flex items-center justify-center hover:bg-crimson-coral transition-colors cursor-pointer" title="Next Station">
-            <span class="material-symbols-outlined text-[16px]">chevron_right</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Room Details -->
-    <div class="bg-navy-soft/40 p-space-md rounded-xl border border-navy-soft text-left space-y-2">
-      <div class="flex items-center justify-between">
-        <h4 id="tour-title" class="font-headline-sm text-clinical-white font-extrabold text-[16px]">German 3D CBCT Digital Diagnostics Suite</h4>
-        <span class="text-xs text-crimson-coral font-bold uppercase">NABH Standard</span>
-      </div>
-      <p id="tour-desc" class="text-body-sm font-body-sm text-border-subtle leading-relaxed">
-        High-precision cone beam computed tomography provides sub-millimeter anatomical views of bone density, nerve pathways, and sinus anatomy for 100% predictable surgical implant planning with 80% less radiation than conventional hospital CT scanners.
-      </p>
-      <div id="tour-specs" class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1 text-[11px] text-clinical-white">
-        <div class="p-2 rounded bg-navy-deep/80 border border-navy-soft">✓ 3D Flapless Surgical Guide</div>
-        <div class="p-2 rounded bg-navy-deep/80 border border-navy-soft">✓ Ultra-Low Dose RVG Sensor</div>
-        <div class="p-2 rounded bg-navy-deep/80 border border-navy-soft">✓ Instant Digital Cloud Transfer</div>
-      </div>
-    </div>
-
-    <!-- CTA Row -->
-    <div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs border-t border-navy-soft">
-      <p class="text-[11px] text-border-subtle">Want to experience our clinic in person? Walk in or book online.</p>
-      <button type="button" onclick="closeVideoModal(); scrollToAppointment();" class="px-space-lg py-2 rounded-full bg-crimson-coral hover:bg-crimson-hover text-clinical-white font-cta-label text-xs uppercase font-bold shadow-md transition-all hover:scale-105 cursor-pointer flex items-center gap-1">
-        <span>Book Consultation</span>
-        <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
-      </button>
-    </div>
-  </div>
-</div>
-</div>
 <!-- Floating WhatsApp & Appointment Launcher -->
 <div class="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3 pointer-events-auto">
   <!-- WhatsApp & Appointment shortcuts -->
@@ -1663,7 +1492,7 @@ div[class*="netlify-badge"] {
       <div class="space-y-2">
         <h4 class="font-headline-sm text-clinical-white text-[18px] font-extrabold">Nandyal's Trusted Super-Speciality Dental Center</h4>
         <p class="leading-relaxed">
-          Founded in 2009 by Chief Implantologist <strong>Dr. M. Sai Kumar, BDS (ICCOI Fellow)</strong> and Endodontist <strong>Dr. Ch. Sumanthi, MDS</strong>, Sai Dento Care was established with a singular vision: to bring metropolitan hospital-grade dental care and surgical precision to Nandyal.
+          Founded in 2009 by Chief Implantologist <strong>Dr. M. Sai Kumar, BDS, ICOI</strong> and Endodontist <strong>Dr. Ch. Sumanthi, MDS</strong>, Sai Dento Care was established with a singular vision: to bring metropolitan hospital-grade dental care and surgical precision to Nandyal.
         </p>
         <p class="leading-relaxed">
           Over 15+ years, we have treated more than 10,000 satisfied patients across Andhra Pradesh, specializing in flapless immediate dental implants, digital smile designing, painless single-sitting laser root canals, and fixed full mouth rehabilitation in 72 hours.
@@ -1695,9 +1524,6 @@ div[class*="netlify-badge"] {
         <span>078938 41094</span>
       </a>
       <div class="flex items-center gap-2">
-        <button onclick="closeAboutModal(); openVideoModal();" class="px-3 py-2 rounded-full bg-navy-soft hover:bg-navy-dark text-clinical-white text-xs font-bold uppercase transition-colors flex items-center gap-1 cursor-pointer">
-          <span class="material-symbols-outlined text-[16px] text-crimson-coral">play_circle</span> Tour Clinic
-        </button>
         <button onclick="closeAboutModal(); scrollToAppointment();" class="px-space-lg py-2 rounded-full bg-crimson-coral hover:bg-crimson-hover text-clinical-white font-cta-label text-xs uppercase font-bold shadow-md transition-all hover:scale-105 cursor-pointer flex items-center gap-1">
           <span>Book Consultation</span>
           <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
@@ -2027,60 +1853,6 @@ div[class*="netlify-badge"] {
   </div>
 </div>
 
-<!-- 8. ACCREDITATION MODAL (NABH & ISO) -->
-<div id="accreditation-modal" class="fixed inset-0 z-50 bg-navy-deep/85 backdrop-blur-md items-center justify-center p-2.5 sm:p-space-md transition-opacity duration-300" style="display: none;" onclick="if(event.target === this) closeAccreditationModal()">
-  <div class="bg-navy-dark border border-navy-soft rounded-2xl sm:rounded-3xl max-w-lg w-[96%] sm:w-full shadow-2xl overflow-hidden flex flex-col max-h-[92vh] text-clinical-white">
-    <div class="flex items-center justify-between p-space-md border-b border-navy-soft bg-navy-deep/80">
-      <div class="flex items-center gap-space-sm">
-        <div class="w-10 h-10 rounded-xl bg-card-blush text-crimson-coral flex items-center justify-center shadow">
-          <span class="material-symbols-outlined text-[24px]">verified</span>
-        </div>
-        <div>
-          <h3 class="font-headline-sm text-clinical-white font-extrabold text-[17px] leading-tight">Accreditation &amp; Safety Standards</h3>
-          <p class="text-[11px] text-border-subtle">National &amp; International Standards at Sai Dento Care</p>
-        </div>
-      </div>
-      <button onclick="closeAccreditationModal()" class="w-8 h-8 rounded-full bg-navy-soft hover:bg-crimson-coral text-clinical-white flex items-center justify-center transition-colors cursor-pointer" type="button">
-        <span class="material-symbols-outlined text-[18px]">close</span>
-      </button>
-    </div>
-    <div class="p-space-md sm:p-space-lg overflow-y-auto space-y-space-md text-left text-body-sm text-border-subtle flex-1">
-      <div class="p-3.5 rounded-xl bg-navy-soft/50 border border-navy-soft space-y-1">
-        <div class="flex items-center gap-2">
-          <span class="material-symbols-outlined text-crimson-coral text-[20px]">award_star</span>
-          <h4 class="font-bold text-clinical-white text-sm">NABH Clinical Standards Compliance</h4>
-        </div>
-        <p class="text-[12px] leading-relaxed">
-          National Accreditation Board for Hospitals &amp; Healthcare Providers protocol governs our infection control, biomedical waste management, and surgical theater air exchanges.
-        </p>
-      </div>
-      <div class="p-3.5 rounded-xl bg-navy-soft/50 border border-navy-soft space-y-1">
-        <div class="flex items-center gap-2">
-          <span class="material-symbols-outlined text-crimson-coral text-[20px]">workspace_premium</span>
-          <h4 class="font-bold text-clinical-white text-sm">ISO 9001:2015 Quality Management</h4>
-        </div>
-        <p class="text-[12px] leading-relaxed">
-          Certifies continuous quality monitoring, patient feedback loops, and standardized clinical treatment protocols for endodontics and implantology.
-        </p>
-      </div>
-      <div class="p-3.5 rounded-xl bg-navy-soft/50 border border-navy-soft space-y-1">
-        <div class="flex items-center gap-2">
-          <span class="material-symbols-outlined text-crimson-coral text-[20px]">sanitizer</span>
-          <h4 class="font-bold text-clinical-white text-sm">Class-B Vacuum Autoclaving (OSHA / CDC)</h4>
-        </div>
-        <p class="text-[12px] leading-relaxed">
-          Highest European sterilization standard for surgical instruments. Every handpiece, bur, and cassette is triple-vacuum sterilized at 134°C with chemical biological spore testing.
-        </p>
-      </div>
-    </div>
-    <div class="p-space-md border-t border-navy-soft bg-navy-deep/80 text-center">
-      <button onclick="closeAccreditationModal()" class="w-full py-2 rounded-full bg-crimson-coral hover:bg-crimson-hover text-white text-xs font-bold uppercase tracking-wider transition-colors">
-        Got It, Thanks!
-      </button>
-    </div>
-  </div>
-</div>
-
 <!-- 9. PRIVACY POLICY MODAL -->
 <div id="privacy-modal" class="fixed inset-0 z-50 bg-navy-deep/85 backdrop-blur-md items-center justify-center p-2.5 sm:p-space-md transition-opacity duration-300" style="display: none;" onclick="if(event.target === this) closePrivacyModal()">
   <div class="bg-navy-dark border border-navy-soft rounded-2xl sm:rounded-3xl max-w-xl w-[96%] sm:w-full shadow-2xl overflow-hidden flex flex-col max-h-[92vh] text-clinical-white">
@@ -2095,7 +1867,7 @@ div[class*="netlify-badge"] {
     </div>
     <div class="p-space-md sm:p-space-lg overflow-y-auto space-y-space-sm text-left text-body-sm text-border-subtle flex-1 leading-relaxed text-xs">
       <p class="text-white font-semibold">Effective Date: January 1, 2024</p>
-      <p>Sai Dento Care Clinic is committed to protecting your confidential clinical and personal data. We strictly abide by national Indian healthcare confidentiality regulations and global HIPAA/NABH guidelines.</p>
+      <p>Sai Dento Care Clinic is committed to protecting your confidential clinical and personal data. We strictly abide by national Indian healthcare confidentiality regulations and clinical privacy guidelines.</p>
       <h5 class="text-white font-bold text-sm pt-2">1. Clinical Records Confidentiality</h5>
       <p>All digital 3D CBCT scans, dental x-rays, intraoral photographs, and medical history documents are securely encrypted and accessed exclusively by your attending dental clinicians.</p>
       <h5 class="text-white font-bold text-sm pt-2">2. Communication Preferences</h5>
@@ -2204,9 +1976,6 @@ div[class*="netlify-badge"] {
 // 1. GLOBAL STATE & DATA DEFINITIONS
 // -----------------------------------------------------------------------------
 let activeGalleryCase = 0;
-let activeTourRoom = 0;
-let tourInterval = null;
-let tourPlaying = true;
 let activeReviewIndex = 0;
 let reviewInterval = null;
 let userReviewRating = 5;
@@ -2335,38 +2104,6 @@ const GALLERY_CASES = [
   }
 ];
 
-// Virtual Clinic Tour Rooms
-const TOUR_ROOMS = [
-  {
-    badge: "Station 1 of 4 • 3D CBCT Digital Diagnostics",
-    title: "German 3D CBCT Imaging & Digital X-Ray Suite",
-    desc: "High-precision cone beam computed tomography provides sub-millimeter anatomical views of bone density, nerve pathways, and sinus anatomy for 100% predictable surgical implant planning with 80% less radiation than conventional hospital CT scanners.",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBNd-F4mclZTbqNjxiqWDSUSszchWTfm1V88tYpQHSroGWQFPDzefVYgtbDtThvHYLY56natES1KYIcpNeg1RuqO5b-rbWu9X6XtfC3PUCnuP6adeozM94Q0nOjWsE-OUK_v3h3isvwyrWPu_HqhKf7ctz_Z6t4gtUG51-jiCEnOvCYiMJQIB0SAdflBwh4BmzWjIFtd_D-q6jfe1EjYIniGtgyUAIWX9-1oU0mvkUtv3m7H2iKqIO0EA",
-    specs: ["✓ 3D Flapless Surgical Guide", "✓ Ultra-Low Dose RVG Sensor", "✓ Instant Digital Cloud Transfer"]
-  },
-  {
-    badge: "Station 2 of 4 • NABH Surgical Operatory",
-    title: "Class-B Sterile Surgical Operatory & Theater",
-    desc: "Hospital-grade sterile surgical suite equipped with hydraulic surgical chairs, German shadowless LED illumination, real-time vital sign monitoring, and specialized conscious sedation equipment for anxiety-free procedures.",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAivID0Q7UDWlxxhh_lZa8CsI9ByufoPlqTr3MMGP_u2XSphnTXSnqeycJlYX1COcO-cCMZZ2KBDfck4EFMOjifyIoY-s00YnUJr_BGM9ifMewQu2fRSMfHB_KiiljPvqB1yp3xacLtEiKjzkaU2D3NZpGkcijXhsdkuTDgZEDRu4z-ROGeWzg22RxGwZHDprSfjFJbGsRSDnQ10EP7RM69SM6i7ZzonpbJD-cj3hHiTSY7AyIc1H0DQA",
-    specs: ["✓ Micro-Surgical Dental Loupes", "✓ Diode Laser Sterilization", "✓ Conscious Sedation Monitoring"]
-  },
-  {
-    badge: "Station 3 of 4 • Digital Smile Studio",
-    title: "Cosmetic Smile Design & 3D Scanning Studio",
-    desc: "Where smile transformations are born. Using intraoral 3D color camera scanners, patient facial contours and tooth proportions are analyzed on 4K digital monitors, allowing you to preview your new smile before treatment starts.",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDDKZNxj9B2bnObCWA5LycJhpmXCem2TVon0Jz92Jm5Puf_jbXz02gW_comQxIUwWlMy1s63QjV3MmZ7ZoWfbCkmTaER5h8Q3RVd2nXaCq2PwmICaAx7Cizx5gSLDqz4st_yY8H2QDjQEtt9KTC2qqBCQF9jqgD9-5sYbTbBRtw51hKbqcw8RwvbY3QY6RvmJI_Y2HAq51LxySAPyA4UIyTQ-t-nV0c0pwR7M9jFa6uUedJNDnb8nTU2w",
-    specs: ["✓ Digital Smile Design (DSD)", "✓ Intraoral Optical Scanner", "✓ True-Color Daylight Lamps"]
-  },
-  {
-    badge: "Station 4 of 4 • Central Sterilization Unit",
-    title: "6-Step Class-B Autoclave Infection Control",
-    desc: "Our Central Sterile Services Department (CSSD) adheres to international CDC and OSHA guidelines. Every clinical instrument undergoes ultrasonic chemical cleaning, hermetic vacuum sealing, and triple-cycle autoclave sterilization.",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDIRWtlCcoddi5SVVgFubAhXuFtm_BZcO4CDYPhz3rAEf1ox2zGOPVRXGa9Qkj8D19hJFhpqZKJZAOvZWrzl0W3ajWku_vy1Od2ch6oSpmqsEE_KFLfdpg3_DH1RbSegYnxqg23I6z7RKeC5Wl9N0jogI3658r3nqWNSL6P42KdOOUlQZZtp7_iCwkeSpqNsAPnWT-mINJ62m4-GkOPVaAGk3BxaXXYCFVlKORVOUox71l3-uDkOdMcGQ",
-    specs: ["✓ Class-B Triple Vacuum", "✓ Chemical Spore Testing", "✓ Single-Use Surgical Barriers"]
-  }
-];
-
 // Patient Testimonials
 const INITIAL_REVIEWS = [
   {
@@ -2401,7 +2138,7 @@ const SERVICES_DATA = {
     title: "1. Dental Implants",
     tagline: "3D Guided Computer Flapless Surgery",
     icon: "dentistry",
-    doctor: "Dr. M. Sai Kumar, BDS (ICCOI Fellow)",
+    doctor: "Dr. M. Sai Kumar, BDS, ICOI",
     duration: "Single Sitting Placement (Immediate Loading)",
     description: "Dental implants are the gold standard for replacing missing teeth permanently. Using our imported German 3D CBCT imaging and custom stereolithographic surgical guides, titanium fixtures are inserted with sub-millimeter precision into the jawbone without cutting open large gum flaps.",
     pillars: [
@@ -2487,8 +2224,8 @@ const SERVICES_DATA = {
 const DOCTORS_DATA = {
   dr_sai: {
     name: "Dr. M. Sai Kumar",
-    degree: "BDS, ICCOI Fellow (USA)",
-    role: "Chief Dental Surgeon & Specialist Implantologist",
+    degree: "BDS, ICOI",
+    role: "Chief Dental Surgeon",
     exp: "15+ Years Clinical Experience",
     fellowship: "Fellow of International Congress of Oral Implantologists (ICOI, USA)",
     timing: "Mon - Sat: 10:00 AM - 08:00 PM",
@@ -2517,7 +2254,6 @@ document.addEventListener('DOMContentLoaded', function() {
   initSmoothScroll();
   initBeforeAfterSlider();
   initTestimonialsCarousel();
-  initVirtualTour();
   initStatsCounter();
   updateBookingBadge();
   setupEscapeKeyHandler();
@@ -3329,7 +3065,7 @@ function switchGalleryCase(index) {
         if (cardIcon) cardIcon.textContent = "precision_manufacturing";
         if (cardTech) cardTech.innerHTML = '<span class="material-symbols-outlined text-crimson-coral text-[16px]">biotech</span><span>German 3D CBCT Volumetric Jaw Diagnostics</span>';
         if (cardMethod) cardMethod.innerHTML = '<span class="material-symbols-outlined text-crimson-coral text-[16px]">healing</span><span>Flapless Surgical Guide with 72-Hour Loading</span>';
-        if (cardDoc) cardDoc.innerHTML = '<span class="material-symbols-outlined text-crimson-coral text-[16px]">stethoscope</span><span>Dr. M. Sai Kumar, BDS (ICCOI Fellow, USA)</span>';
+        if (cardDoc) cardDoc.innerHTML = '<span class="material-symbols-outlined text-crimson-coral text-[16px]">stethoscope</span><span>Dr. M. Sai Kumar, BDS, ICOI</span>';
         if (cardSafety) cardSafety.innerHTML = '<span class="material-symbols-outlined text-emerald-400 text-[16px]">verified_user</span><span>10-Year Implant Warranty • Grade-5 Titanium</span>';
       } else if (index === 2) {
         // Case 3: Orthodontics
@@ -3508,91 +3244,7 @@ function toggleFaq(id) {
 }
 
 // -----------------------------------------------------------------------------
-// 13. VIRTUAL CLINIC TOUR HANDLERS
-// -----------------------------------------------------------------------------
-function initVirtualTour() {
-  setTourRoom(0);
-  startTourAutoPlay();
-}
-
-function setTourRoom(index) {
-  activeTourRoom = (index + TOUR_ROOMS.length) % TOUR_ROOMS.length;
-  const r = TOUR_ROOMS[activeTourRoom];
-
-  // Update tabs
-  for (let i = 0; i < 4; i++) {
-    const tab = document.getElementById(`tour-tab-${i}`);
-    if (tab) {
-      if (i === activeTourRoom) {
-        tab.className = "px-3 py-1 rounded-full bg-crimson-coral text-white text-[11px] font-bold whitespace-nowrap transition-colors flex items-center gap-1 cursor-pointer";
-      } else {
-        tab.className = "px-3 py-1 rounded-full bg-navy-soft text-border-subtle hover:text-white text-[11px] font-bold whitespace-nowrap transition-colors flex items-center gap-1 cursor-pointer";
-      }
-    }
-  }
-
-  const badge = document.getElementById('tour-room-badge');
-  const title = document.getElementById('tour-title');
-  const desc = document.getElementById('tour-desc');
-  const img = document.getElementById('tour-image');
-  const specs = document.getElementById('tour-specs');
-
-  if (badge) badge.textContent = r.badge;
-  if (title) title.textContent = r.title;
-  if (desc) desc.textContent = r.desc;
-  if (img) img.src = r.image;
-  if (specs && r.specs) {
-    specs.innerHTML = r.specs.map(s => `<div class="p-2 rounded bg-navy-deep/80 border border-navy-soft">${s}</div>`).join('');
-  }
-}
-
-function nextTourRoom() {
-  setTourRoom(activeTourRoom + 1);
-}
-
-function prevTourRoom() {
-  setTourRoom(activeTourRoom - 1);
-}
-
-function toggleTourPlay() {
-  tourPlaying = !tourPlaying;
-  const icon = document.getElementById('tour-play-icon');
-  if (tourPlaying) {
-    if (icon) icon.textContent = 'pause';
-    startTourAutoPlay();
-  } else {
-    if (icon) icon.textContent = 'play_arrow';
-    clearInterval(tourInterval);
-  }
-}
-
-function startTourAutoPlay() {
-  if (tourInterval) clearInterval(tourInterval);
-  tourInterval = setInterval(() => {
-    if (tourPlaying) nextTourRoom();
-  }, 5000);
-}
-
-function openVideoModal() {
-  const modal = document.getElementById('video-modal');
-  if (modal) {
-    modal.style.display = 'flex';
-    document.body.classList.add('modal-open');
-    startTourAutoPlay();
-  }
-}
-
-function closeVideoModal() {
-  const modal = document.getElementById('video-modal');
-  if (modal) {
-    modal.style.display = 'none';
-    document.body.classList.remove('modal-open');
-    if (tourInterval) clearInterval(tourInterval);
-  }
-}
-
-// -----------------------------------------------------------------------------
-// 14. ACCREDITATION, PRIVACY, TERMS, EMERGENCY, ABOUT, IMPLANTS MODALS
+// 13. PRIVACY, TERMS, EMERGENCY, ABOUT, IMPLANTS MODALS
 // -----------------------------------------------------------------------------
 
 // -----------------------------------------------------------------------------
@@ -3623,7 +3275,7 @@ function switchAboutTab(tabName) {
       <div class="space-y-2">
         <h4 class="font-headline-sm text-clinical-white text-[18px] font-extrabold">Nandyal's Trusted Super-Speciality Dental Center</h4>
         <p class="leading-relaxed">
-          Founded in 2009 by Chief Implantologist <strong>Dr. M. Sai Kumar, BDS (ICCOI Fellow)</strong> and Endodontist <strong>Dr. Ch. Sumanthi, MDS</strong>, Sai Dento Care was established with a singular vision: to bring metropolitan hospital-grade dental care and surgical precision to Nandyal.
+          Founded in 2009 by Chief Implantologist <strong>Dr. M. Sai Kumar, BDS, ICOI</strong> and Endodontist <strong>Dr. Ch. Sumanthi, MDS</strong>, Sai Dento Care was established with a singular vision: to bring metropolitan hospital-grade dental care and surgical precision to Nandyal.
         </p>
         <p class="leading-relaxed">
           Over 15+ years, we have treated more than 10,000 satisfied patients across Andhra Pradesh, specializing in flapless immediate dental implants, digital smile designing, painless single-sitting laser root canals, and fixed full mouth rehabilitation in 72 hours.
@@ -3657,7 +3309,7 @@ function switchAboutTab(tabName) {
             </div>
             <div>
               <h5 class="text-white font-bold text-sm">Dr. M. Sai Kumar</h5>
-              <p class="text-xs text-crimson-coral font-bold">BDS, ICCOI Fellow (USA) • 15+ Years</p>
+              <p class="text-xs text-crimson-coral font-bold">BDS, ICOI • 15+ Years</p>
               <p class="text-[11px] text-border-subtle mt-0.5">Chief Implantologist &amp; Oral Surgeon. Over 1 Lakh+ successful implant placements.</p>
             </div>
           </div>
@@ -3711,7 +3363,7 @@ function switchAboutTab(tabName) {
     container.innerHTML = `
       <div class="space-y-2.5">
         <h4 class="font-headline-sm text-clinical-white text-base font-extrabold">Hospital Infection Control &amp; Class-B Autoclaving</h4>
-        <p class="text-xs text-border-subtle leading-relaxed">Your safety is non-negotiable. At Sai Dento Care, every instrument adheres to rigorous NABH and CDC infection prevention guidelines:</p>
+        <p class="text-xs text-border-subtle leading-relaxed">Your safety is non-negotiable. At Sai Dento Care, every instrument adheres to rigorous CDC &amp; Class-B infection prevention guidelines:</p>
         <div class="space-y-2 text-xs">
           <div class="p-2.5 rounded-xl bg-navy-soft/40 border border-navy-soft flex items-start gap-2">
             <span class="material-symbols-outlined text-emerald-400 text-[18px] shrink-0 mt-0.5">check_circle</span>
@@ -3755,21 +3407,6 @@ function openImplantsModal() {
 }
 function closeImplantsModal() {
   const modal = document.getElementById('implants-modal');
-  if (modal) {
-    modal.style.display = 'none';
-    document.body.classList.remove('modal-open');
-  }
-}
-
-function openAccreditationModal() {
-  const modal = document.getElementById('accreditation-modal');
-  if (modal) {
-    modal.style.display = 'flex';
-    document.body.classList.add('modal-open');
-  }
-}
-function closeAccreditationModal() {
-  const modal = document.getElementById('accreditation-modal');
   if (modal) {
     modal.style.display = 'none';
     document.body.classList.remove('modal-open');
@@ -3824,7 +3461,6 @@ function closeEmergencyModal() {
 function setupEscapeKeyHandler() {
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
-      closeVideoModal();
       closeDoctorModal();
       closeServiceModal();
       closeReceiptModal();
@@ -3832,7 +3468,6 @@ function setupEscapeKeyHandler() {
       closeReviewModal();
       closeAboutModal();
       closeImplantsModal();
-      closeAccreditationModal();
       closePrivacyModal();
       closeTermsModal();
       closeEmergencyModal();
